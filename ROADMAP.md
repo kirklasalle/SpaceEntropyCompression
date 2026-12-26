@@ -46,13 +46,17 @@ any fit. Preserve missing-data intervals and the physical-completion caveat. The
 optional dependencies and resource/accuracy limits.
 A failed numerical gate blocks the fit; acceleration does not relax the gate.
 Frozen-v1's first primary-source check exceeds its convergence threshold
-(2.27% versus 0.5%). Kirk approved a separately versioned segmented amendment;
-its full model-only run passes V3/V3b and reports V4, while V1/V5 are
-incomplete. A non-fit-authorizing
-[amendment 2 draft](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json)
-(`fit_authorized: false`, awaiting physicist review) and opt-in PAVA bulge
-regularization + bounded GPU kernel caching are prepared for review. No fit is
-authorized. See the
+(2.27% versus 0.5%). Kirk approved separately versioned Amendments 1–3:
+[Amendment 1](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_1_segmented_quadrature.json)
+(`d7170220…c3c`, segmented radial quadrature),
+[Amendment 2](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json)
+(`5d86a74d…b0f5`, non-decaying tail truncation + PAVA bulge regularization), and
+[Amendment 3](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_3_tail_cutoff_knot.json)
+(`b3d0223c…026c`, exact `cutoff_pc` panel boundary before the infinite tail).
+Under Amendment 3 ([validation artifact](results/candidate_a_option3_amendment3_full_validation_2026-12-25.json),
+`062a02bb…adc6`), all model-only gates pass (`all_model_only_gates_passed: true`,
+`observed_velocities_parsed: false`), while `fit_authorized` remains `false`
+pending explicit PI execution order for Action 1B. See the
 [experiment report](docs/EMRF_CANDIDATE_A_OPTION3_SEGMENTED_EXPERIMENT_2026-11-04.md).
 
 ## 3. Establish what the mapping actually says
@@ -98,3 +102,34 @@ the exact revision and avoid inheriting the unsupported claims of old releases.
 Current results and blockers: [STATUS.md](STATUS.md), [TASKS.md](TASKS.md),
 [regime report](docs/REAL_DATA_REGIME_AUDIT.md), and the
 [engineering and documentation audit](docs/site/development/project-audit-2026-11-03.md).
+
+## 7. December 25, 2026 — pending PI sign-offs
+
+The 2025–2026 reference catalogue (`knowledgebase/library/new_findings/`),
+Option-3 Draft Amendment 2 model-only check, real Gaia DR4 epoch loader,
+synthetic DR4 mixture-likelihood benchmark, Candidate B blinded metadata audit +
+theory-only one-loop/interference code, and upgraded full-covariance baselines
+(`DESI DR2`, `DES-Dovekie`, `Union3`, `GWTC-6.0`, `Bullet Cluster SL`,
+`Euclid DR1 ECLIPSE`) are prepared. Remaining PI gates before any new fit:
+
+1. **Candidate A Option 3:** **Path 1A** Amendments 2 (`5d86a74d…b0f5`) and 3
+   (`b3d0223c…026c`) executed on GTX 1050 Ti + CPU
+   ([artifact](results/candidate_a_option3_amendment3_full_validation_2026-12-25.json),
+   `062a02bb…adc6`): **`all_model_only_gates_passed: true`** (V1 `240/240` at
+   `6.004e-4`, V2 `true`, V3 `120/120` at `1.212e-3` with `DDO154` at `1.046e-4`,
+   V3b `50/50` at `1.050e-15`, V4 `20/20` model-only, V5 `12/12` variants complete;
+   `observed_velocities_parsed: false`). Ready for explicit PI decision on
+   **Action 1B** (first frozen observational SPARC Option-3 fit; currently
+   `fit_authorized: false`). **Path 1B** MGE prototype (`10/10` non-negative,
+   `3.64e-16` projection) and v2 draft await 2026 tabular releases (`GAL-001`,
+   `GAL-002`, `GAL-004`).
+2. **Candidate B:** **v2-A** (`de76803f…5383`) is complete (`0` uncovered,
+   `2/12` tighter than ATLAS rate bounds; bounds only, never confirmation).
+   **v2-B** awaits manual browser download of the 5 `hepdata.net` records
+   (`ins3161000`, `ins3183548`, `ins2942928`, `ins3124422`, `156805`) and
+   HEPData posting for `HIGP-2025-16` / `HIGP-2025-20` before opening
+   `SEALED_candidate_b_outcome_values_2026-12-25.md`.
+3. **Candidate A Gaia DR4 wide binaries:** Confirm distance/RUWE/NSS cuts and
+   mass–luminosity relation to freeze
+   `research/preregistrations/gaia_wide_binary_dr4_v1_draft.json` prior to
+   querying real DR4 wide-binary kinematics.

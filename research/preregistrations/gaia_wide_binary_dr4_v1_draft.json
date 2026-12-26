@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "preregistration_id": "gaia-wide-binary-dr4-v1-draft",
+  "created_date": "2026-12-25",
+  "status": "draft_awaiting_pi_freeze_not_executed",
+  "fit_authorized": false,
+  "blinded": true,
+  "prior_knowledge_disclosure": [
+    "EMRF already holds Chae's Gaia DR3 200 pc sample (Zenodo 8270396) and ran a DR3 compatibility analysis.",
+    "Pre-DR4 2025-2026 literature (GAIA-014 through GAIA-020) shows intense disagreement between full-median estimators and calibrated mixture likelihoods.",
+    "Cassini/DE440 (EXO-030, arXiv:2602.17884) tightened Solar System quadrupole Q_2 constraints on the Milky Way MOND external-field boost to <=2% at 95% CL.",
+    "No Gaia DR4 wide-binary relative velocities or accelerations have been queried for this draft."
+  ],
+  "data_source": {
+    "release": "ESA Gaia DR4 (2026-12-02, 66-month baseline)",
+    "archive_tap": "https://gea.esac.esa.int/tap-server/tap",
+    "catalogue_refs": ["GAIA-001", "GAIA-005", "GAIA-012", "GAIA-020"],
+    "selection_function_toolkit": "https://www.cosmos.esa.int/web/gaia/dr4-survey-selection-function-toolkit"
+  },
+  "mandatory_dr4_hygiene_filters_gaia_012": [
+    {
+      "rule": "tentative_parallax_bias",
+      "requirement": "Apply ESA DR4 tentative_parallax_bias correction with the documented minus sign; verify sign convention against ESA documentation before querying outcomes."
+    },
+    {
+      "rule": "nss_missing_parallax_pm_in_gaia_source",
+      "requirement": "Join gaiadr4.gaia_source with gaiadr4.nss_two_body_orbit / nss tables to recover ~3M NSS binaries missing parallax/proper-motion entries in gaia_source (known issue updated 2026-12-21)."
+    },
+    {
+      "rule": "duplicate_pairs_under_120_mas",
+      "requirement": "Exclude or flag the 118,920 known duplicate source pairs separated by <120 mas."
+    },
+    {
+      "rule": "erroneous_has_epoch_rv_flag",
+      "requirement": "Do not select radial-velocity completeness using has_epoch_rv = true alone for the 296.5M fainter stars affected by the DR4 flag defect; verify RV SNR and epoch count directly."
+    },
+    {
+      "rule": "epoch_photometry_error_renormalization",
+      "requirement": "Apply DR4 epoch-photometry uncertainty renormalization where photometric variability is used to flag unresolved companions."
+    },
+    {
+      "rule": "scan_law_variability_excess",
+      "requirement": "Account for scan-law variability excess (16.2% / 30% regimes documented in DR4 known issues) when rejecting variable inner binaries."
+    }
+  ],
+  "contamination_and_multiplicity_cuts_gaia_005": {
+    "nss_solutions_table": "gaiadr4.nss_two_body_orbit and gaiadr4.nss_non_linear_spectro / resolved pair tables (32.24M NSS solutions, ~40x DR3)",
+    "exclude_resolved_multiples": "Exclude systems flagged as candidate triples or quadruples (~940k DR4 candidates) and any companion with RUWE/astrometric-acceleration excess inside the frozen threshold.",
+    "exclude_optical_pairs": "Exclude chance alignments flagged in DR4 optical_pair table (10.49M entries).",
+    "mass_luminosity_relation": "Freeze a single color-magnitude/mass relation and metallicity treatment before querying velocities."
+  },
+  "statistical_estimator_gaia_020": {
+    "primary_method": "Calibrated mixture-likelihood estimator following Boufourou (2026, arXiv:2608.24556) explicitly modeling true wide binaries, residual unresolved inner triples (fraction f_triple profiled/marginalized), and chance alignments.",
+    "target_stat_precision": "sigma_stat(gamma) < 0.005 (projected DR4 statistical precision)",
+    "forbidden_sole_estimator": "Do not report a raw uncalibrated full-median velocity ratio alone; estimator forensics show 20-30% residual triples can mimic gamma = 1.08-1.13 under Newtonian gravity."
+  },
+  "comparators_and_cross_checks": [
+    "Newtonian gravity baseline (gamma = 1.0) with modeled triple contamination and DR4 astrometric/RV covariance.",
+    "AQUAL / QUMOND with Milky Way external field effect (EFE) comparator.",
+    "Cross-check against Cassini/DE440 Solar System quadrupole Q_2 constraint (EXO-030, arXiv:2602.17884; <=2% MW MOND boost at Sun at 95% CL) as an external low-acceleration consistency bound."
+  ],
+  "required_before_freeze": [
+    "PI approval of distance limit (e.g., d <= 200 pc vs. 250 pc), RUWE/NSS cuts, and exact mass-luminosity calibration.",
+    "Synthetic end-to-end recovery benchmark passing with injected Newtonian+triple and MOND+EFE populations.",
+    "SHA-256 freeze of this protocol and query SQL prior to downloading outcome-relevant DR4 wide-binary kinematics."
+  ]
+}

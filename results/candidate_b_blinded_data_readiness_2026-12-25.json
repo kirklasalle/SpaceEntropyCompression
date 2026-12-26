@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-25T22:47:42.697170+00:00",
+  "evidence_class": "blinded_metadata_readiness_audit",
+  "blinding_preserved": true,
+  "outcome_values_read": false,
+  "sealed_file_opened": false,
+  "local_cms_hig_24_002_zip_audit": {
+    "present": true,
+    "path": "data/external/candidate_b/raw/hepdata_ins3161000_v1_original.zip",
+    "bytes": 1142425,
+    "sha256": "9a3f9a6d59dcb35ced2fcc29dd5b5f5dc76784ca5cc11776631de3a0fbd471c6",
+    "entry_count": 34,
+    "has_pyhf_or_likelihood_workspace": false,
+    "workspace_like_files": [],
+    "tables_metadata": [
+      {
+        "name": "Limits, ggF, narrow width",
+        "data_file": "Limits_NWA_ggH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the ggF production cross section times branching fraction for the process pp --> X --> ZZ for a narrow-width resonance."
+      },
+      {
+        "name": "Limits, VBF, narrow width",
+        "data_file": "Limits_NWA_VBFH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the VBF production cross section times branching fraction for the process pp --> X --> ZZ for a narrow-width resonance."
+      },
+      {
+        "name": "Limits, VBF fraction profiled, narrow width",
+        "data_file": "Limits_NWA_inclusive.yaml",
+        "description": "Observed and expected 95% CL upper limits on the production cross section times branching fraction for the process pp --> X --> ZZ with the VBF fraction profiled for a narrow-width resonance."
+      },
+      {
+        "name": "Limits, ggF, GammaX = 1 GeV",
+        "data_file": "Limits_W1_ggH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the ggF production cross section times branching fraction for the process pp --> X --> ZZ for GammaX = 1 GeV."
+      },
+      {
+        "name": "Limits, VBF, GammaX = 1 GeV",
+        "data_file": "Limits_W1_VBFH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the VBF production cross section times branching fraction for the process pp --> X --> ZZ for GammaX = 1 GeV."
+      },
+      {
+        "name": "Limits, ggF, GammaX = 10 GeV",
+        "data_file": "Limits_W10_ggH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the ggF production cross section times branching fraction for the process pp --> X --> ZZ for GammaX = 10 GeV."
+      },
+      {
+        "name": "Limits, VBF, GammaX = 10 GeV",
+        "data_file": "Limits_W10_VBFH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the VBF production cross section times branching fraction for the process pp --> X --> ZZ for GammaX = 10 GeV."
+      },
+      {
+        "name": "Limits, ggF, GammaX = 100 GeV",
+        "data_file": "Limits_W100_ggH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the ggF production cross section times branching fraction for the process pp --> X --> ZZ for GammaX = 100 GeV."
+      },
+      {
+        "name": "Limits, VBF, GammaX = 100 GeV",
+        "data_file": "Limits_W100_VBFH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the VBF production cross section times branching fraction for the process pp --> X --> ZZ for GammaX = 100 GeV."
+      },
+      {
+        "name": "Limits, ggF, mass-width scan",
+        "data_file": "Limits_2D_ggH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the ggF production cross section times branching fraction for the process pp --> X --> ZZ as a function of resonance mass and width."
+      },
+      {
+        "name": "Limits, VBF, mass-width scan",
+        "data_file": "Limits_2D_VBFH.yaml",
+        "description": "Observed and expected 95% CL upper limits on the VBF production cross section times branching fraction for the process pp --> X --> ZZ as a function of resonance mass and width."
+      }
+    ],
+    "grids_2d_independent_axes_only": {
+      "Limits_2D_ggH.yaml": {
+        "dependent_variables_read": false,
+        "independent_variables": [
+          {
+            "name": "$m_X$",
+            "units": "GeV",
+            "n_rows": 809,
+            "n_unique_numeric": 424,
+            "min": 130,
+            "max": 3000
+          },
+          {
+            "name": "$\\Gamma_X$",
+            "units": "GeV",
+            "n_rows": 809,
+            "n_unique_numeric": 612,
+            "min": 0,
+            "max": 900
+          }
+        ]
+      },
+      "Limits_2D_VBFH.yaml": {
+        "dependent_variables_read": false,
+        "independent_variables": [
+          {
+            "name": "$m_X$",
+            "units": "GeV",
+            "n_rows": 809,
+            "n_unique_numeric": 424,
+            "min": 130,
+            "max": 3000
+          },
+          {
+            "name": "$\\Gamma_X$",
+            "units": "GeV",
+            "n_rows": 809,
+            "n_unique_numeric": 612,
+            "min": 0,
+            "max": 900
+          }
+        ]
+      }
+    }
+  },
+  "datacite_metadata": [
+    {
+      "catalogue_id": "PART-014",
+      "label": "CMS-HIG-24-002 heavy scalar X->ZZ->4l",
+      "doi": "10.17182/hepdata.172455",
+      "datacite_url": "https://api.datacite.org/dois/10.17182%2Fhepdata.172455",
+      "outcome_values_read": false,
+      "ok": true,
+      "publication_year": 2026,
+      "version": "1",
+      "titles": [
+        "Search for a new heavy scalar resonance decaying to a pair of Z bosons in the four-lepton final state in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+      ],
+      "description_mentions_likelihood": false,
+      "rights": [],
+      "formats": [],
+      "hepdata_landing_url": "https://www.hepdata.net/record/ins3161000",
+      "related_identifiers_count": 3
+    },
+    {
+      "catalogue_id": "PART-007",
+      "label": "CMS off-shell Higgs ZZ+WW width & compositeness",
+      "doi": "10.17182/hepdata.181167",
+      "datacite_url": "https://api.datacite.org/dois/10.17182%2Fhepdata.181167",
+      "outcome_values_read": false,
+      "ok": true,
+      "publication_year": 2026,
+      "version": "1",
+      "titles": [
+        "Off-shell Higgs boson measurements: Yukawa couplings, self-coupling, compositeness, and width"
+      ],
+      "description_mentions_likelihood": false,
+      "rights": [],
+      "formats": [],
+      "hepdata_landing_url": "https://www.hepdata.net/record/ins3183548",
+      "related_identifiers_count": 2
+    },
+    {
+      "catalogue_id": "PART-011_CMS",
+      "label": "CMS Run 2 HH combination",
+      "doi": "10.17182/hepdata.165282",
+      "datacite_url": "https://api.datacite.org/dois/10.17182%2Fhepdata.165282",
+      "outcome_values_read": false,
+      "ok": true,
+      "publication_year": 2025,
+      "version": "1",
+      "titles": [
+        "Combination of searches for nonresonant Higgs boson pair production in proton-proton collisions at $\\sqrt{s}$= 13 TeV"
+      ],
+      "description_mentions_likelihood": false,
+      "rights": [],
+      "formats": [],
+      "hepdata_landing_url": "https://www.hepdata.net/record/ins3065780",
+      "related_identifiers_count": 3
+    },
+    {
+      "catalogue_id": "PART-004",
+      "label": "ATLAS off-shell H*->ZZ->4l (NSBI)",
+      "doi": "10.17182/hepdata.156805",
+      "datacite_url": "https://api.datacite.org/dois/10.17182%2Fhepdata.156805",
+      "outcome_values_read": false,
+      "ok": true,
+      "publication_year": 2025,
+      "version": "1",
+      "titles": [
+        "Measurement of off-shell Higgs boson production in the $H^*\\rightarrow ZZ\\rightarrow 4\\ell$ decay channel using a neural simulation-based inference technique in 13 TeV $pp$ collisions with the ATLAS detector"
+      ],
+      "description_mentions_likelihood": false,
+      "rights": [],
+      "formats": [],
+      "hepdata_landing_url": "https://www.hepdata.net/record/ins2854934",
+      "related_identifiers_count": 3
+    }
+  ],
+  "inspire_metadata": [
+    {
+      "catalogue_id": "PART-014",
+      "label": "CMS-HIG-24-002",
+      "query": "arxiv:2605.26462",
+      "outcome_values_read": false,
+      "ok": true,
+      "inspire_id": "3161000",
+      "hepdata_record_url": "https://www.hepdata.net/record/ins3161000",
+      "title": "Search for a new heavy scalar resonance decaying to a pair of Z bosons in the four-lepton final state in proton-proton collisions at $ \\sqrt{s}=13 $ TeV",
+      "earliest_date": "2026-05-26",
+      "dois": [
+        "10.1007/JHEP10(2026)006",
+        "10.1007/JHEP10(2026)006"
+      ],
+      "arxiv": [
+        "2605.26462"
+      ]
+    },
+    {
+      "catalogue_id": "PART-007",
+      "label": "CMS off-shell ZZ+WW (HIG-25-003)",
+      "query": "arxiv:2607.23352",
+      "outcome_values_read": false,
+      "ok": true,
+      "inspire_id": "3183548",
+      "hepdata_record_url": "https://www.hepdata.net/record/ins3183548",
+      "title": "Off-shell Higgs boson measurements: Yukawa couplings, self-coupling, compositeness, and width",
+      "earliest_date": "2026-07-25",
+      "dois": [],
+      "arxiv": [
+        "2607.23352"
+      ]
+    },
+    {
+      "catalogue_id": "PART-001",
+      "label": "ATLAS full Run 2 Higgs combo (HIGP-2025-16)",
+      "query": "arxiv:2608.07332",
+      "outcome_values_read": false,
+      "ok": true,
+      "inspire_id": "3188737",
+      "hepdata_record_url": "https://www.hepdata.net/record/ins3188737",
+      "title": "Combination of Higgs boson measurements at $\\sqrt{s} =$ 13 TeV and their interpretations by the ATLAS experiment",
+      "earliest_date": "2026-08-07",
+      "dois": [],
+      "arxiv": [
+        "2608.07332"
+      ]
+    },
+    {
+      "catalogue_id": "PART-011",
+      "label": "ATLAS+CMS Run 2 HH combo (HIGP-2025-18)",
+      "query": "arxiv:2602.23991",
+      "outcome_values_read": false,
+      "ok": true,
+      "inspire_id": "3124422",
+      "hepdata_record_url": "https://www.hepdata.net/record/ins3124422",
+      "title": "Combination of ATLAS and CMS Searches for Higgs Boson Pair Production at <math display=\"inline\"><mrow><msqrt><mrow><mi>s</mi></mrow></msqrt><mo>=</mo><mn>13</mn><mtext> </mtext><mtext> </mtext><mi>TeV</mi></mrow></math>",
+      "earliest_date": "2026-02-27",
+      "dois": [
+        "10.1103/27s7-2frt",
+        "10.1103/27s7-2frt"
+      ],
+      "arxiv": [
+        "2602.23991"
+      ]
+    },
+    {
+      "catalogue_id": "PART-008",
+      "label": "ATLAS Run 2+3 H->mumu (HIGP-2025-20)",
+      "query": "arxiv:2612.11444",
+      "outcome_values_read": false,
+      "ok": true,
+      "inspire_id": "3239612",
+      "hepdata_record_url": "https://www.hepdata.net/record/ins3239612",
+      "title": "Measurement of the $H \\rightarrow μ^{+} μ^{-}$ decay in $pp$ collisions with the ATLAS detector",
+      "earliest_date": "2026-12-07",
+      "dois": [],
+      "arxiv": [
+        "2612.11444"
+      ]
+    },
+    {
+      "catalogue_id": "PART-021",
+      "label": "CMS heavy scalar->ttbar (HIG-22-013)",
+      "query": "arxiv:2507.05119",
+      "outcome_values_read": false,
+      "ok": true,
+      "inspire_id": "2942928",
+      "hepdata_record_url": "https://www.hepdata.net/record/ins2942928",
+      "title": "Search for heavy pseudoscalar and scalar bosons decaying to a top quark pair in proton–proton collisions at $\\sqrt{s} = 13\\,\\textrm{TeV}$",
+      "earliest_date": "2025-07-07",
+      "dois": [
+        "10.1088/1361-6633/ae2207",
+        "10.1088/1361-6633/ae2207"
+      ],
+      "arxiv": [
+        "2507.05119"
+      ]
+    }
+  ],
+  "manual_browser_checklist_for_pi": [
+    "Open https://www.hepdata.net/record/ins3161000 (PART-014, CMS-HIG-24-002 published JHEP 10 (2026) 006) — check if a v2 submission adds pyhf/HistFactory JSON likelihoods or interference tables beyond v1.",
+    "Open https://www.hepdata.net/record/ins3183548 (PART-007, CMS off-shell ZZ+WW width & compositeness) — check 'Additional Resources' for likelihood/workspace JSON without reading limit plots.",
+    "Open https://www.hepdata.net/record/ins2942928 (PART-021, CMS heavy scalar -> ttbar) — check for 2D mass-width interference scan tables / workspaces.",
+    "Open https://www.hepdata.net/record/ins3124422 (PART-011, ATLAS+CMS Run 2 HH combo) — check for likelihood JSON / contour YAML.",
+    "Open https://www.hepdata.net/record/156805 (PART-004, ATLAS off-shell ZZ->4l NSBI, DOI 10.17182/hepdata.156805) — DataCite metadata mentions likelihood; verify file format.",
+    "Check https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PAPERS/HIGP-2025-16/ (PART-001) and HIGP-2025-20 (PART-008) for HEPData posting status."
+  ]
+}

@@ -223,6 +223,8 @@ class SensitivityVariant:
     hydrostatic_flaring: bool = False
     inner_stellar_exponential: bool = False
     outer_exponential_tails: bool = False
+    truncate_nondecaying_outer_tails: bool = False
+    split_tail_at_cutoff: bool = False
     spherical_inner_bulge: bool = False
     regularize_bulge: bool = False
     use_leroy_geometry: bool = False
@@ -246,7 +248,8 @@ def sensitivity_variants() -> tuple[SensitivityVariant, ...]:
     )
 
 
-def outer_log_slope(radii: FloatArray, values: FloatArray) -> float | None:
+def outer_log_slope(radii: FloatArray, values: FloatArray, *,
+                    allow_truncate: bool = False) -> float | None:
     if values[-1] <= 0:
         return None
     positive_indices = np.flatnonzero(values > 0)
@@ -258,6 +261,8 @@ def outer_log_slope(radii: FloatArray, values: FloatArray) -> float | None:
     slopes = np.diff(np.log(values[selected])) / np.diff(radii[selected])
     mean_slope = float(np.mean(slopes))
     if mean_slope >= 0:
+        if allow_truncate:
+            return None
         raise ValueError("Outer exponential tail is not decaying and has no finite source mass")
     return mean_slope
 
@@ -353,6 +358,8 @@ class Source:
     inner_stellar_exponential: bool = False
     outer_exponential_tails: bool = False
     outer_log_slopes: tuple[float | None, ...] = (None, None, None)
+    outer_tail_truncated_components: tuple[str, ...] = ()
+    split_tail_at_cutoff: bool = False
     bulge_surface_radii_pc: FloatArray | None = None
     bulge_surface_sigma: FloatArray | None = None
     bulge_density_radii_pc: FloatArray | None = None
@@ -491,12 +498,19 @@ def build_source(profile: Profile, geometry: Geometry, envelope: Envelope, *,
         hi_sigma, h2_sigma = hydrostatic_gas_widths(
             scaled_radii, sigma, z0, hi_sigma, h2_sigma)
 
-    component_slopes = []
+    component_slopes: list[float | None] = []
+    truncated_components: list[str] = []
     for label, row in zip(("stars", "HI", "H2"), sigma, strict=True):
         try:
             slope = None
             if variant.outer_exponential_tails:
-                slope = outer_log_slope(scaled_radii, row)
+                slope = outer_log_slope(
+                    scaled_radii,
+                    row,
+                    allow_truncate=variant.truncate_nondecaying_outer_tails,
+                )
+                if variant.truncate_nondecaying_outer_tails and row[-1] > 0 and slope is None:
+                    truncated_components.append(label)
         except ValueError as exc:
             raise ValueError(f"{label}: {exc}") from exc
         component_slopes.append(slope)
@@ -529,6 +543,8 @@ def build_source(profile: Profile, geometry: Geometry, envelope: Envelope, *,
         inner_stellar_exponential=variant.inner_stellar_exponential,
         outer_exponential_tails=variant.outer_exponential_tails,
         outer_log_slopes=slopes,
+        outer_tail_truncated_components=tuple(truncated_components),
+        split_tail_at_cutoff=variant.split_tail_at_cutoff,
         bulge_surface_radii_pc=bulge_radii,
         bulge_surface_sigma=bulge_surface,
         bulge_density_radii_pc=bulge_density_radii,

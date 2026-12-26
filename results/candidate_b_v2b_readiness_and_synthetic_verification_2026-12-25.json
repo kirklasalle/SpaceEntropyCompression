@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-26T03:12:56.139355+00:00",
+  "evidence_class": "preregistered_blinded_v2b_harness_and_synthetic_histfactory_verification",
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v2b-external-hepdata-likelihoods",
+  "preregistration_sha256": "9082c073d3ef6a546fd44ad930c98af85f4f913e010ef2d6e862c1fe90698402",
+  "sealed_outcomes_sha256": "e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3",
+  "sealed_file_opened": false,
+  "network_hepdata_requests_made": 0,
+  "candidate_confirmed": false,
+  "external_archives_present_count": 0,
+  "external_archives_total_targets": 5,
+  "external_archives_status": "awaiting_manual_browser_hepdata_archives",
+  "external_archives": [
+    {
+      "record_id": "ins3161000_v2plus",
+      "catalog_ref": "PART-014",
+      "expected_local_glob": "hepdata_ins3161000_v2*.zip",
+      "present_locally": false,
+      "detected_tier": null,
+      "status": "awaiting_manual_browser_download"
+    },
+    {
+      "record_id": "ins3183548",
+      "catalog_ref": "PART-007",
+      "expected_local_glob": "*ins3183548*.zip",
+      "present_locally": false,
+      "detected_tier": null,
+      "status": "awaiting_manual_browser_download"
+    },
+    {
+      "record_id": "hepdata_156805",
+      "catalog_ref": "PART-004",
+      "expected_local_glob": "*156805*.zip",
+      "present_locally": false,
+      "detected_tier": null,
+      "status": "awaiting_manual_browser_download"
+    },
+    {
+      "record_id": "ins2942928",
+      "catalog_ref": "PART-021",
+      "expected_local_glob": "*ins2942928*.zip",
+      "present_locally": false,
+      "detected_tier": null,
+      "status": "awaiting_manual_browser_download"
+    },
+    {
+      "record_id": "ins3124422",
+      "catalog_ref": "PART-011",
+      "expected_local_glob": "*ins3124422*.zip",
+      "present_locally": false,
+      "detected_tier": null,
+      "status": "awaiting_manual_browser_download"
+    }
+  ],
+  "synthetic_histfactory_verification": {
+    "synthetic_gate_passed": true,
+    "constructive_dispersive_case": {
+      "mu4_hat_GeV": 0.0,
+      "q_at_mu4_hat": 0.0,
+      "q_at_sm_mu4_zero": 0.0,
+      "sm_nuisance_pull_max_abs": 1.3524161670871045e-07,
+      "mu4_excl_95cl_GeV": 33.87662761617215,
+      "q_at_mu4_excl": 3.841458820699536,
+      "threshold_abs_err": 5.412115200442713e-12,
+      "net_signal_plus_interference_events_at_excl": 38.76977150129169
+    },
+    "destructive_net_deficit_case": {
+      "mu4_hat_GeV": 0.0,
+      "q_at_mu4_hat": 0.0,
+      "q_at_sm_mu4_zero": 0.0,
+      "sm_nuisance_pull_max_abs": 1.3524161670871045e-07,
+      "mu4_excl_95cl_GeV": 30.52411494043527,
+      "q_at_mu4_excl": 3.841458820780659,
+      "threshold_abs_err": 8.653477934217335e-11,
+      "net_signal_plus_interference_events_at_excl": -32.50967747887389
+    }
+  }
+}

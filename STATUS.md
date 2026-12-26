@@ -9,7 +9,7 @@ versions remain in Git history and the [correction archive](docs/archive/antigra
 | Candidate A | Kirk authorized testing all three C_m options, choosing the full-density route for option 3; not selection of one final theory |
 | Candidate A option 1 | 81 fluid/observer/normalization checks plus vacuum checks pass; conditional GR consistency, not independent empirical confirmation |
 | Candidate A SPARC test | Frozen option-2 test remains **rejected**: Delta_Q_cons = 98,216 (T1) and 100,067 (T2) against 388.2 in 153 galaxies. All 6,621 result fields reproduced within frozen tolerances. Original assistant-proposed provenance preserved; testing is now author-authorized. Not blind; option 2 only |
-| Candidate A option 3 | The [reconstruction specification](docs/EMRF_CANDIDATE_A_OPTION3_RECONSTRUCTION_SPEC_2026-11-04.md) and [protocol](knowledgebase/candidate_a_option3_reconstruction_protocol.json) remain frozen (SHA-256 `CD9687DD…16270518`; non-blind/post-data). Frozen-v1 V3 still fails at **2.27% versus 0.5%**. Under Kirk-approved [amendment 1](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_1_segmented_quadrature.json), the full model-only run passes V3 (`2.79e-4`) and V3b (`2.08e-15`); V4 is reported for 20 cases. The [independent spherical-projection recheck](results/candidate_a_option3_projection_recheck_2026-11-05_r2.json) passes all 20 cases at max relative error `6.18e-4`, with no integration warnings. V1 nevertheless remains incomplete: 11 of 20 outer-tail sources have non-decaying tails and no finite source mass. V5 is incomplete: 10/12 variants reported; outer-tail and spherical-bulge source failures remain. A proposed non-fit-authorizing [amendment 2 draft](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json) (`fit_authorized: false`, awaiting physicist review) and opt-in PAVA bulge regularization + bounded GPU kernel caching have been prepared without unblocking or performing any observational fit. **Fit blocked; no observational verdict**; see the [sensitivity artifact](results/candidate_a_option3_sensitivity_validation_2026-11-04.json) |
+| Candidate A option 3 | The [reconstruction specification](docs/EMRF_CANDIDATE_A_OPTION3_RECONSTRUCTION_SPEC_2026-11-04.md) and [protocol](knowledgebase/candidate_a_option3_reconstruction_protocol.json) remain frozen (SHA-256 `CD9687DD…16270518`; non-blind/post-data). Frozen-v1 V3 still fails at **2.27% versus 0.5%**. Under Kirk-approved [amendment 1](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_1_segmented_quadrature.json), V3 (`2.79e-4`) and V3b (`2.08e-15`) pass on primary sources, while V1/V5 had `11/20` non-decaying outer-tail and `8` raw-Abel bulge failures. Under Kirk-approved [amendment 2](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json) (`5d86a74d…b0f5`) and [amendment 3](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_3_tail_cutoff_knot.json) (`b3d0223c…026c`, retaining `source.cutoff_pc` as an exact radial panel boundary before the infinite tail), **all model-only gates pass (`all_model_only_gates_passed: true`)**: V1 `240/240` (`6.004e-4 < 1e-3`), V2 `true`, V3 `120/120` (`1.212e-3 < 0.005`, `DDO154` `1.046e-4`), V3b `50/50` (`1.050e-15 < 1e-10`), V4 `20/20` (`reported_model_only`), and V5 `12/12` variants (`180/180` on both repaired variants); see [amendment 3 artifact](results/candidate_a_option3_amendment3_full_validation_2026-12-25.json). **`fit_authorized: false` (`observed_velocities_parsed: false`, ready for explicit PI fit-execution order; no observational verdict yet)** |
 | GPU resource | GTX 1050 Ti, 4 GiB dedicated VRAM, float64 CuPy/CUDA-12 path verified; optional `gpu` extra and [runbook](docs/site/development/gpu-compute.md). Latest amended V3 CPU path took 1066.14 s; GPU V3b took 881.96 s including first use/transfers. Validation timings, not fit-time estimates; peak memory was not measured. User-reported shared memory is not dedicated VRAM |
 | Candidate B first test | Restricted quadratic bulk-scalar Higgs portal with exact mass matching and lower-bound widths; preregistered ATLAS joint-contour check gives conditional compatibility and mu4 bounds |
 | Candidate B extended tests | Second frozen preregistration. The ATLAS global-mu likelihood gives kappa_lo = 0.97059, compatible with limit. The width-matched CMS-HIG-24-002 comparison is the stronger mu4 bound at 3 of 12 grid points. Both are bounds, not support for B |
@@ -86,3 +86,81 @@ engineering and software-correctness verification, not empirical confirmation):
 - **Static typing, lint, docs & packaging:** `mypy --config-file pyproject.toml -p emrf` clean (`42` source files), focused `ruff` checks clean, `tools/generate_docs_reference.py --check` clean, `tools/validate_release_metadata.py` clean (`1.0.0`), `mkdocs build --strict` clean, isolated `emergent_matter_model-1.0.0-py3-none-any.whl` build + `emrf doctor` (`60` commands, `HEALTHY`) + `emrf kb validate` (`96` nodes, `113` edges) clean.
 - **JavaFX & MCP:** `5/5` Maven JUnit tests pass in `emergent_matter_model/javafx_client` (`BUILD SUCCESS`); `6/6` `.mcp/tests/test_emrf_mcp.py` unit tests pass after decoupling the external `.mcp` submodule and ImpressionCore directive files (`docs/archive/antigravity_recovery/**` preserved).
 - **Provenance preservation:** All seven SHA-256 provenance- and recovery-locked files (`black_hole_horizon_entropy.py`, `pantheon_inference.py`, `sparc_real_analysis.py`, `sparc_marginalized_a0.py`, `fetch_real_data.py`, `evaluate_candidate_a_all_options.py`, `evaluate_candidate_b_cms_resonance.py`) remain byte-identical to `HEAD`; `verify_antigravity_recovery.verify()` verified all `47` preserved records and `2` derived extracts.
+
+## December 25, 2026 new-findings catalogue & readiness checkpoint
+
+Software, literature-catalogue, model-only, theory-only, blinded-metadata, and
+standard-cosmology baseline outputs only — **not empirical confirmation of
+Candidate A or Candidate B**, and **no fit authorized**:
+
+- **Reference catalogue (`knowledgebase/library/new_findings/`):** **256** cited
+  entries across 8 domains (January 2025 – December 25, 2026), **50** image-bearing
+  entries, **26** blinded Candidate B entries (`SEALED_candidate_b_outcome_values_2026-12-25.md`),
+  `0` QA warnings, `0` redirect URLs, `0` blinding leaks. Companion synthesis:
+  [EMRF_RELEVANCE_DIGEST_2026-12-25.md](knowledgebase/library/new_findings/EMRF_RELEVANCE_DIGEST_2026-12-25.md).
+- **Candidate A Option-3 Draft Amendment 2 (`fit_authorized: false`):** Strictly
+  opt-in `truncate_nondecaying_outer_tails` added to `tools/candidate_a_option3_reconstruction.py`
+  (defaults preserve frozen-v1/Amendment-1 behavior). Model-only checks
+  ([artifact](results/candidate_a_option3_amendment2_draft_check_2026-12-25.json))
+  reproduce all `11/20` strict v1 outer-tail failures and `8` negative raw Abel
+  bulges, then pass `20/20` truncated outer-tail (`1.02e-8`), `20/20` PAVA
+  non-negative spherical-bulge (`6.00e-4`), and `20/20` `GAL-006` DM-free CO
+  scale-height (`79.1 pc` vs `64.0 pc`) cases without parsing observed velocities.
+  Source matrix: [EMRF_CANDIDATE_A_OPTION3_2026_SOURCES_QUALIFICATION.md](docs/EMRF_CANDIDATE_A_OPTION3_2026_SOURCES_QUALIFICATION.md).
+- **Candidate A Gaia DR4 & astrometry (`synthetic` vs `real_epoch` benchmark):**
+  Added real-schema Gaia DR4 `EPOCH_ASTROMETRY` loader and Thiele–Innes along-scan
+  predictor to `emergent_matter_model/fit_astrometry.py`. Evaluated on real 79
+  AGIS-accepted transits (`697` CCDs, source `33951441597212928`;
+  [benchmark](results/gaia_dr4_epoch_astrometry_benchmark_2026-12-25.json), max
+  Kepler residual `3.55e-15 rad`). Draft DR4 wide-binary protocol
+  ([gaia_wide_binary_dr4_v1_draft.json](research/preregistrations/gaia_wide_binary_dr4_v1_draft.json))
+  remains `blinded: true, fit_authorized: false`; synthetic 3-component
+  mixture-likelihood recovery benchmark
+  ([artifact](results/gaia_dr4_mixture_likelihood_synthetic_benchmark_2026-12-25.json))
+  passes (`naive_bias = +0.1583` vs `mle_bias = +0.0046 ± 0.00396` on Newtonian
+  with 25% triples).
+- **Candidate B blinded readiness & theory-only upgrades (`outcome_values_read: false`):**
+  Blinded metadata audit ([artifact](results/candidate_b_blinded_data_readiness_2026-12-25.json))
+  confirms DataCite `4/4`, INSPIRE `6/6`, no `pyhf` workspaces in local pinned
+  CMS-HIG-24-002 v1 zip, and no HEPData links yet posted on `HIGP-2025-16` /
+  `HIGP-2025-20`. Five `hepdata.net` records remain pending manual browser check
+  (Chrome remote debugging unavailable; never bypassing Cloudflare). Draft v2
+  protocol ([candidate_b_v2_interference_and_likelihood_preregistration_draft.json](knowledgebase/candidate_b_v2_interference_and_likelihood_preregistration_draft.json))
+  awaits PI review. Theory-only one-loop partial-width & coherent `gg -> ZZ`
+  interference calculator (`tools/candidate_b_interference_and_loops.py`;
+  [artifact](results/candidate_b_interference_and_loops_theory_benchmark_2026-12-25.json))
+  reproduces `Gamma_SM(125.25 GeV) = 4.303 MeV` smoothly through `3000 GeV` and
+  estimates ~`+14.5%` to `+15.3%` fractional interference shift on the benchmark
+  resonance window (proxy continuum amplitude).
+- **Data catalog & baseline upgrades (`baseline_only_not_EMRF`):** Curated and
+  packaged `data_catalog.json` updated to **30 datasets** (**17 `existing_holding`**,
+  **13 `planned`**), byte-identical parity, with newly pinned holdings imported
+  into `ContentAddressedStore` and verified via recovery drill
+  (`knowledgebase/library/drills/restore-2026-12-25.json`). Full-covariance
+  flat-ΛCDM baselines ([artifact](results/real_data_followup/regime_baseline_upgrades_2026-12-25.json)):
+  **DESI DR2 BAO** `Omega_m = 0.2975` (`chi2 = 10.271 / 11`), **DES-Dovekie**
+  `Omega_m = 0.3287` (`chi2 = 1631.77 / 1819`), **Union3** `Omega_m = 0.3559`
+  (`chi2 = 23.958 / 21`), **GWOSC GWTC-6.0** `492` event keys (incl. `GW250114`),
+  **Bullet Cluster** `146` JWST SL rows, **Euclid DR1 ECLIPSE** `26,662` rows.
+
+## December 25, 2026 — Path 1A, Path 1B & Candidate B v2-A execution
+
+- **Candidate A Option 3 — Path 1A (Amendment 2 frozen, `fit_authorized: false`):**
+  Kirk approved freezing [Amendment 2](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json)
+  (SHA-256 `5d86a74d1b403c07d4ab2f65aa78e3a5bfbff3df7b5ff5ebd1de41ccbb79b0f5`).
+  Full model-only validation ([artifact](results/candidate_a_option3_amendment2_full_validation_2026-12-25.json),
+  SHA-256 `c9a04b77…1d2f`, `693.9s` on GTX 1050 Ti float64 + CPU):
+  - **V1 PASS:** `60/60` live + `180/180` unchanged built (`240/240` valid), worst error `6.004e-4 < 1e-3`.
+  - **V2 PASS** (no second helium factor).
+  - **V3b PASS:** GPU vs CPU float64 `1.167e-15 < 1e-10` across `50` cases.
+  - **V4 PASS:** `reported_model_only` (`20/20`, `0` failures; `Vobs`/`errV` never parsed).
+  - **V5 COMPLETE (`12/12` variants):** both repaired variants report all `180/180` cases.
+  - **V3 PARTIAL FAIL under Amendment 2 (`all_model_only_gates_passed: false`):** PAVA `spherical_inner_bulge` passes **`60/60`** (max `1.212e-3 < 0.005`), whereas `outer_exponential_tails` exceeded `0.005` on **`6/60` `DDO154` cases** (max **`8.171e-3`**) because omitting `source.cutoff_pc` (`1456.28 pc`) from radial breakpoints integrated a single infinite-tail panel across truncated HI's step drop beyond `radii[-1]` (`1315.35 pc`).
+- **Candidate A Option 3 — Action 1A (Amendment 3 frozen, all model-only gates green, `fit_authorized: false`):**
+  Kirk approved freezing [Amendment 3](knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_3_tail_cutoff_knot.json)
+  (SHA-256 `b3d0223cf42f2974b0c7d7b7df7646c20fe48e10f9d3a1164314aae4ecc2026c`), activating opt-in `split_tail_at_cutoff=True` under `outer_exponential_tails` while keeping frozen v1, Amendment 1, and Amendment 2 byte-identical. Full GTX 1050 Ti + CPU validation ([artifact](results/candidate_a_option3_amendment3_full_validation_2026-12-25.json), SHA-256 `062a02bbb3599403601c6a91c2e0afbffb6c76f9d9546931c714992b8642adc6`, `657.6s`): **`all_model_only_gates_passed: true`** (`fit_ready_for_pi_execution_order: true`, `fit_authorized: false`, `observed_velocities_parsed: false`), with **`DDO154` V3 reduced ~`78x` to `1.046e-4`**, global V3 **`120/120` pass** (`max 1.212e-3 < 0.005`), V1 `240/240` (`6.004e-4`), V2 `true`, V3b `50/50` (`1.050e-15`), V4 `20/20` (`reported_model_only`), and V5 `12/12` variants (`180/180` on both repaired variants). Ready for explicit PI decision on Action 1B (first observational SPARC fit).
+- **Candidate A Option 3 — Path 1B (MGE prototype & v2 draft):**
+  Implemented strictly non-negative NNLS Multi-Gaussian Expansion ([candidate_a_option3_mge.py](tools/candidate_a_option3_mge.py) →
+  [prototype artifact](results/candidate_a_option3_v2_mge_prototype_2026-12-25.json), `8af80a28…ed94`): **`10/10`** primary galaxies strictly non-negative, **`8/8`** previously failing Abel galaxies resolved, analytic vertical projection verified to **`3.64e-16`**. Draft v2 protocol: [candidate_a_option3_v2_mge_and_2026_sources_protocol_draft.json](knowledgebase/candidate_a_option3_v2_mge_and_2026_sources_protocol_draft.json).
+- **Candidate B — v2-A (frozen & executed; bounds only, never confirmation):**
+  Delegated scope split into **v2-A** (local pinned CMS-HIG-24-002 809-point 2D `(m_X, Gamma_X)` tables + smooth 1-loop widths + interference proxy sensitivity) and **v2-B** (deferred pending browser HEPData download / posting). Preregistration [candidate_b_v2a_interference_oneloop_preregistration.json](knowledgebase/candidate_b_v2a_interference_oneloop_preregistration.json) frozen at SHA-256 `de76803f38d67374c22dac1b72b3983715995871a4179289826cb25d78315383` *before* reading any `Limits_2D_*.yaml` `dependent_variables`. Result ([artifact](results/candidate_b_v2a_interference_oneloop_test_2026-12-25.json), `2c3dd1a2…f4608`; [report](docs/engineering/CANDIDATE_B_V2A_DECISION_AND_RESULTS_2026-12-25.md)): **`0` uncovered points**, **`2/12` stronger than ATLAS rate bounds** (`R^-1 = 100, m5 = 150`: `4.445 GeV`; `R^-1 = 1000, m5 = 150`: `4.372 GeV`), while `R^-1 = 1000, m5 = 600` softened from `285.0` (v1) to `538.6 GeV`. `SEALED_candidate_b_outcome_values_2026-12-25.md` remained unopened.

@@ -1,23 +1,66 @@
 {
-  "schema_version": "1.0.0",
-  "status": "proposed_draft_awaiting_physicist_review",
-  "fit_authorized": false,
-  "parent_protocol": "knowledgebase/candidate_a_option3_reconstruction_protocol.json",
-  "title": "Candidate A Option-3 Reconstruction Protocol v1 — Draft Amendment 2: Source Regularization and Outer Truncation",
-  "motivation": [
-    "Validation run results/candidate_a_option3_sensitivity_validation_2026-11-04.json found non-decaying outer HI/stellar profiles in 11/20 real THINGS galaxies (outer_exponential_tails variant failure) and negative Abel-inverted 3D bulge densities in IC2574 and NGC2403.",
-    "Until physically reviewed and formally signed off, real-data fitting remains unauthorized under Candidate A Option-3."
-  ],
-  "proposed_amendments": {
-    "bulge_regularization": {
-      "method": "Pool-Adjacent-Violators Algorithm (PAVA) non-increasing projection on the clipped inner excess Sigma_bulge(r) prior to Abel inversion.",
-      "guarantee": "Enforces dSigma_bulge/dr <= 0 pointwise so the Abel integral rho_bulge(r) >= 0 everywhere.",
-      "default_in_v1": false,
-      "flag": "regularize_bulge"
+  "schema_version": 1,
+  "protocol_id": "candidate-a-option3-reconstruction-v1-amendment-2-source-regularization",
+  "date": "2026-12-25",
+  "status": "approved_and_frozen_for_model_only_validation",
+  "approval": {
+    "approver": "Kirk LaSalle",
+    "date": "2026-12-25",
+    "scope": "Explicitly approved Path 1A (freeze Amendment 2 and run full model-only V1-V5 + V3/V3b CPU/GPU gates) alongside Path 1B (draft Option-3 v2 with MGE positive 3-D deprojection and 2026 source architecture).",
+    "limitations": [
+      "This approval does not authorize an observational rotation-velocity fit.",
+      "Observed SPARC velocities must not be parsed for these validation gates.",
+      "No candidate verdict or physical confirmation follows from model-only validation."
+    ]
+  },
+  "parent_protocols": [
+    {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol.json",
+      "sha256": "cd9687ddac497025e709fccc0c6baf3d40ae5bce92166b8c23fefeec16270518",
+      "status": "frozen_and_unchanged"
     },
-    "outer_support_truncation": {
-      "scope": "Non-decaying measured outer rings where mean d ln Sigma / d r >= 0.",
-      "policy": "Truncate smoothly or at fixed half-ring outer cutoff instead of unnormalizable positive-slope exponential extrapolation."
+    {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_1_segmented_quadrature.json",
+      "sha256": "d71702204520526730b78f2df0298db272cd1b210572f83e5a6d02aac2898c3c",
+      "status": "frozen_and_unchanged"
     }
-  }
+  ],
+  "amendment_scope": {
+    "inherited_quadrature": "axisymmetric_segmented_v1 (orders 64 and 128, float64 CPU/GPU) inherited unchanged from Amendment 1.",
+    "changes": [
+      {
+        "variant": "outer_exponential_tails",
+        "flag": "truncate_nondecaying_outer_tails",
+        "value": true,
+        "rule": "When a measured outer component has nonnegative mean terminal log-slope (d ln Sigma / dr >= 0) and therefore no finite-mass infinite exponential tail, fall back to the fixed half-ring outer cutoff instead of raising ValueError. Decaying outer components retain exponential tails unchanged.",
+        "motivation": "Resolves the 11/20 source construction failures in results/candidate_a_option3_sensitivity_validation_2026-11-04.json and aligns with GAL-001 (MHONGOOSE, arXiv:2606.18104), which finds no unambiguous sharp outer HI truncation in stacked late-type profiles."
+      },
+      {
+        "variant": "spherical_inner_bulge",
+        "flag": "regularize_bulge",
+        "value": true,
+        "rule": "Apply Pool-Adjacent-Violators Algorithm (PAVA) non-increasing projection onto the clipped inner excess Sigma_bulge(r) prior to Abel inversion, guaranteeing dSigma_bulge/dr <= 0 pointwise and rho_bulge(r) >= 0 everywhere.",
+        "motivation": "Resolves negative Abel-inverted 3-D bulge densities in all 8 previously failing galaxies (IC2574, NGC2403, NGC2841, NGC2976, NGC3198, NGC3521, NGC5055, NGC6946) without clipping negative 3-D values."
+      }
+    ],
+    "unchanged": [
+      "Primary 3-D source model, data, input SHA-256 hashes, censoring envelopes, 10-galaxy primary sample, and radius selection.",
+      "The other 10 sensitivity variants and their definitions.",
+      "The global (alpha, log10_rho0) parameter grid, nuisances, and error thresholds (V1 < 1e-3, V3 < 0.005, V3b < 1e-10).",
+      "Frozen v1 and Amendment 1 remain intact and immutable with their historical validation artifacts preserved."
+    ],
+    "application": "Governs model-only validation under Amendment 2 only; does not retroactively alter earlier artifacts or authorize fitting."
+  },
+  "retained_gates": {
+    "V1": "All 12 sensitivity variants x 20 galaxy/envelope pairs (240 sources) must construct with nonnegative 3-D densities and meet projection relative error < 1e-3 (using exact closed-form spherical_density_projection for spherical_inner_bulge).",
+    "V2": "No second helium factor applied after loading measured gas profiles.",
+    "V3": "Order 64 vs 128 segmented quadrature max |V64^2 - V128^2| / max(|V128^2|, 0.01) < 0.005.",
+    "V3b": "GPU vs CPU float64 axisymmetric_segmented_v1 max |V_GPU^2 - V_CPU^2| / max(|V_CPU^2|, 0.01) < 1e-10.",
+    "V4": "Model-only Newtonian descriptive comparison against SPARC Vgas, Vdisk, Vbul (Vobs and errV never parsed).",
+    "V5": "180-case fixed-grid sensitivity deltas complete across all 12/12 variants (combining Amendment 1's 10 completed variants with Amendment 2's 2 repaired variants)."
+  },
+  "fit_authorized": false,
+  "observed_velocities_parsed": false,
+  "observational_fit_performed": false,
+  "candidate_confirmed": false
 }

@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-25T23:58:25.777751+00:00",
+  "evidence_class": "theory_only_blinded_benchmark_no_lhc_data",
+  "outcome_values_read": false,
+  "sealed_file_opened": false,
+  "sm_like_one_loop_scan": [
+    {
+      "mass_GeV": 125.25,
+      "widths_GeV": {
+        "bb": 0.002675847221847777,
+        "WW": 0.0008009066516686292,
+        "gg": 0.00029872022416583546,
+        "tautau": 0.000259223419006864,
+        "cc": 0.00016757632112813798,
+        "ZZ": 8.751313305575443e-05,
+        "gammagamma": 9.316351399206617e-06,
+        "Zgamma": 3.854095577551393e-06,
+        "ttbar": 0.0,
+        "total": 0.004302957417849756
+      },
+      "total_over_mass": 3.435494944391023e-05
+    },
+    {
+      "mass_GeV": 200.0,
+      "widths_GeV": {
+        "bb": 0.0039722135892604005,
+        "WW": 1.041752206126964,
+        "gg": 0.0012250584760966523,
+        "tautau": 0.00041423369978228666,
+        "cc": 0.00024825107616096307,
+        "ZZ": 0.37017674611887746,
+        "gammagamma": 7.478196938857263e-05,
+        "Zgamma": 7.461124461633943e-05,
+        "ttbar": 0.0,
+        "total": 1.4179381023011466
+      },
+      "total_over_mass": 0.007089690511505733
+    },
+    {
+      "mass_GeV": 400.0,
+      "widths_GeV": {
+        "bb": 0.007179335612850116,
+        "WW": 16.50164797922918,
+        "gg": 0.022906318348464936,
+        "tautau": 0.0008287617720547817,
+        "cc": 0.0004482735414881102,
+        "ZZ": 7.706147131500236,
+        "gammagamma": 8.814048882798037e-05,
+        "Zgamma": 0.0009461972014559804,
+        "ttbar": 3.548020980574707,
+        "total": 27.78821311826926
+      },
+      "total_over_mass": 0.06947053279567315
+    },
+    {
+      "mass_GeV": 700.0,
+      "widths_GeV": {
+        "bb": 0.011640623804223182,
+        "WW": 104.00136139117286,
+        "gg": 0.05446331882259734,
+        "tautau": 0.0014504487558156304,
+        "cc": 0.0007266961961794459,
+        "ZZ": 50.83518067773088,
+        "gammagamma": 9.778011175232432e-06,
+        "Zgamma": 0.006546834216585279,
+        "ttbar": 31.556890555728014,
+        "total": 186.46827032443832
+      },
+      "total_over_mass": 0.2663832433206262
+    },
+    {
+      "mass_GeV": 1000.0,
+      "widths_GeV": {
+        "bb": 0.01587792697019529,
+        "WW": 315.68369810602184,
+        "gg": 0.06556378868556002,
+        "tautau": 0.0020721105064966557,
+        "cc": 0.000991177211836592,
+        "ZZ": 156.0958486162264,
+        "gammagamma": 0.00020157168159531,
+        "Zgamma": 0.020616560146552453,
+        "ttbar": 56.33543751584061,
+        "total": 528.220307373291
+      },
+      "total_over_mass": 0.528220307373291
+    },
+    {
+      "mass_GeV": 1500.0,
+      "widths_GeV": {
+        "bb": 0.022644625916445015,
+        "WW": 1088.6209390270965,
+        "gg": 0.07240188696063758,
+        "tautau": 0.0031081984708778605,
+        "cc": 0.001413555604087872,
+        "ZZ": 541.6252391752906,
+        "gammagamma": 0.0011914755964101181,
+        "Zgamma": 0.07191361239333285,
+        "ttbar": 93.71301943797799,
+        "total": 1724.1318709953068
+      },
+      "total_over_mass": 1.1494212473302046
+    },
+    {
+      "mass_GeV": 2000.0,
+      "widths_GeV": {
+        "bb": 0.029167689946443,
+        "WW": 2599.9567545737273,
+        "gg": 0.0743404627964294,
+        "tautau": 0.004144279893068636,
+        "cc": 0.0018207340009120236,
+        "ZZ": 1296.3668662460093,
+        "gammagamma": 0.003254450400598721,
+        "Zgamma": 0.17169233833665815,
+        "ttbar": 129.10565407732904,
+        "total": 4025.713694852439
+      },
+      "total_over_mass": 2.0128568474262196
+    },
+    {
+      "mass_GeV": 3000.0,
+      "widths_GeV": {
+        "bb": 0.041741936768613014,
+        "WW": 8822.222241919913,
+        "gg": 0.07383358982244546,
+        "tautau": 0.0062164361952253356,
+        "cc": 0.002605642363437818,
+        "ZZ": 4405.660281466743,
+        "gammagamma": 0.01185179106947677,
+        "Zgamma": 0.5802950853713785,
+        "ttbar": 197.6970755591252,
+        "total": 13426.29614342737
+      },
+      "total_over_mass": 4.475432047809123
+    }
+  ],
+  "candidate_b_benchmark_scans": [
+    {
+      "spectrum_summary": {
+        "kappa": 0.99,
+        "radius_GeV_inv": 0.005,
+        "m5_GeV": 400.0,
+        "cutoff_GeV": 1200.0,
+        "mu4_GeV": 48.71465264722404,
+        "n_heavy_states": 6,
+        "h0_mass_GeV": 125.25000000000001,
+        "h0_u0_sq": 0.9801000000000002
+      },
+      "first_three_states": [
+        {
+          "state_index": 1,
+          "mass_GeV": 401.1869310389802,
+          "u_a": 0.07898430291367849,
+          "u_a_sq": 0.00623852010675972,
+          "gamma_sm_like_1loop_GeV": 28.14529881780981,
+          "gamma_two_scalar_tree_GeV": 0.07081368318952065,
+          "gamma_total_1loop_GeV": 0.24639869577518775,
+          "width_over_mass": 0.0006141742831379697,
+          "br_ZZ": 0.19720723093158435,
+          "br_WW": 0.42212785413865256,
+          "br_scalars": 0.28739471597743566,
+          "perturbative_width_ok": true
+        },
+        {
+          "state_index": 2,
+          "mass_GeV": 448.97907833410204,
+          "u_a": 0.09282926386124349,
+          "u_a_sq": 0.008617272229020366,
+          "gamma_sm_like_1loop_GeV": 44.24627897047175,
+          "gamma_two_scalar_tree_GeV": 0.13624188104234256,
+          "gamma_total_1loop_GeV": 0.5175241120520766,
+          "width_over_mass": 0.0011526686587987685,
+          "br_ZZ": 0.19328376920329454,
+          "br_WW": 0.40825192417587614,
+          "br_scalars": 0.2632570693220822,
+          "perturbative_width_ok": true
+        },
+        {
+          "state_index": 3,
+          "mass_GeV": 566.533398484461,
+          "u_a": 0.05650633583055029,
+          "u_a_sq": 0.003192965988994932,
+          "gamma_sm_like_1loop_GeV": 97.88905565648543,
+          "gamma_two_scalar_tree_GeV": 0.09981296516163901,
+          "gamma_total_1loop_GeV": 0.41236939056762895,
+          "width_over_mass": 0.0007278818718733305,
+          "br_ZZ": 0.1978134596031024,
+          "br_WW": 0.4095217942713953,
+          "br_scalars": 0.24204746386303277,
+          "perturbative_width_ok": true
+        }
+      ],
+      "interference": {
+        "has_heavy_states": true,
+        "window_GeV": [
+          341.1869310389802,
+          461.1869310389802
+        ],
+        "first_resonance_mass_GeV": 401.1869310389802,
+        "bw_integral_arb": 398.66861035521646,
+        "delta_h0_interference_fraction": -0.08743756677476815,
+        "delta_continuum_interference_fraction": 0.2376993189038431,
+        "delta_inter_tower_interference_fraction": -0.0034240915323040353,
+        "delta_total_interference_fraction": 0.14683766059677092,
+        "peak_dip_below_m1_min": 0.14569325634665686,
+        "peak_dip_below_m1_max": 39.559857826686084,
+        "peak_dip_above_m1_min": -19.504661441653084,
+        "peak_dip_above_m1_max": 35.8202346105407,
+        "note": "Theory-level coherent amplitude proxy; replace A_cont with MCFM/MadGraph matrix elements before any observational fit."
+      }
+    },
+    {
+      "spectrum_summary": {
+        "kappa": 0.976,
+        "radius_GeV_inv": 0.005,
+        "m5_GeV": 400.0,
+        "cutoff_GeV": 1200.0,
+        "mu4_GeV": 76.28120412763131,
+        "n_heavy_states": 6,
+        "h0_mass_GeV": 125.25000000000003,
+        "h0_u0_sq": 0.952576
+      },
+      "first_three_states": [
+        {
+          "state_index": 1,
+          "mass_GeV": 402.71447330834945,
+          "u_a": 0.11483696522458549,
+          "u_a_sq": 0.013187528581992656,
+          "gamma_sm_like_1loop_GeV": 28.608067287254357,
+          "gamma_two_scalar_tree_GeV": 0.14301560716639358,
+          "gamma_total_1loop_GeV": 0.5202853121926295,
+          "width_over_mass": 0.001291945898836019,
+          "br_ZZ": 0.20014717241552601,
+          "br_WW": 0.42820858096969244,
+          "br_scalars": 0.2748791938094223,
+          "perturbative_width_ok": true
+        },
+        {
+          "state_index": 2,
+          "mass_GeV": 451.59990048111445,
+          "u_a": 0.14643266257557616,
+          "u_a_sq": 0.02144252466897254,
+          "gamma_sm_like_1loop_GeV": 45.22328424282025,
+          "gamma_two_scalar_tree_GeV": 0.3257140008731326,
+          "gamma_total_1loop_GeV": 1.295415388861763,
+          "width_over_mass": 0.0028685023789457994,
+          "br_ZZ": 0.1960796654580511,
+          "br_WW": 0.41390183421961846,
+          "br_scalars": 0.2514359514899127,
+          "perturbative_width_ok": true
+        },
+        {
+          "state_index": 3,
+          "mass_GeV": 567.8085493189255,
+          "u_a": 0.09020240609665324,
+          "u_a_sq": 0.008136474065625546,
+          "gamma_sm_like_1loop_GeV": 98.58704682738019,
+          "gamma_two_scalar_tree_GeV": 0.24438511605290889,
+          "gamma_total_1loop_GeV": 1.046536065770499,
+          "width_over_mass": 0.0018431143156012657,
+          "br_ZZ": 0.20010614491515297,
+          "br_WW": 0.4142046319735169,
+          "br_scalars": 0.233518102286311,
+          "perturbative_width_ok": true
+        }
+      ],
+      "interference": {
+        "has_heavy_states": true,
+        "window_GeV": [
+          342.71447330834945,
+          462.71447330834945
+        ],
+        "first_resonance_mass_GeV": 402.71447330834945,
+        "bw_integral_arb": 1089.407582636453,
+        "delta_h0_interference_fraction": -0.09899640818050769,
+        "delta_continuum_interference_fraction": 0.25139529100437535,
+        "delta_inter_tower_interference_fraction": -0.006948350475189734,
+        "delta_total_interference_fraction": 0.1454505323486779,
+        "peak_dip_below_m1_min": 0.3366958577970659,
+        "peak_dip_below_m1_max": 66.00183156814728,
+        "peak_dip_above_m1_min": -18.794281372336343,
+        "peak_dip_above_m1_max": 44.1799184274634,
+        "note": "Theory-level coherent amplitude proxy; replace A_cont with MCFM/MadGraph matrix elements before any observational fit."
+      }
+    },
+    {
+      "spectrum_summary": {
+        "kappa": 0.95,
+        "radius_GeV_inv": 0.005,
+        "m5_GeV": 400.0,
+        "cutoff_GeV": 1200.0,
+        "mu4_GeV": 112.36911725828529,
+        "n_heavy_states": 6,
+        "h0_mass_GeV": 125.24999999999993,
+        "h0_u0_sq": 0.9024999999999995
+      },
+      "first_three_states": [
+        {
+          "state_index": 1,
+          "mass_GeV": 405.1591660524333,
+          "u_a": 0.14643545222334528,
+          "u_a_sq": 0.021443341667855637,
+          "gamma_sm_like_1loop_GeV": 29.35614184996688,
+          "gamma_two_scalar_tree_GeV": 0.2125396043299203,
+          "gamma_total_1loop_GeV": 0.8420333840687957,
+          "width_over_mass": 0.0020782780068212122,
+          "br_ZZ": 0.20551724699863716,
+          "br_WW": 0.43935376552219807,
+          "br_scalars": 0.2524123251537916,
+          "perturbative_width_ok": true
+        },
+        {
+          "state_index": 2,
+          "mass_GeV": 456.8762563125595,
+          "u_a": 0.21552108024421984,
+          "u_a_sq": 0.04644933602963545,
+          "gamma_sm_like_1loop_GeV": 47.219509514639924,
+          "gamma_two_scalar_tree_GeV": 0.6551048852406823,
+          "gamma_total_1loop_GeV": 2.8484197498407604,
+          "width_over_mass": 0.006234554128135937,
+          "br_ZZ": 0.20113231344039215,
+          "br_WW": 0.42405312209025925,
+          "br_scalars": 0.22998888604016512,
+          "perturbative_width_ok": true
+        },
+        {
+          "state_index": 3,
+          "mass_GeV": 570.4825727623787,
+          "u_a": 0.1377358705163712,
+          "u_a_sq": 0.018971170026902576,
+          "gamma_sm_like_1loop_GeV": 100.05938035337789,
+          "gamma_two_scalar_tree_GeV": 0.5256926698660264,
+          "gamma_total_1loop_GeV": 2.4239361873364733,
+          "width_over_mass": 0.0042489224089692,
+          "br_ZZ": 0.20459629909936294,
+          "br_WW": 0.4233640186494785,
+          "br_scalars": 0.2168756226390928,
+          "perturbative_width_ok": true
+        }
+      ],
+      "interference": {
+        "has_heavy_states": true,
+        "window_GeV": [
+          345.1591660524333,
+          465.1591660524333
+        ],
+        "first_resonance_mass_GeV": 405.1591660524333,
+        "bw_integral_arb": 2121.0999098506854,
+        "delta_h0_interference_fraction": -0.12913771194344598,
+        "delta_continuum_interference_fraction": 0.2939417984499842,
+        "delta_inter_tower_interference_fraction": -0.011699354254848034,
+        "delta_total_interference_fraction": 0.1531047322516902,
+        "peak_dip_below_m1_min": 0.6475734220490947,
+        "peak_dip_below_m1_max": 75.77147448899036,
+        "peak_dip_above_m1_min": -25.48006916840699,
+        "peak_dip_above_m1_max": 41.57413713937715,
+        "note": "Theory-level coherent amplitude proxy; replace A_cont with MCFM/MadGraph matrix elements before any observational fit."
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "amendment_id": "candidate-b-v2a-exact-box-amendment-1-arctangent-bw-quadrature",
+  "date": "2026-12-25",
+  "status": "frozen_numerical_quadrature_repair",
+  "amends_preregistration": {
+    "path": "knowledgebase/candidate_b_v2a_exact_box_preregistration.json",
+    "sha256": "792f812e89663cb3eaccf63baf99e38d5b151c0c5d3a295a665616b9fd5b2807"
+  },
+  "numerical_diagnosis": [
+    "In v1 of candidate_b_v2a_exact_box_preregistration.json, integrating I_BW,a and I_int,a on 121 uniform mass nodes across wide_window = [max(2 m_Z + 0.5, M_a - max(4 Gamma_a, 60)), M_a + max(4 Gamma_a, 60)] GeV produced a ~0.5-1.0 GeV grid spacing.",
+    "At (R^-1 = 10 GeV, m5 = 150 GeV), heavy modes below the 2 m_h0 = 250.18 GeV scalar-pair threshold have narrow widths Gamma_a = u_a^2 Gamma_SM(M_a) << 1 GeV as mu4 -> 0. Uniform 121-node trapezoidal integration stepped over the narrow Breit-Wigner peak at m = M_a, underestimating I_BW,a by orders of magnitude while integrating the smooth off-peak 1/(s - M_a^2) dispersive tail of I_int,a, causing a spurious divergence delta_a = I_int,a / I_BW,a -> +infinity as mu4 -> 0 (manifesting as a non-physical mu4_excl = 3.48e-11 GeV).",
+    "Transforming the exact same window integral [m_lo, m_hi] to the Breit-Wigner resonance angle theta = arctan((m^2 - M_a^2) / (M_a Gamma_a)) cancels the singular denominator identically: |Pi_a(s)|^2 dm = [s^2 / (2 m M_a Gamma_a)] dtheta and Pi_a(s) dm = [s (tan(theta) - i) / (2 m)] dtheta."
+  ],
+  "amended_quadrature_rule": {
+    "window_bounds_unchanged": "Both core_window ([max(2 m_Z + 0.5, M_a - max(4 Gamma_a, 4.0)), M_a + max(4 Gamma_a, 4.0)] GeV) and wide_window ([max(2 m_Z + 0.5, M_a - max(4 Gamma_a, 60.0)), M_a + max(4 Gamma_a, 60.0)] GeV), all amplitudes, all 2D lookup rules, and all variants remain identical to parent preregistration 792f812e...2807.",
+    "quadrature_method": "Split-arctangent Gauss-Legendre quadrature: map s_lo = m_lo^2 and s_hi = m_hi^2 to theta_lo = arctan((s_lo - M_a^2)/(M_a Gamma_a)) and theta_hi = arctan((s_hi - M_a^2)/(M_a Gamma_a)), split at theta_mid = clip(0, theta_lo, theta_hi), and apply 24-point Gauss-Legendre quadrature on [theta_lo, theta_mid] and [theta_mid, theta_hi] (48 nodes total), guaranteeing machine-precision resolution of both narrow (Gamma_a -> 0) and broad (Gamma_a ~ 900 GeV) resonances and smooth finite delta_a as mu4 -> 0."
+  }
+}

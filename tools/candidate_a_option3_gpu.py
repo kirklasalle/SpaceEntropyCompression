@@ -144,7 +144,7 @@ class DeviceSegmentedQuadrature(DeviceQuadrature):
                 or not np.isfinite(radii).all()):
             raise ValueError("Field radii must be finite, positive and nonempty")
         breaks = np.r_[0.0, source.radii_pc]
-        if not source.outer_exponential_tails:
+        if not source.outer_exponential_tails or source.split_tail_at_cutoff:
             breaks = np.r_[breaks, source.cutoff_pc]
         breaks_tuple = tuple(float(v) for v in np.unique(breaks))
         tail_scale = float(source.scale_pc) if source.outer_exponential_tails else None

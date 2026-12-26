@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v2b-external-hepdata-likelihoods",
+  "date": "2026-12-25",
+  "status": "frozen_blinded_before_external_hepdata_download",
+  "decision_authority": "Kirk LaSalle delegated Candidate B v2 scope on 2026-12-25 and authorized executing all remaining program branches while respecting strict anti-bot/Cloudflare boundaries and blinding rules.",
+  "blinding_and_access_status": {
+    "sealed_outcomes_file": "knowledgebase/library/new_findings/SEALED_candidate_b_outcome_values_2026-12-25.md",
+    "sealed_outcomes_sha256": "e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3",
+    "sealed_file_opened": false,
+    "cloudflare_boundary": "hepdata.net returned HTTP 403 / Cloudflare challenge to automated requests on 2026-12-25. No automated bypass, CAPTCHA solving, or alternate/cached URL scraping is ever permitted. This preregistration freezes all evaluation rules BEFORE the user downloads any external HEPData archives via a standard visible browser into data/external/candidate_b/raw/."
+  },
+  "target_external_records": [
+    {
+      "record_id": "ins3161000_v2plus",
+      "catalog_ref": "PART-014",
+      "title": "CMS-HIG-24-002 published version (JHEP / HEPData ins3161000 v2+) — check for supplementary pyhf/Combine likelihood or signed interference tables beyond v1",
+      "expected_local_glob": "hepdata_ins3161000_v2*.zip",
+      "role": "direct_zz_resonance_and_signed_interference"
+    },
+    {
+      "record_id": "ins3183548",
+      "catalog_ref": "PART-007",
+      "title": "CMS off-shell Higgs production & width in ZZ + WW (Dec 2026, HEPData ins3183548)",
+      "expected_local_glob": "*ins3183548*.zip",
+      "role": "offshell_zz_ww_profile_likelihood"
+    },
+    {
+      "record_id": "hepdata_156805",
+      "catalog_ref": "PART-004",
+      "title": "ATLAS NSBI off-shell Higgs width & interference (HEPData 156805)",
+      "expected_local_glob": "*156805*.zip",
+      "role": "offshell_nsbi_profile_likelihood"
+    },
+    {
+      "record_id": "ins2942928",
+      "catalog_ref": "PART-021",
+      "title": "CMS heavy scalar/pseudoscalar -> t tbar 2D mass-width interference scan (HEPData ins2942928)",
+      "expected_local_glob": "*ins2942928*.zip",
+      "role": "heavy_ttbar_2d_signed_interference"
+    },
+    {
+      "record_id": "ins3124422",
+      "catalog_ref": "PART-011",
+      "title": "ATLAS + CMS Run 2 di-Higgs (HH) combination (HEPData ins3124422)",
+      "expected_local_glob": "*ins3124422*.zip",
+      "role": "resonant_and_nonresonant_hh_cascade_bound"
+    }
+  ],
+  "parent_preregistrations": [
+    {
+      "path": "knowledgebase/candidate_b_restricted_test_preregistration.json",
+      "sha256": "69458ad7edd1c1e7362e04b553f318d5942922a5cc109d4bc524253eb7167f6d"
+    },
+    {
+      "path": "knowledgebase/candidate_b_v2a_interference_oneloop_preregistration.json",
+      "sha256": "de76803f38d67374c22dac1b72b3983715995871a4179289826cb25d78315383"
+    }
+  ],
+  "statistical_evaluation_rules": {
+    "tier_1_histfactory_pyhf_json_workspace": {
+      "trigger": "Archive contains a valid HistFactory / pyhf JSON workspace (channels, observations, modifiers: normfactor, normsys, histosys, staterror, shapesys).",
+      "likelihood_definition": "Exact binned Poisson x Gaussian/Poisson auxiliary constraint likelihood L(mu4, theta) = prod_{c,b} Pois(n_{c,b} | nu_{c,b}(mu4, theta)) * prod_{m in constrained} p_aux(a_m | alpha_m), mapping Candidate B coherent polarized 1-loop + 6-flavor quark-box signal + interference bin yields s_{c,b}(mu4) + i_{c,b}(mu4) onto workspace signal/interference samples.",
+      "test_statistic": "Profile log-likelihood ratio q(mu4) = -2 * [ln L(mu4, theta_hat_hat(mu4)) - ln L(mu4_hat, theta_hat)] optimized over constrained nuisance parameters theta with mu4 >= 0.",
+      "exclusion_threshold_95cl_1dof": 3.841458820694124,
+      "sm_limit_invariant": "At mu4 = 0, Candidate B reduces identically to the Standard Model (s_{c,b}(0) = i_{c,b}(0) = 0)."
+    },
+    "tier_2_tabulated_1d_or_2d_delta_nll_scan": {
+      "trigger": "Archive provides an explicit tabulated -2 Delta ln L (or Delta chi^2) scan over off-shell signal strength / width / coupling modifier without a full HistFactory workspace.",
+      "evaluation": "Piecewise monotone linear/bilinear interpolation of tabulated -2 Delta ln L at the Candidate B predicted off-shell / on-shell ratio, applying the same 1-dof 95% CL threshold 3.841458820694124 within the convex hull of tabulated domain."
+    },
+    "tier_3_2d_limit_table_only": {
+      "trigger": "Archive contains only 95% CL cross-section / coupling upper-limit tables without likelihood scans or HistFactory JSON workspaces.",
+      "evaluation": "Apply conservative_local_box_envelope (identical to v2-A) per channel without ever inventing a synthetic Gaussian likelihood or combining separate 95% CL upper limits across channels/experiments."
+    }
+  },
+  "synthetic_verification_gate": {
+    "required_before_real_archive_ingestion": true,
+    "checks": [
+      "Construct a multi-bin synthetic HistFactory JSON workspace with background, coherent signal (scaling as u_1^4), signed destructive/constructive interference (scaling as u_1^2), luminosity normsys, and background histosys nuisance modifiers.",
+      "Verify profile-likelihood optimization recovers q(mu4_hat) = 0 to < 1e-10, exact SM limit reduction at mu4 = 0 when data equal SM background, and monotonic 95% CL crossing q(mu4_excl) = 3.841458820694124 via bisection to < 1e-6.",
+      "Verify SEALED_candidate_b_outcome_values_2026-12-25.md SHA-256 matches e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3 without reading its contents into any report or parameter."
+    ]
+  },
+  "forbidden": [
+    "Modifying this file after its SHA-256 freeze.",
+    "Bypassing Cloudflare or scraping hepdata.net via unofficial mirrors/caches.",
+    "Opening SEALED_candidate_b_outcome_values_2026-12-25.md prior to external archive ingestion.",
+    "Manufacturing a fake Gaussian likelihood from 95% CL upper-limit curves or combining ATLAS and CMS limits without an official joint workspace (such as ins3124422 if provided)."
+  ]
+}
