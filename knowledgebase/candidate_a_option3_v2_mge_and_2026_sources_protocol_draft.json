@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "protocol_id": "candidate-a-option3-v2-mge-and-2026-sources-draft",
+  "date": "2026-12-25",
+  "status": "draft_awaiting_2026_source_tables_and_pi_freeze",
+  "fit_authorized": false,
+  "observed_velocities_parsed": false,
+  "relationship_to_v1": "Path 1B successor draft running in parallel with v1 Amendment 2 (Path 1A). Does not replace, modify, or invalidate frozen v1, Amendment 1, or Amendment 2.",
+  "architecture": {
+    "stellar_3d_deprojection": {
+      "method": "Non-negative Multi-Gaussian Expansion (MGE) fitted via NNLS on log-spaced Gaussian widths sigma_j in [0.5 * r_min, 1.5 * r_max] (inspired by GAL-007, MaNGA DynPop DR17 v2 Paper VII).",
+      "guarantee": "Strictly non-negative 3-D stellar density rho_*(R, z) >= 0 everywhere by construction, with exact analytic line-of-sight surface projection and no ill-conditioned Abel inversion.",
+      "prototype_tool": "tools/candidate_a_option3_mge.py",
+      "prototype_artifact": "results/candidate_a_option3_v2_mge_prototype_2026-12-25.json"
+    },
+    "vertical_priors_dm_free": [
+      {
+        "component": "molecular_gas_H2",
+        "source": "GAL-006 (arXiv:2604.14136, ALMA NGC 4565 CO vertical scale height HWHM = 79.1 +/- 1.6 pc)",
+        "rationale": "DM-halo-free geometric edge-on measurement supplementing Marasco et al. (2017) MW 64 pc prior."
+      },
+      {
+        "component": "stellar_disk_flattening_and_hz",
+        "sources": [
+          "GAL-008 (arXiv:2410.09762, S4G 46 edge-on stellar scale heights)",
+          "GAL-009 (arXiv:2409.06768, S4G 133 edge-on disk flattenings c/a)"
+        ],
+        "rationale": "DM-halo-free 3.6 um priors cross-checking Bershady et al. (2010)."
+      },
+      {
+        "excluded_as_primary_prior": "GAL-005 (PHANGS arXiv:2506.22381) fits a DM halo inside the vertical equilibrium potential; retained only as a documented sensitivity reference."
+      }
+    ],
+    "pending_2026_machine_readable_tables": [
+      {
+        "catalogue_id": "GAL-001",
+        "source": "MHONGOOSE ultra-deep HI radial profiles (arXiv:2606.18104)",
+        "target_blocker": "Outer-tail HI extent down to few x 10^17 cm^-2; NGC 7793 overlap."
+      },
+      {
+        "catalogue_id": "GAL-002",
+        "source": "FEASTS + MHONGOOSE HI CDDF (arXiv:2603.02670, ApJ 1001, 123)",
+        "target_blocker": "Deep HI coverage for NGC 2841, 3198, 3521, 5055, 7331."
+      },
+      {
+        "catalogue_id": "GAL-004",
+        "source": "Metal-THINGS spatially resolved alpha_CO(r) (arXiv:2611.37406)",
+        "target_blocker": "Resolved H2 conversion for NGC 2403 and NGC 2976 (no Leroy CO maps)."
+      }
+    ],
+    "remaining_sample_gaps": [
+      "NGC 6946 and IC 2574 remain unconfirmed in 2025-2026 deep HI releases.",
+      "BIG-SPARC (~4,000 galaxies) is not confirmed publicly released as of 2026-12-25."
+    ],
+    "likelihood_upgrade_pending": "Account for SPARC correlated radial-velocity errors flagged in da Silva (2026, arXiv:2612.25635) before freezing any v2 observational likelihood."
+  },
+  "required_before_freeze": [
+    "Journal publication & SHA-256 pinning of machine-readable tables for GAL-001, GAL-002, and GAL-004.",
+    "Full V1-V5 + V3b convergence verification of MGE stellar components coupled to axisymmetric_segmented_v1.",
+    "PI approval of correlated-error treatment and explicit sample/censoring rules."
+  ]
+}

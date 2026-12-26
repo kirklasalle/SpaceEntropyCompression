@@ -4,21 +4,21 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-import pytest
+
 import numpy as np
+import pytest
 
 from fit_astrometry import (
-    SgrAOrbitalParameters,
     S2_BENCHMARK_PARAMS,
-    S301_BENCHMARK_PARAMS,
-    solve_kepler_anomaly,
-    compute_true_anomaly,
-    project_orbital_position_to_sky,
-    load_astrometry_csv,
-    compute_residuals_and_chi2,
+    SgrAOrbitalParameters,
     compute_information_criteria,
+    compute_residuals_and_chi2,
+    compute_true_anomaly,
     evaluate_astrometry_bifurcation,
-    evaluate_multi_star_bifurcation
+    evaluate_multi_star_bifurcation,
+    load_astrometry_csv,
+    project_orbital_position_to_sky,
+    solve_kepler_anomaly,
 )
 
 
@@ -198,4 +198,77 @@ class TestBayesianModelEvaluation:
     def test_unknown_star_raises_key_error(self):
         with pytest.raises(KeyError):
             evaluate_multi_star_bifurcation(star_names=["unknown_star_x"])
+
+
+class TestGaiaDR4EpochAstrometryLoader:
+    """Tests for real-schema Gaia DR4 along-scan epoch astrometry loader & predictor."""
+
+    def test_load_predict_and_benchmark_synthetic_dr4_csv(self, tmp_path: Path):
+        from fit_astrometry import (
+            GaiaDR4OrbitParameters,
+            evaluate_gaia_dr4_epoch_benchmark,
+            load_gaia_dr4_epoch_astrometry,
+            predict_gaia_along_scan_orbit,
+        )
+
+        csv_path = tmp_path / "dr4_epoch_sample.csv"
+        header = (
+            "source_id,obs_time_tcb,obs_time_bary_corr,scan_pos_angle,"
+            "centroid_pos_al,centroid_pos_error_al,used_by_agis_al\n"
+        )
+        rows = [
+            "12345,\"(86400000000000, 86400000000100, 86400000000200)\",0,"
+            "\"(30.0, 30.1, 30.2)\",\"(1.2, 1.3, 9.9)\",\"(0.15, 0.14, 0.50)\",\"(true, true, false)\"\n",
+            "12345,\"(17280000000000000, 17280000000000100)\",1000000000,"
+            "\"(-45.0, -45.2)\",\"(-0.8, -0.7)\",\"(0.12, 0.11)\",\"(true, true)\"\n",
+            "12345,\"(25920000000000000,)\",0,\"(10.0,)\",\"(0.5,)\",\"(0.20,)\",\"(false,)\"\n",
+        ]
+        csv_path.write_text(header + "".join(rows), encoding="utf-8")
+
+        orbit = GaiaDR4OrbitParameters(
+            source_id="12345",
+            period_days=500.0,
+            t_periastron_days=10.0,
+            eccentricity=0.35,
+            a_thiele_innes=-0.5,
+            b_thiele_innes=0.4,
+            f_thiele_innes=0.2,
+            g_thiele_innes=-0.1,
+        )
+        series = load_gaia_dr4_epoch_astrometry(csv_path)
+        assert series.source_id == "12345"
+        assert series.total_transits == 3
+        assert len(series.transit_times_days) == 2
+        assert series.accepted_ccd_count == 4
+
+        pred = predict_gaia_along_scan_orbit(series.transit_times_days, series.scan_pos_angle_deg, orbit)
+        assert np.max(pred["kepler_residual_rad"]) < 1e-12
+        assert pred["along_scan_orbital_offset_mas"].shape == (2,)
+
+        report = evaluate_gaia_dr4_epoch_benchmark(csv_path, orbit)
+        assert report["evidence_class"] == "real_gaia_dr4_epoch_software_benchmark_not_emrf_gravity_test"
+        assert report["accepted_transits"] == 2
+        assert report["max_kepler_residual_rad"] < 1e-12
+
+    def test_optional_real_local_gaia_dr4_csv(self):
+        from fit_astrometry import GaiaDR4OrbitParameters, evaluate_gaia_dr4_epoch_benchmark
+
+        base_dir = Path(__file__).resolve().parent.parent
+        real_csv = base_dir / "data" / "external" / "gaia_dr4" / "gaia_dr4_epoch_astrometry_33951441597212928.csv"
+        if not real_csv.is_file():
+            pytest.skip("Optional real Gaia DR4 benchmark CSV not present")
+        orbit = GaiaDR4OrbitParameters(
+            source_id="33951441597212928",
+            period_days=709.7366152090102,
+            t_periastron_days=-202.00430233880968,
+            eccentricity=0.22938896869847103,
+            a_thiele_innes=-0.4191866487401444,
+            b_thiele_innes=0.48715699659867023,
+            f_thiele_innes=0.11772274982726758,
+            g_thiele_innes=-0.012519446426700744,
+        )
+        report = evaluate_gaia_dr4_epoch_benchmark(real_csv, orbit)
+        assert report["accepted_transits"] == 79
+        assert report["accepted_ccd_count"] == 697
+        assert report["max_kepler_residual_rad"] < 1e-12
 

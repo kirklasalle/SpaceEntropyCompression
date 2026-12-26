@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v2a-exact-lo-6flavor-quark-box",
+  "date": "2026-12-25",
+  "status": "frozen_before_running_exact_box_2d_comparison",
+  "decision_authority": "Kirk LaSalle authorized execution of all remaining program branches on 2026-12-25 ('we have to do all of it. I will defer to you. I trust you and thank you my frtiends, Kirk LaSalle.').",
+  "purpose": [
+    "Replaces the constant-phase continuum proxy in Candidate B v2-A with exact leading-order (LO) 6-flavor (u, d, s, c, b, t) polarized J=0 (s-wave) gg -> ZZ quark-box continuum helicity amplitudes (++, --, 00) from Passarino-Veltman C_0, D_0 reductions (Glover & van der Bij 1988, 1989; tools/candidate_b_quark_box_amplitudes.py).",
+    "Evaluates the 12-point (R^-1, m5) restricted Higgs-portal parameter grid against the SHA-256-pinned 809-point 2D (m_X, Gamma_X) CMS-HIG-24-002 tables (Limits_2D_ggH.yaml, Limits_2D_VBFH.yaml) under both resonance-core and wide-window coherent interference integrations, side-by-side with the v2-A pure-Breit-Wigner 1-loop baseline and constant-phase proxy.",
+    "Quantifies where H_a -> h0 h0 tree-level scalar-pair decay dilutes the Breit-Wigner peak (sigma_BW ~ u_a^4) relative to signal-continuum interference (sigma_int ~ u_a^2), producing destructive net yields (1 + delta_box <= 0) that positive-only resonance upper-limit tables cannot exclude and that motivate signed likelihood scans (v2-B)."
+  ],
+  "prior_knowledge_disclosure": [
+    "Previous Candidate B v1 (fixed-width CMS tables + ATLAS global-mu/contour bounds) and v2-A (pure-BW 1-loop + constant-phase proxy on CMS 2D tables) outcomes are already recorded in results/.",
+    "The exact LO 6-flavor quark-box module (tools/candidate_b_quark_box_amplitudes.py) was developed and verified strictly blind on analytic identities (D_0(0)*6 m_t^4 = 1 to 1.68e-14; SM 1500 GeV Goldstone-equivalence destructive cancellation ratio = 0.8445 < 1.0) and an unpinned theory-only benchmark (R^-1 = 200 GeV, m5 = 400 GeV, Lambda = 1200 GeV) before freezing this comparison.",
+    "knowledgebase/library/new_findings/SEALED_candidate_b_outcome_values_2026-12-25.md (SHA-256 e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3) was NEVER opened."
+  ],
+  "parent_preregistrations": [
+    {
+      "path": "knowledgebase/candidate_b_restricted_test_preregistration.json",
+      "sha256": "69458ad7edd1c1e7362e04b553f318d5942922a5cc109d4bc524253eb7167f6d"
+    },
+    {
+      "path": "knowledgebase/candidate_b_v2a_interference_oneloop_preregistration.json",
+      "sha256": "de76803f38d67374c22dac1b72b3983715995871a4179289826cb25d78315383"
+    }
+  ],
+  "inputs": {
+    "cms_zip_path": "data/external/candidate_b/raw/hepdata_ins3161000_v1_original.zip",
+    "cms_zip_sha256": "9a3f9a6d59dcb35ced2fcc29dd5b5f5dc76784ca5cc11776631de3a0fbd471c6",
+    "theory_inputs_path": "knowledgebase/candidate_b_theory_inputs.json",
+    "theory_inputs_sha256": "bc2ec81ca932d9d1364c9d8f23324bf46f00f51b8e0f5ea39dab64e01f5c7833",
+    "exact_box_benchmark_path": "results/candidate_b_exact_quark_box_theory_benchmark_2026-12-25.json",
+    "exact_box_benchmark_sha256": "e203e2d9baca846110803a825d5b165d1d04f7c4ce7c4f4a846cc7bf655e8e15",
+    "tables": ["Limits_2D_ggH.yaml", "Limits_2D_VBFH.yaml"]
+  },
+  "model": {
+    "parameter_grid": {
+      "inverse_radius_GeV": [10.0, 100.0, 1000.0],
+      "m5_GeV": [150.0, 300.0, 600.0, 1200.0],
+      "cutoff_GeV": 3000.0
+    },
+    "constants": "Identical PDG 2024 constants as parent preregistrations (G_F=1.1663788e-5, M_H=125.09, m_W=80.3692, m_Z=91.188, m_t=172.57 GeV).",
+    "polarized_amplitudes": "J=0 (s-wave) angular projection of 6-flavor (u, d, s, c, b, t) 1-loop quark-box continuum helicity amplitudes (++, --, 00) normalized identically to s-channel scalar triangles h0 and H_a across sqrt(s) > 2 m_Z.",
+    "per_state_window_rule": {
+      "subthreshold_rule": "For M_a <= 2 m_Z + 0.5 GeV (off-shell ZZ* region), on-shell 2->2 Z(lambda)Z(lambda) phase space vanishes; factor defaults to 1.0 and state is flagged subthreshold_offshell_zz_star.",
+      "core_window_GeV": "half_width = max(4 * Gamma_a, 4.0 GeV), integrated over [max(2 m_Z + 0.5 GeV, M_a - half_width), M_a + half_width] on 121 uniform nodes.",
+      "wide_window_GeV": "half_width = max(4 * Gamma_a, 60.0 GeV), integrated over [max(2 m_Z + 0.5 GeV, M_a - half_width), M_a + half_width] on 121 uniform nodes (matching v2-A window scale).",
+      "interference_ratio_delta_a": "delta_a = I_int,a / I_BW,a where I_BW,a integrates (beta_Z / m) * (2 |A_+^(H_a)|^2 + |A_0^(H_a)|^2) and I_int,a integrates (beta_Z / m) * (4 Re[A_+^(H_a) (A_+^(box) + A_+^(h0) + 0.5 sum_{b!=a} A_+^(H_b))*] + 2 Re[A_0^(H_a) (A_0^(box) + A_0^(h0) + 0.5 sum_{b!=a} A_0^(H_b))*]), avoiding sibling-peak |A^(H_b)|^2 double counting.",
+      "effective_multiplier": "S_eff,a = max(0.0, 1.0 + delta_a). Whenever 1.0 + delta_a <= 0.0 on an otherwise covered state, record destructive_dip_requires_signed_likelihood = true."
+    }
+  },
+  "variants": [
+    "primary_bw_oneloop: conservative_local_box_envelope on Observed 2D limits with pure Breit-Wigner 1-loop rates (reproducing v2-A primary baseline; immune to unmodeled interference-shape acceptance differences).",
+    "exact_lo_box_core_window: conservative_local_box_envelope on Observed 2D limits scaling ggF state rate by S_eff,a(core_window).",
+    "exact_lo_box_wide_window: conservative_local_box_envelope on Observed 2D limits scaling ggF state rate by S_eff,a(wide_window).",
+    "v2a_constant_phase_proxy: conservative_local_box_envelope on Observed 2D limits with v2-A constant-phase proxy multiplier for direct head-to-head comparison."
+  ],
+  "outcome_rules": {
+    "primary_reference": "primary_bw_oneloop remains the conservative positive-yield resonance reference bound until signed profile-likelihood workspaces (v2-B) are evaluated.",
+    "sm_limit": "mu4 = 0 reproduces exact SM with zero heavy-scalar signal; bounds only, never confirmation of Candidate B."
+  },
+  "forbidden": [
+    "Modifying this file after its SHA-256 freeze.",
+    "Cherry-picking whichever interference window or proxy produces a tighter bound.",
+    "Manufacturing a signed likelihood from positive-only 95% CL upper-limit tables when 1 + delta_a <= 0.",
+    "Opening SEALED_candidate_b_outcome_values_2026-12-25.md."
+  ]
+}

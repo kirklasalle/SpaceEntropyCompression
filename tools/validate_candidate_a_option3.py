@@ -21,15 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import candidate_a_option3_reconstruction as reconstruction
-from tools import evaluate_candidate_a_all_options as reference
-from tools.candidate_a_option3_gpu import (
+from tools import candidate_a_option3_reconstruction as reconstruction  # noqa: E402
+from tools import evaluate_candidate_a_all_options as reference  # noqa: E402
+from tools.candidate_a_option3_gpu import (  # noqa: E402
     DeviceQuadrature,
     DeviceSegmentedQuadrature,
     device_info,
     require_gpu,
 )
-from tools.candidate_a_option3_quadrature import axisymmetric_segmented_v1
+from tools.candidate_a_option3_quadrature import axisymmetric_segmented_v1  # noqa: E402
 
 DEFAULT_OUTPUT = ROOT / "results" / "candidate_a_option3_validation_2026-11-04.json"
 AMENDMENT_RELATIVE_PATH = (
@@ -135,10 +135,12 @@ def projection_error(source: reconstruction.Source) -> float:
 def cpu_v2(source: reconstruction.Source, radii: np.ndarray,
            alpha: float, rho0: float, order: int,
            method: str = "legacy") -> np.ndarray:
-    density = lambda r, z: reconstruction.mapped_density(source.density(r, z), alpha, rho0)
+    def density(r: np.ndarray, z: np.ndarray) -> np.ndarray:
+        return reconstruction.mapped_density(source.density(r, z), alpha, rho0)
+
     if method == "segmented":
         breakpoints = np.r_[0.0, source.radii_pc]
-        if not source.outer_exponential_tails:
+        if not source.outer_exponential_tails or source.split_tail_at_cutoff:
             breakpoints = np.r_[breakpoints, source.cutoff_pc]
         return axisymmetric_segmented_v1(
             density, radii,

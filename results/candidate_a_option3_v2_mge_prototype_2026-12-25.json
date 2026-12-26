@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-25T23:40:47.989762+00:00",
+  "evidence_class": "model_only_mge_prototype_not_fit",
+  "fit_authorized": false,
+  "observed_velocities_parsed": false,
+  "summary": {
+    "galaxies_evaluated": 10,
+    "all_strictly_nonnegative": true,
+    "previously_failing_abel_galaxies_resolved": 8,
+    "max_numeric_projection_rel_err": 3.640524979175957e-16,
+    "median_fit_rms_rel_error": 0.12446886624821145
+  },
+  "galaxies": [
+    {
+      "galaxy": "DDO154",
+      "previously_failed_raw_abel_bulge": false,
+      "n_rings": 7,
+      "n_active_gaussians": 3,
+      "q_axis_used": 0.43504775575650606,
+      "fit_rms_rel_error": 0.051859834055005966,
+      "min_3d_density_msun_pc3": 0.00019974570893074487,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 1.4226671053070962e-16
+    },
+    {
+      "galaxy": "IC2574",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 46,
+      "n_active_gaussians": 7,
+      "q_axis_used": 0.3008864714864586,
+      "fit_rms_rel_error": 0.20112959610157094,
+      "min_3d_density_msun_pc3": 3.332157943778492e-05,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 1.757636830739276e-16
+    },
+    {
+      "galaxy": "NGC2403",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 57,
+      "n_active_gaussians": 7,
+      "q_axis_used": 0.3312247986433637,
+      "fit_rms_rel_error": 0.15544400480503867,
+      "min_3d_density_msun_pc3": 0.0003922252669029408,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 1.7557011989142926e-16
+    },
+    {
+      "galaxy": "NGC2841",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 25,
+      "n_active_gaussians": 9,
+      "q_axis_used": 0.23554504832589437,
+      "fit_rms_rel_error": 0.13069790411893145,
+      "min_3d_density_msun_pc3": 0.0007923769082489353,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 3.202838058964236e-16
+    },
+    {
+      "galaxy": "NGC2976",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 26,
+      "n_active_gaussians": 6,
+      "q_axis_used": 0.40804770699665144,
+      "fit_rms_rel_error": 0.11823982837749145,
+      "min_3d_density_msun_pc3": 0.00039090907739784025,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 1.987695467623875e-16
+    },
+    {
+      "galaxy": "NGC3198",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 23,
+      "n_active_gaussians": 7,
+      "q_axis_used": 0.25564656024666577,
+      "fit_rms_rel_error": 0.05627567102303684,
+      "min_3d_density_msun_pc3": 0.00011960384942425644,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 1.82686695670513e-16
+    },
+    {
+      "galaxy": "NGC3521",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 30,
+      "n_active_gaussians": 7,
+      "q_axis_used": 0.2990691942917229,
+      "fit_rms_rel_error": 0.03685770220768797,
+      "min_3d_density_msun_pc3": 0.0008477097453910956,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 3.640524979175957e-16
+    },
+    {
+      "galaxy": "NGC5055",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 43,
+      "n_active_gaussians": 8,
+      "q_axis_used": 0.25752997244763026,
+      "fit_rms_rel_error": 0.1839249868249184,
+      "min_3d_density_msun_pc3": 0.00035592262239554683,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 1.7220032277587648e-16
+    },
+    {
+      "galaxy": "NGC6946",
+      "previously_failed_raw_abel_bulge": true,
+      "n_rings": 41,
+      "n_active_gaussians": 7,
+      "q_axis_used": 0.28681182914862735,
+      "fit_rms_rel_error": 0.1907569219039465,
+      "min_3d_density_msun_pc3": 0.0009291516557486922,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 1.6302010943102674e-16
+    },
+    {
+      "galaxy": "NGC7331",
+      "previously_failed_raw_abel_bulge": false,
+      "n_rings": 33,
+      "n_active_gaussians": 7,
+      "q_axis_used": 0.2527757337551853,
+      "fit_rms_rel_error": 0.10529190996733193,
+      "min_3d_density_msun_pc3": 0.0005515010630717472,
+      "strictly_nonnegative": true,
+      "numeric_projection_max_rel_err": 3.3717850337906036e-16
+    }
+  ],
+  "provenance": {
+    "mge_module_sha256": "b8661cfcf77e7ae34ed212f2375fb8687c00f05d24a31a418359796dc937701d",
+    "frozen_protocol_v1_sha256": "cd9687ddac497025e709fccc0c6baf3d40ae5bce92166b8c23fefeec16270518"
+  }
+}

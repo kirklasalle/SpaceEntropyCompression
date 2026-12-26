@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-25T22:50:17.996713+00:00",
+  "evidence_grade": "baseline_only_not_EMRF",
+  "notes": "Standard flat-LCDM baseline fits and pinned catalog summaries. Not tests of Candidate A or B.",
+  "desi_dr2_bao": {
+    "dataset": "desi-dr2-bao",
+    "evidence_grade": "baseline_only_not_EMRF",
+    "model": "flat LCDM with free c/(H0 rd)",
+    "omega_m": 0.2974618197621954,
+    "c_over_H0_rd": 29.524633419001383,
+    "chi2": 10.271041002564841,
+    "n": 13,
+    "k": 2,
+    "degrees_of_freedom": 11,
+    "covariance_used": true,
+    "minus2log_likelihood": -2.8443385123547955,
+    "BIC": 2.285560202568278,
+    "holdings": [
+      {
+        "path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+        "bytes": 472,
+        "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+      },
+      {
+        "path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+        "bytes": 2547,
+        "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+      }
+    ]
+  },
+  "des_dovekie_sn5yr": {
+    "dataset": "des-dovekie-sn5yr",
+    "evidence_grade": "baseline_only_not_EMRF",
+    "model": "flat LCDM, absolute offset M marginalized analytically (does not measure H0)",
+    "omega_m": 0.3287328821864364,
+    "chi2": 1631.7671987265348,
+    "n": 1820,
+    "k": 1,
+    "degrees_of_freedom": 1819,
+    "chi2_per_dof": 0.8970682785742358,
+    "covariance_used": true,
+    "matrix_convention": "upper_triangular_inverse_covariance_per_DES-Dovekie-SN_Likelihood.py",
+    "holdings": [
+      {
+        "path": "data/external/des_dovekie/DES-Dovekie_HD.csv",
+        "bytes": 148002,
+        "sha256": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf"
+      },
+      {
+        "path": "data/external/des_dovekie/STAT+SYS.npz",
+        "bytes": 6244951,
+        "sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b"
+      }
+    ]
+  },
+  "union3_unity": {
+    "dataset": "union3-unity",
+    "evidence_grade": "baseline_only_not_EMRF",
+    "model": "flat LCDM on binned Union3/UNITY1.5 (22 spline nodes), M marginalized analytically",
+    "omega_m": 0.35592522413252226,
+    "chi2": 23.958009781432338,
+    "n": 22,
+    "k": 1,
+    "degrees_of_freedom": 21,
+    "chi2_per_dof": 1.1408576086396351,
+    "covariance_used": true,
+    "matrix_shape": [
+      23,
+      23
+    ],
+    "holdings": [
+      {
+        "path": "data/external/union3/mu_mat_union3_cosmo=2_mu.fits",
+        "bytes": 8640,
+        "sha256": "ef98b7dde1025ee7134f3242aaea3f1f0ed3f2b29a718458c550a8e4e24d0349"
+      }
+    ]
+  },
+  "catalog_summaries": {
+    "gwosc_gwtc_cumulative": {
+      "total_event_keys": 492,
+      "by_catalog": {
+        "GWTC-1-confident": 1,
+        "GWTC-2.1-confident": 54,
+        "GWTC-3-confident": 35,
+        "GWTC-4.1": 140,
+        "GWTC-5.0": 161,
+        "GWTC-6.0": 101
+      },
+      "gw250114_keys": [
+        "GW250114_082203-v2"
+      ],
+      "path": "data/external/gwosc/gwtc_all.json",
+      "bytes": 928693,
+      "sha256": "781bb3c1811dddc342f093c9f8ee803a78e7f21e894410d6ac328907fa28371a"
+    },
+    "bullet_cluster_jwst_sl_2025": {
+      "multiple_image_rows": 146,
+      "path": "data/external/bullet_cluster/SL_multiple_image_catalog.txt",
+      "bytes": 9003,
+      "sha256": "825f19f77df8829047a13afd155369451233bc0fa0016d2af05f89a50a27a21c",
+      "note": "Strong-lensing image catalog only; 2D convergence FITS map not in Zenodo 15208501."
+    },
+    "euclid_dr1_eclipse_lenses": {
+      "csv_member": "ECLIPSE_object_catalogue/ECLIPSE_object_catalogue.csv",
+      "candidate_rows": 26662,
+      "columns_count": 30,
+      "columns_sample": [
+        "Unique_Identifier",
+        "euclj_name",
+        "RA_obj",
+        "DEC_obj",
+        "Expert_Grade",
+        "Expert_Score",
+        "grade_list",
+        "Search_campaign",
+        "tile",
+        "tile_origin",
+        "earliest_publication",
+        "earliest_publication_bibcode",
+        "NN1_score",
+        "NN2_score",
+        "NN3_score"
+      ],
+      "path": "data/external/euclid_dr1_eclipse/ECLIPSE_object_catalogue.zip",
+      "bytes": 3660518,
+      "sha256": "5486e82867a0209767d542478b5375413f68bc8adf033f157da940b4c6f75438"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v2a-2d-oneloop-interference",
+  "date": "2026-12-25",
+  "status": "frozen_before_reading_2d_dependent_variables",
+  "decision_authority": "Kirk LaSalle delegated the Candidate B v2 dataset/scope decision on 2026-12-25 ('analyze, review, and I will accept your decision').",
+  "scope_decision": {
+    "v2a_frozen_and_executed_now": [
+      "Uses already-pinned, SHA-256-verified local holdings: CMS-HIG-24-002 (hepdata_ins3161000_v1_original.zip, DataCite 10.17182/hepdata.172455 v1) previously unused 809-point 2D (m_X, Gamma_X) limit tables (Limits_2D_ggH.yaml, Limits_2D_VBFH.yaml, 130-3000 GeV, Gamma_X 0-900 GeV), alongside existing ATLAS Nature 2022 contour and global-mu bounds for side-by-side comparison.",
+      "Replaces tree-level >1 TeV continuity-stitched SM-like widths with smooth one-loop SM-like partial widths (tools/candidate_b_interference_and_loops.py; Gamma_SM(125.25 GeV) = 4.303 MeV) continuously across 130-3000 GeV.",
+      "Adds an explicit coherent gg->ZZ->4l interference proxy sensitivity variant (clearly labelled theory-proxy sensitivity, not replacing the primary bound)."
+    ],
+    "v2b_explicitly_deferred": [
+      "HEPData records ins3183548 (PART-007), ins2942928 (PART-021), ins3124422 (PART-011), and 156805 (PART-004) remain deferred pending human browser verification/download of any pyhf/HistFactory likelihood workspaces (never bypassing Cloudflare).",
+      "ATLAS HIGP-2025-16 (PART-001) and HIGP-2025-20 (PART-008) remain deferred pending HEPData posting (verified no HEPData links posted on 2026-12-25)."
+    ]
+  },
+  "prior_knowledge_disclosure": [
+    "Previous Candidate B extended test B used the fixed-width tables (NWA, W1, W10, W100) from the same CMS-HIG-24-002 v1 zip; its outcome and the ATLAS global-mu/contour bounds are known.",
+    "Only submission.yaml metadata and independent_variables (m_X, Gamma_X axes) of Limits_2D_ggH.yaml and Limits_2D_VBFH.yaml were inspected prior to writing this freeze. NO dependent_variables (observed or expected 2D limit values) were read before this file's SHA-256 freeze.",
+    "knowledgebase/library/new_findings/SEALED_candidate_b_outcome_values_2026-12-25.md was NEVER opened."
+  ],
+  "parent_preregistrations": [
+    {
+      "path": "knowledgebase/candidate_b_restricted_test_preregistration.json",
+      "sha256": "69458ad7edd1c1e7362e04b553f318d5942922a5cc109d4bc524253eb7167f6d"
+    },
+    {
+      "path": "knowledgebase/candidate_b_extended_test_preregistration.json",
+      "sha256_note": "Verified at runtime against existing extended test provenance."
+    }
+  ],
+  "inputs": {
+    "cms_zip_path": "data/external/candidate_b/raw/hepdata_ins3161000_v1_original.zip",
+    "cms_zip_sha256": "9a3f9a6d59dcb35ced2fcc29dd5b5f5dc76784ca5cc11776631de3a0fbd471c6",
+    "theory_inputs_path": "knowledgebase/candidate_b_theory_inputs.json",
+    "theory_inputs_sha256": "bc2ec81ca932d9d1364c9d8f23324bf46f00f51b8e0f5ea39dab64e01f5c7833",
+    "tables": ["Limits_2D_ggH.yaml", "Limits_2D_VBFH.yaml"]
+  },
+  "model": {
+    "parameter_grid": {
+      "inverse_radius_GeV": [10.0, 100.0, 1000.0],
+      "m5_GeV": [150.0, 300.0, 600.0, 1200.0],
+      "cutoff_GeV": 3000.0
+    },
+    "constants": "Identical PDG 2024 constants as parent preregistrations (G_F=1.1663788e-5, M_H=125.09, m_W=80.3692, m_Z=91.188, m_t=172.57 GeV).",
+    "heavy_production": "sigma_p,a = u_a^2 * sigma_p^SM-like(M_a) for p in {ggF, VBF} from pinned HXSWG 13 TeV theory_inputs (10-3000 GeV).",
+    "heavy_width": "Gamma_a = u_a^2 * Gamma_SM^1-loop(M_a) + Gamma_a->scalar_pairs (tree-level cubic tensor) using tools/candidate_b_interference_and_loops.py across all 130-3000 GeV without ad-hoc >1 TeV continuity stitching.",
+    "heavy_zz_branching": "BR_ZZ,a = u_a^2 * Gamma_SM_ZZ^1-loop(M_a) / Gamma_a."
+  },
+  "coverage_and_2d_limit_rule": {
+    "coverage_box_GeV": {"mass_min": 130.0, "mass_max": 3000.0, "width_min": 0.0, "width_max": 900.0},
+    "primary_rule": "conservative_local_box_envelope: given (M_a, Gamma_a) inside [130, 3000] x [0, 900] GeV, locate bracketing unique masses m_lo <= M_a <= m_hi present in the 2D table; at each bracketing mass, locate bracketing tabulated widths w_lo <= Gamma_a <= w_hi (if Gamma_a < min width at that mass, take min width; if > max width at that mass, mark uncovered). Primary observed limit = max over those up to 4 bracketing points.",
+    "state_ratio": "r_a = max(sigma_ggF,a BR_ZZ,a / L_ggF(M_a, Gamma_a), sigma_VBF,a BR_ZZ,a / L_VBF(M_a, Gamma_a))",
+    "mu4_scan": "100 uniform steps up to mu4(kappa = 0.90), plus 30 bisection steps to refine mu4_excl_min (matching extended test B).",
+    "sensitivity_variants": [
+      "expected_median: same local-box envelope on Expected median column",
+      "log_bilinear_interp: bilinear interpolation in (M, Gamma) of log(observed limit) over the 4 bracketing points (falls back to linear along a single axis on exact match)",
+      "interference_proxy_shifted: scales predicted sigma_ggF,a * BR_ZZ,a by max(0, 1 + delta_total_interference_fraction) from gg_zz_interference_profile (theory-proxy sensitivity only)",
+      "theory_low: HXSWG theory-low cross sections"
+    ]
+  },
+  "outcome_rules": {
+    "no_exclusion_in_scan": "R(mu4) <= 1 across all scanned mu4.",
+    "exclusion_above_rate_bounds": "mu4_excl_min >= min(ATLAS contour mu4_max, ATLAS global-mu mu4_max).",
+    "exclusion_within_rate_allowed_region": "mu4_excl_min < min(ATLAS contour mu4_max, ATLAS global-mu mu4_max) — direct 2D resonance search sets the stronger bound.",
+    "ambiguous_data": "Unexpected column names, units, qualifiers, non-finite values, or unusable 2D grid structure: stop and report without altering rules."
+  },
+  "forbidden": [
+    "Modifying this file after its SHA-256 freeze.",
+    "Selecting among primary envelope and sensitivity variants post hoc based on tightness.",
+    "Treating compatibility, bounds, or exclusion of a restricted coupling value as confirmation or universal refutation of Candidate B.",
+    "Combining separate ATLAS and CMS 95% CL bounds into a fake joint likelihood or p-value."
+  ]
+}

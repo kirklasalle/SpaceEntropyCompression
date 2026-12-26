@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-25T23:33:13.994428+00:00",
+  "evidence_class": "synthetic_estimator_recovery_benchmark_not_real_dr4_kinematics",
+  "real_dr4_wide_binaries_queried": false,
+  "fit_authorized": false,
+  "seed": 20261225,
+  "model_assumptions": {
+    "wb_base_mu": -0.35,
+    "wb_sigma_intrinsic": 0.36,
+    "dr4_sigma_meas": 0.02,
+    "triple_kernel": {
+      "mu": 0.38,
+      "sigma": 0.45
+    },
+    "optical_pair_kernel": {
+      "mu": 1.3,
+      "sigma": 0.7
+    }
+  },
+  "target_precision_met": true,
+  "scenarios": [
+    {
+      "scenario": "newtonian_with_25pct_triples",
+      "n_pairs": 20000,
+      "gamma_true": 1.0,
+      "f_triple_true": 0.25,
+      "f_opt_true": 0.03,
+      "naive_median_gamma_hat": 1.1582995488999797,
+      "naive_median_bias": 0.15829954889997966,
+      "mixture_mle": {
+        "gamma_hat": 1.0045933585533389,
+        "sigma_stat_gamma": 0.003955155695273036,
+        "f_triple_hat": 0.23834520145745763,
+        "f_opt_hat": 0.03332167070261703,
+        "nll": 13179.670187602336,
+        "converged": true
+      },
+      "mixture_mle_bias": 0.0045933585533388666,
+      "mixture_mle_z_score": 1.1613597307505674
+    },
+    {
+      "scenario": "newtonian_clean_5pct_triples",
+      "n_pairs": 20000,
+      "gamma_true": 1.0,
+      "f_triple_true": 0.05,
+      "f_opt_true": 0.01,
+      "naive_median_gamma_hat": 1.022332091865849,
+      "naive_median_bias": 0.022332091865848946,
+      "mixture_mle": {
+        "gamma_hat": 0.9975667982940329,
+        "sigma_stat_gamma": 0.0030508219834823164,
+        "f_triple_hat": 0.050741156630063886,
+        "f_opt_hat": 0.010608588594904152,
+        "nll": 4713.198448776578,
+        "converged": true
+      },
+      "mixture_mle_bias": -0.0024332017059670585,
+      "mixture_mle_z_score": -0.7975561075476832
+    },
+    {
+      "scenario": "modified_gravity_mild_1p15",
+      "n_pairs": 20000,
+      "gamma_true": 1.15,
+      "f_triple_true": 0.25,
+      "f_opt_true": 0.03,
+      "naive_median_gamma_hat": 1.3102985198301633,
+      "naive_median_bias": 0.1602985198301634,
+      "mixture_mle": {
+        "gamma_hat": 1.1562292282000146,
+        "sigma_stat_gamma": 0.004965399064155303,
+        "f_triple_hat": 0.255067515196545,
+        "f_opt_hat": 0.025629137543669685,
+        "nll": 13814.282444984197,
+        "converged": true
+      },
+      "mixture_mle_bias": 0.0062292282000147026,
+      "mixture_mle_z_score": 1.2545272030566184
+    },
+    {
+      "scenario": "modified_gravity_strong_1p40",
+      "n_pairs": 20000,
+      "gamma_true": 1.4,
+      "f_triple_true": 0.25,
+      "f_opt_true": 0.03,
+      "naive_median_gamma_hat": 1.545879180180131,
+      "naive_median_bias": 0.14587918018013113,
+      "mixture_mle": {
+        "gamma_hat": 1.4119693619800584,
+        "sigma_stat_gamma": 0.0067235614381198775,
+        "f_triple_hat": 0.24174499913207867,
+        "f_opt_hat": 0.03002699338412381,
+        "nll": 15065.29302507313,
+        "converged": true
+      },
+      "mixture_mle_bias": 0.01196936198005849,
+      "mixture_mle_z_score": 1.7802115872991124
+    }
+  ]
+}

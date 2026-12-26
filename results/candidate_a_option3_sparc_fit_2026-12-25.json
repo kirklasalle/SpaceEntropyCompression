@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "test_id": "candidate-a-option3-reconstruction-v1-amendments-1-2-3",
+  "created_utc": "2026-12-26T02:28:36.026492+00:00",
+  "outcome": "incomplete",
+  "incomplete_reason": "Gate V3b failed for DDO154 (low): 1.898e-09 >= 1e-10",
+  "candidate_confirmed": false
+}

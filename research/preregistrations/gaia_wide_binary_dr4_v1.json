@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "preregistration_id": "gaia-wide-binary-dr4-v1",
+  "title": "Gaia DR4 66-month wide-binary calibrated 3-component mixture-likelihood & NSS inner-triple veto study",
+  "created_date": "2026-12-25",
+  "status": "frozen_before_querying_dr4_wide_binary_kinematics",
+  "authorizing_pi": {
+    "name": "Kirk LaSalle",
+    "date": "2026-12-25",
+    "scope": "Authorized Action 2: freeze Gaia DR4 wide-binary protocol and execute live ESA Gaia DR4 TAP mixture-likelihood analysis."
+  },
+  "fit_authorized": true,
+  "blinded_at_freeze": true,
+  "evidence_class": "preregistered_dr4_observational_reanalysis_of_pinned_200pc_pairs_not_first_principles_emrf_proof",
+  "prior_knowledge_disclosure": [
+    "Parent population identifiers are the 19,716 SHA-256-pinned d <= 200 pc main-sequence wide-binary pairs from gaia-wide-binary-v1 (Chae 2023 / El-Badry et al. 2021, selected_identifier_sha256 b03dc97483efec5c65cc8f392e3a34dca4baf8f0855e93e786fef651fe9415f4).",
+    "DR3 outcomes on those pairs and 2025-2026 pre-DR4 literature debates (GAIA-014 through GAIA-020) are prior knowledge.",
+    "Zero Gaia DR4 wide-binary proper motions, parallaxes, radial velocities, or NSS flags for these 19,716 pairs have been queried prior to freezing this file.",
+    "Cassini/DE440 (EXO-030, arXiv:2602.17884) limits the Milky Way MOND external-field quadrupole boost at the Solar circle to <= 2% (95% CL)."
+  ],
+  "pinned_local_inputs": {
+    "dr3_parent_catalog": {
+      "logical_path": "data/external/gaia_wide_binaries/gaia_dr3_MSMS_d200pc.csv",
+      "bytes": 46642671,
+      "sha256": "0b10a6e66d59bc781c0902a3cd3dc2c37db5ffdc9677113e0cdd54f9c80d6804"
+    },
+    "mass_luminosity_relation": {
+      "logical_path": "data/external/gaia_wide_binaries/M_MagG_polyfit_V_Ic.dat",
+      "bytes": 352,
+      "sha256": "9dee3bde5356254c028d50e933b2005bd0b6ce7dd4a78a376f100f3cb617ed11",
+      "application": "11-coefficient log10(M/Msun) polynomial evaluated at DR4 extinction-corrected absolute magnitude M_G,DR4 = phot_g_mean_mag + 5 log10(parallax_corr_mas / 100) - A_G"
+    },
+    "synthetic_estimator_benchmark": {
+      "path": "results/gaia_dr4_mixture_likelihood_synthetic_benchmark_2026-12-25.json",
+      "target_precision_met": true
+    }
+  },
+  "dr4_tap_acquisition_protocol": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "query_method": "Indexed primary-key batches (`WHERE source_id IN (...)`, batch size <= 500) across the 39,432 unique component source_ids of the 19,716 qualified pairs.",
+    "queried_tables": [
+      "gaiadr4.gaia_source",
+      "gaiadr4.all_source_astrometry",
+      "gaiadr4.optical_pair",
+      "gaiadr4.nss_two_body_orbit",
+      "gaiadr4.nss_acceleration_astro",
+      "gaiadr4.nss_non_linear_spectro",
+      "gaiadr4.nss_multiplicity"
+    ]
+  },
+  "mandatory_dr4_hygiene_and_selection_rules": {
+    "tentative_parallax_bias_gaia_012": "parallax_corr_mas = parallax - COALESCE(tentative_parallax_bias, 0.0); require parallax_corr_mas > 5.0 (d_corr < 200 pc) and parallax / parallax_error >= 20.0 for both components.",
+    "nss_missing_astrometry_recovery_gaia_012": "Cross-check gaiadr4.all_source_astrometry and gaiadr4.nss_two_body_orbit for any source_id missing parallax/pm in gaiadr4.gaia_source; any component with an NSS orbit/acceleration/multiplicity entry is logged and excluded from the primary clean sample as a detected hierarchical multiple.",
+    "duplicate_and_blend_veto_gaia_012": "Exclude pairs with angular separation < 120 mas, duplicated_source = true, astrometric_duplicate_source_id IS NOT NULL, unreliable_astrometry = true, or ipd_frac_multi_peak > 2.",
+    "rv_hygiene_gaia_012": "Do not filter on has_epoch_rv. Reject components with rv_assumed_sb2 = true. Where both components have finite radial_velocity with rvs_spec_sig_to_noise >= 5.0 and rv_nb_transits >= 3, require |rv_1 - rv_2| <= 4.0 km/s + 3 * hypot(rv_err_1, rv_err_2).",
+    "optical_pair_and_3d_distance_veto_gaia_005": "Exclude any pair present in gaiadr4.optical_pair and enforce |d1 - d2| < sqrt((3 sigma_d1)^2 + (3 sigma_d2)^2 + (6 s_kAU * 1000 / 206265)^2).",
+    "primary_ruwe_and_pm_precision_cut": "Primary clean sample requires DR4 ruwe < 1.25 for both components and component proper-motion relative uncertainty < 0.005 (sensitivity checks at ruwe < 1.15, ruwe < 1.40, and pre-NSS-veto)."
+  },
+  "acceleration_bins_and_mixture_estimator": {
+    "newtonian_acceleration_definition": "g_N = G (M_1 + M_2) / s_proj^2 (projected Newtonian acceleration in m s^-2), with s_proj = theta_rad * d_weighted in meters; circular-speed scale v_cN = sqrt(G (M_1 + M_2) / s_proj).",
+    "dimensionless_projected_velocity_ratio": "v_tilde = v_proj_DR4 / v_cN, where v_proj_DR4 = 4.740470463533349e-3 * d_weighted_pc * hypot(pmra_1 - pmra_2, pmdec_1 - pmdec_2) in km/s.",
+    "bins_log10_gN_m_s2": {
+      "high_control": [-8.5, -7.5],
+      "mid_transition": [-9.8, -8.5],
+      "low_test": [-11.5, -9.8]
+    },
+    "high_gN_control_calibration": "Fit the empirical single-binary + residual-triple log-normal kernel parameters (mu_wb, sigma_wb) on the high_control bin [-8.5, -7.5] with gamma fixed to 1.000 (verifying naive vs MLE consistency on the Newtonian control bin).",
+    "primary_estimator_gaia_020": "3-component mixture MLE in each bin maximizing sum ln[ (1 - f_triple - f_opt) LogNormal(v_tilde; mu_wb + ln gamma, sigma_wb) + f_triple LogNormal(v_tilde; mu_trip, sigma_trip) + f_opt LogNormal(v_tilde; mu_opt, sigma_opt) ], profiling (gamma, f_triple, f_opt) with asymptotic Hessian uncertainty sigma_stat(gamma). Raw uncalibrated median ratio is reported alongside solely as an estimator-bias diagnostic, never as the confirmatory result.",
+    "comparators": {
+      "newtonian": {"gamma": 1.0},
+      "cassini_de440_upper_95cl": {"gamma_max": 1.02, "ref": "EXO-030 (arXiv:2602.17884)"},
+      "mond_with_mw_efe": {"gamma_approx": 1.08, "range": [1.06, 1.10], "note": "AQUAL/QUMOND with Milky Way external field g_ext ~ 1.8 a0 (velocity boost ~ 1/2 of ~16-18% acceleration boost)"},
+      "chae_dr3_uncalibrated_claim": {"gamma_approx": 1.18}
+    },
+    "decision_rules": {
+      "favor_modified_gravity_over_newtonian": "Delta_BIC(Newtonian gamma=1 vs free gamma) >= 10 AND gamma_hat - 1 > 0 with 95% CI excluding 1.00.",
+      "consistent_with_newtonian": "|Delta_BIC| < 10 OR 95% CI of gamma_hat includes 1.00 (or gamma_hat <= 1.02 within Cassini/DE440 EFE bound).",
+      "internal_control_gate": "In high_control [-8.5, -7.5] with free gamma, |gamma_hat_high - 1.0| must be <= 0.03; otherwise report calibration_systematic_warning."
+    }
+  }
+}

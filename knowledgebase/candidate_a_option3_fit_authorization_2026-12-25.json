@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "authorization_id": "candidate-a-option3-sparc-fit-authorization-v1-amendments-1-2-3",
+  "date": "2026-12-25",
+  "status": "authorized_and_frozen_after_all_model_only_gates_passed",
+  "authorizing_pi": {
+    "name": "Kirk LaSalle",
+    "date": "2026-12-25",
+    "directive": "Explicitly authorized execution of all remaining program branches (Actions 1B, 2, 3A, and 3B preparation) after reviewing all_model_only_gates_passed: true under Amendment 3."
+  },
+  "pinned_protocols_and_gates": {
+    "parent_all_options_protocol": {
+      "path": "knowledgebase/candidate_a_all_options_protocol.json",
+      "sha256": "99bb1ab4be277a9683bbf9c2391196cf27f6e7b548f940abec992ed274fb3847"
+    },
+    "frozen_option3_protocol_v1": {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol.json",
+      "sha256": "cd9687ddac497025e709fccc0c6baf3d40ae5bce92166b8c23fefeec16270518"
+    },
+    "amendment_1_segmented_quadrature": {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_1_segmented_quadrature.json",
+      "sha256": "d71702204520526730b78f2df0298db272cd1b210572f83e5a6d02aac2898c3c"
+    },
+    "amendment_2_source_regularization": {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json",
+      "sha256": "5d86a74d1b403c07d4ab2f65aa78e3a5bfbff3df7b5ff5ebd1de41ccbb79b0f5"
+    },
+    "amendment_3_tail_cutoff_knot": {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_3_tail_cutoff_knot.json",
+      "sha256": "b3d0223cf42f2974b0c7d7b7df7646c20fe48e10f9d3a1164314aae4ecc2026c"
+    },
+    "amendment_3_green_validation_artifact": {
+      "path": "results/candidate_a_option3_amendment3_full_validation_2026-12-25.json",
+      "sha256": "062a02bbb3599403601c6a91c2e0afbffb6c76f9d9546931c714992b8642adc6",
+      "all_model_only_gates_passed": true
+    }
+  },
+  "execution_rules": {
+    "no_protocol_modification": "Frozen v1 and Amendments 1-3 remain immutable; the observational fit implements the exact 775-point (alpha, log10_rho0) global grid, 10-galaxy primary sample, 6-galaxy CO-profile secondary sample, T1/T2 treatments, low/high censoring envelopes, 18+1 multistart TRF optimizer schedule, REF and N comparators, error inflation lambda, and 0.999 chi2(2 N_galaxies) decision threshold defined in candidate_a_option3_reconstruction_protocol.json.",
+    "gpu_v3b_admissibility_gate": "Any GPU float64 evaluator used during fitting must verify max relative error < 1e-10 against CPU axisymmetric_segmented_v1 across every galaxy and envelope before observed velocities are parsed, and every reported joint optimum (A3, REF, N) must be cross-checked directly against exact segmented quadrature.",
+    "honest_interpretation": "This test is non-blind (post-data-exposure). Rejection falsifies only this Option-3 operationalization and literature-constrained 3-D source family; non-rejection would not confirm Candidate A."
+  },
+  "fit_authorized": true
+}

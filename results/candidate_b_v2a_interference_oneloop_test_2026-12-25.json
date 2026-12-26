@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-26T00:03:29.725777+00:00",
+  "evidence_class": "preregistered_2d_oneloop_limit_comparison_bound_not_confirmation",
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v2a-2d-oneloop-interference",
+  "preregistration_sha256": "de76803f38d67374c22dac1b72b3983715995871a4179289826cb25d78315383",
+  "cms_zip_sha256": "9a3f9a6d59dcb35ced2fcc29dd5b5f5dc76784ca5cc11776631de3a0fbd471c6",
+  "theory_inputs_sha256": "bc2ec81ca932d9d1364c9d8f23324bf46f00f51b8e0f5ea39dab64e01f5c7833",
+  "sealed_file_opened": false,
+  "sm_limit_note": "mu4 = 0 is the exact SM limit with zero heavy-scalar signal; bounds only, never confirmation.",
+  "table_summary": {
+    "ggH": {
+      "rows": 809,
+      "unique_masses": 424,
+      "mass_range": [
+        130.0,
+        3000.0
+      ]
+    },
+    "VBFH": {
+      "rows": 809,
+      "unique_masses": 424,
+      "mass_range": [
+        130.0,
+        3000.0
+      ]
+    }
+  },
+  "summary": {
+    "total_grid_points": 12,
+    "v2a_stronger_than_rate_bounds": 2,
+    "v2a_not_covered": 0,
+    "v2a_no_exclusion_in_scan": 7
+  },
+  "grid_points": [
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 150.0,
+      "tower_levels": 299,
+      "mu4_scan_top_GeV": 3.7380060709652367,
+      "v1_rate_mu4_max_GeV": 1.7253343034363129,
+      "v1_cms_excl_min_GeV": null,
+      "v2a_outcome": "no_exclusion_in_scan",
+      "variants": {
+        "primary": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "expected_median": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "log_bilinear_interp": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 3.0240287949338196,
+          "dominant_state": {
+            "state_index": 5,
+            "mass_GeV": 155.71919181865866,
+            "gamma_1loop_GeV": 0.0005758685424939036,
+            "br_ZZ": 0.06744027556799367,
+            "mode": "ggF",
+            "ratio": 1.0000000000141718,
+            "limit_pb": 0.033788309957381926
+          }
+        },
+        "interference_proxy_shifted": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "theory_low": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 300.0,
+      "tower_levels": 298,
+      "mu4_scan_top_GeV": 22.350789637384576,
+      "v1_rate_mu4_max_GeV": 10.316351375082373,
+      "v1_cms_excl_min_GeV": null,
+      "v2a_outcome": "no_exclusion_in_scan",
+      "variants": {
+        "primary": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "expected_median": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "log_bilinear_interp": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "interference_proxy_shifted": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "theory_low": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 600.0,
+      "tower_levels": 293,
+      "mu4_scan_top_GeV": 70.66557935797127,
+      "v1_rate_mu4_max_GeV": 32.61678708483904,
+      "v1_cms_excl_min_GeV": null,
+      "v2a_outcome": "no_exclusion_in_scan",
+      "variants": {
+        "primary": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "expected_median": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "log_bilinear_interp": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "interference_proxy_shifted": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "theory_low": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 1200.0,
+      "tower_levels": 274,
+      "mu4_scan_top_GeV": 207.58712468702745,
+      "v1_rate_mu4_max_GeV": 95.81503624518066,
+      "v1_cms_excl_min_GeV": null,
+      "v2a_outcome": "no_exclusion_in_scan",
+      "variants": {
+        "primary": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "expected_median": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "log_bilinear_interp": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "interference_proxy_shifted": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "theory_low": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 150.0,
+      "tower_levels": 29,
+      "mu4_scan_top_GeV": 11.432578116410863,
+      "v1_rate_mu4_max_GeV": 5.276882601708971,
+      "v1_cms_excl_min_GeV": 5.030334371220779,
+      "v2a_outcome": "exclusion_within_rate_allowed_region",
+      "variants": {
+        "primary": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 4.445097984059647,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.57231149754674,
+            "gamma_1loop_GeV": 0.0004257783261466337,
+            "br_ZZ": 0.07798102033085186,
+            "mode": "ggF",
+            "ratio": 1.000000000035369,
+            "limit_pb": 0.05653
+          }
+        },
+        "expected_median": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 5.015892038179082,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.72513652325816,
+            "gamma_1loop_GeV": 0.0005416314829886427,
+            "br_ZZ": 0.07793343870324687,
+            "mode": "ggF",
+            "ratio": 1.000000000014674,
+            "limit_pb": 0.0707
+          }
+        },
+        "log_bilinear_interp": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 3.968495861734524,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.45783807294072,
+            "gamma_1loop_GeV": 0.0003396155472853235,
+            "br_ZZ": 0.07800861978052985,
+            "mode": "ggF",
+            "ratio": 1.000000000009534,
+            "limit_pb": 0.045658835287345774
+          }
+        },
+        "interference_proxy_shifted": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 9.589111091782712,
+          "dominant_state": {
+            "state_index": 2,
+            "mass_GeV": 182.23052004188233,
+            "gamma_1loop_GeV": 0.03715821566469375,
+            "br_ZZ": 0.2636501286088186,
+            "mode": "VBF",
+            "ratio": 1.0000000001199172,
+            "limit_pb": 0.0291
+          }
+        },
+        "theory_low": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 4.653069704871816,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.6260333566468,
+            "gamma_1loop_GeV": 0.0004663949015440686,
+            "br_ZZ": 0.0779657039203697,
+            "mode": "ggF",
+            "ratio": 1.0000000000327236,
+            "limit_pb": 0.05653
+          }
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 300.0,
+      "tower_levels": 29,
+      "mu4_scan_top_GeV": 70.67975476564712,
+      "v1_rate_mu4_max_GeV": 32.623329962689965,
+      "v1_cms_excl_min_GeV": 45.94184059767063,
+      "v2a_outcome": "exclusion_above_rate_bounds",
+      "variants": {
+        "primary": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 39.736594345779025,
+          "dominant_state": {
+            "state_index": 2,
+            "mass_GeV": 319.8603600006766,
+            "gamma_1loop_GeV": 0.4146935819831334,
+            "br_ZZ": 0.2123004402918436,
+            "mode": "ggF",
+            "ratio": 1.0000000000288738,
+            "limit_pb": 0.05278
+          }
+        },
+        "expected_median": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 47.51850036394749,
+          "dominant_state": {
+            "state_index": 2,
+            "mass_GeV": 321.3745466800381,
+            "gamma_1loop_GeV": 0.5664313953786049,
+            "br_ZZ": 0.21636275056824525,
+            "mode": "ggF",
+            "ratio": 1.0000000000125147,
+            "limit_pb": 0.07344
+          }
+        },
+        "log_bilinear_interp": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 38.33857579350459,
+          "dominant_state": {
+            "state_index": 2,
+            "mass_GeV": 319.6119627248269,
+            "gamma_1loop_GeV": 0.38823947250424795,
+            "br_ZZ": 0.21162876445345585,
+            "mode": "ggF",
+            "ratio": 1.0000000000440346,
+            "limit_pb": 0.04927237054588663
+          }
+        },
+        "interference_proxy_shifted": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 38.058802420066804,
+          "dominant_state": {
+            "state_index": 2,
+            "mass_GeV": 319.5631929004317,
+            "gamma_1loop_GeV": 0.3829991312274589,
+            "br_ZZ": 0.21149662523837873,
+            "mode": "ggF",
+            "ratio": 1.0000000000027183,
+            "limit_pb": 0.05278
+          }
+        },
+        "theory_low": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 42.67410375619369,
+          "dominant_state": {
+            "state_index": 2,
+            "mass_GeV": 320.4068587878829,
+            "gamma_1loop_GeV": 0.47142661531414665,
+            "br_ZZ": 0.21377158873692434,
+            "mode": "ggF",
+            "ratio": 1.0000000000097737,
+            "limit_pb": 0.05531
+          }
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 600.0,
+      "tower_levels": 29,
+      "mu4_scan_top_GeV": 223.4586560249543,
+      "v1_rate_mu4_max_GeV": 103.14078610901612,
+      "v1_cms_excl_min_GeV": null,
+      "v2a_outcome": "no_exclusion_in_scan",
+      "variants": {
+        "primary": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "expected_median": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "log_bilinear_interp": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "interference_proxy_shifted": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "theory_low": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 1200.0,
+      "tower_levels": 27,
+      "mu4_scan_top_GeV": 656.3981650007385,
+      "v1_rate_mu4_max_GeV": 302.9706879250692,
+      "v1_cms_excl_min_GeV": null,
+      "v2a_outcome": "no_exclusion_in_scan",
+      "variants": {
+        "primary": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "expected_median": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "log_bilinear_interp": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "interference_proxy_shifted": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "theory_low": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 150.0,
+      "tower_levels": 2,
+      "mu4_scan_top_GeV": 13.478412510878123,
+      "v1_rate_mu4_max_GeV": 6.221168992076648,
+      "v1_cms_excl_min_GeV": 4.987012629024906,
+      "v2a_outcome": "exclusion_within_rate_allowed_region",
+      "variants": {
+        "primary": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 4.3724882809667935,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.5627531559409,
+            "gamma_1loop_GeV": 0.00042533034560936824,
+            "br_ZZ": 0.07798358647347893,
+            "mode": "ggF",
+            "ratio": 1.0000000000223543,
+            "limit_pb": 0.05653
+          }
+        },
+        "expected_median": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 4.910851038186513,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.70951546156303,
+            "gamma_1loop_GeV": 0.0005406839131137638,
+            "br_ZZ": 0.07793887192158404,
+            "mode": "ggF",
+            "ratio": 1.0000000000218843,
+            "limit_pb": 0.0707
+          }
+        },
+        "log_bilinear_interp": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 3.9112750234041056,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.4504637357883,
+            "gamma_1loop_GeV": 0.00033836330378321657,
+            "br_ZZ": 0.07801016446601579,
+            "mode": "ggF",
+            "ratio": 1.0000000000282268,
+            "limit_pb": 0.04552695358599647
+          }
+        },
+        "interference_proxy_shifted": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 9.200794934319266,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 152.47600727365418,
+            "gamma_1loop_GeV": 0.002113372802180739,
+            "br_ZZ": 0.0764251220775172,
+            "mode": "VBF",
+            "ratio": 1.0000000000141913,
+            "limit_pb": 0.02395
+          }
+        },
+        "theory_low": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 4.569588182286129,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 150.61452542640973,
+            "gamma_1loop_GeV": 0.0004658010338573776,
+            "br_ZZ": 0.07796911289245309,
+            "mode": "ggF",
+            "ratio": 1.0000000000473896,
+            "limit_pb": 0.05653
+          }
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 300.0,
+      "tower_levels": 2,
+      "mu4_scan_top_GeV": 145.51029722322534,
+      "v1_rate_mu4_max_GeV": 67.16251994679521,
+      "v1_cms_excl_min_GeV": 69.84494266714816,
+      "v2a_outcome": "exclusion_above_rate_bounds",
+      "variants": {
+        "primary": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 90.83617553064954,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 311.00000000004485,
+            "gamma_1loop_GeV": 1.1551388453252003,
+            "br_ZZ": 0.21347832252796414,
+            "mode": "ggF",
+            "ratio": 2.0002569373982153,
+            "limit_pb": 0.08434
+          }
+        },
+        "expected_median": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 59.444458417637726,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 304.76214838086406,
+            "gamma_1loop_GeV": 0.4958899687507915,
+            "br_ZZ": 0.20643591089478963,
+            "mode": "ggF",
+            "ratio": 1.0000000000333626,
+            "limit_pb": 0.07461
+          }
+        },
+        "log_bilinear_interp": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 90.83617553064954,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 311.00000000004485,
+            "gamma_1loop_GeV": 1.1551388453252003,
+            "br_ZZ": 0.21347832252796414,
+            "mode": "ggF",
+            "ratio": 2.0002569373999872,
+            "limit_pb": 0.0843399999999253
+          }
+        },
+        "interference_proxy_shifted": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 90.83617553064954,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 311.00000000004485,
+            "gamma_1loop_GeV": 1.1551388453252003,
+            "br_ZZ": 0.21347832252796414,
+            "mode": "ggF",
+            "ratio": 2.0346652688123594,
+            "limit_pb": 0.08434
+          }
+        },
+        "theory_low": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 90.83617553064954,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 311.00000000004485,
+            "gamma_1loop_GeV": 1.1551388453252003,
+            "br_ZZ": 0.21347832252796414,
+            "mode": "ggF",
+            "ratio": 1.8314137804571022,
+            "limit_pb": 0.08434
+          }
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 600.0,
+      "tower_levels": 2,
+      "mu4_scan_top_GeV": 633.3472941170429,
+      "v1_rate_mu4_max_GeV": 292.3312032627419,
+      "v1_cms_excl_min_GeV": 285.0062823526693,
+      "v2a_outcome": "exclusion_above_rate_bounds",
+      "variants": {
+        "primary": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 538.57843740356,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 640.0000000003635,
+            "gamma_1loop_GeV": 21.507939649648236,
+            "br_ZZ": 0.2162316117061482,
+            "mode": "ggF",
+            "ratio": 2.7455898346081358,
+            "limit_pb": 0.01407
+          }
+        },
+        "expected_median": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 538.57843740356,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 640.0000000003635,
+            "gamma_1loop_GeV": 21.507939649648236,
+            "br_ZZ": 0.2162316117061482,
+            "mode": "ggF",
+            "ratio": 1.5697053625736068,
+            "limit_pb": 0.02461
+          }
+        },
+        "log_bilinear_interp": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 538.57843740356,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 640.0000000003635,
+            "gamma_1loop_GeV": 21.507939649648236,
+            "br_ZZ": 0.2162316117061482,
+            "mode": "ggF",
+            "ratio": 3.2203464375334367,
+            "limit_pb": 0.011995743228956673
+          }
+        },
+        "interference_proxy_shifted": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 538.57843740356,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 640.0000000003635,
+            "gamma_1loop_GeV": 21.507939649648236,
+            "br_ZZ": 0.2162316117061482,
+            "mode": "ggF",
+            "ratio": 3.3062666922646833,
+            "limit_pb": 0.01407
+          }
+        },
+        "theory_low": {
+          "status": "excluded_in_scan",
+          "mu4_excl_min_GeV": 538.57843740356,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 640.0000000003635,
+            "gamma_1loop_GeV": 21.507939649648236,
+            "br_ZZ": 0.2162316117061482,
+            "mode": "ggF",
+            "ratio": 2.5805766794182983,
+            "limit_pb": 0.01407
+          }
+        }
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 1200.0,
+      "tower_levels": 2,
+      "mu4_scan_top_GeV": 2072.0981826975926,
+      "v1_rate_mu4_max_GeV": 956.4088465412898,
+      "v1_cms_excl_min_GeV": null,
+      "v2a_outcome": "no_exclusion_in_scan",
+      "variants": {
+        "primary": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "expected_median": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "log_bilinear_interp": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "interference_proxy_shifted": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        },
+        "theory_low": {
+          "status": "no_exclusion_in_scan",
+          "mu4_excl_min_GeV": null
+        }
+      }
+    }
+  ]
+}

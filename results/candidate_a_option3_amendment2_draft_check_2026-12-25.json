@@ -1,0 +1,742 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-25T22:51:51.931273+00:00",
+  "evidence_class": "model_only_amendment2_draft_check",
+  "fit_authorized": false,
+  "observed_velocities_parsed": false,
+  "provenance": {
+    "frozen_protocol_v1_sha256": "cd9687ddac497025e709fccc0c6baf3d40ae5bce92166b8c23fefeec16270518",
+    "draft_amendment_2_path": "knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json",
+    "draft_amendment_2_sha256": "4f81ee66239b7fbe8c7f32315436f094ad6d1199bfb7efe0acbdb6708808baee",
+    "reconstruction_module_sha256": "cb2d44146b12af8b0d9732a104657ed545564fae11c967eacd9ae35f69e1938d",
+    "validator_script_sha256": "1fef8eaae2f2825a964ea0dfd1cd61e2e9c3c9c70918efb37eb36e9d935a86bf"
+  },
+  "summary": {
+    "total_galaxy_envelope_cases": 20,
+    "check_a_outer_tail_truncation": {
+      "strict_v1_failures": 11,
+      "draft_constructed_valid": 20,
+      "draft_projection_passes": 20,
+      "max_projection_rel_err": 1.0178191597536797e-08,
+      "all_pass": true
+    },
+    "check_b_pava_spherical_bulge": {
+      "raw_negative_galaxies_count": 8,
+      "raw_negative_galaxies": [
+        "IC2574",
+        "NGC2403",
+        "NGC2841",
+        "NGC2976",
+        "NGC3198",
+        "NGC3521",
+        "NGC5055",
+        "NGC6946"
+      ],
+      "pava_nonnegative_cases": 20,
+      "pava_nonincreasing_cases": 20,
+      "pava_projection_passes": 20,
+      "max_projection_rel_err": 0.0006004193623958543,
+      "all_pass": true
+    },
+    "check_c_gal006_dm_free_co_scale_height": {
+      "reference_h2_hwhm_pc": 64.0,
+      "gal006_h2_hwhm_pc": 79.1,
+      "source_citation": "GAL-006 (arXiv:2604.14136): ALMA NGC 4565 CO scale height, DM-free",
+      "projection_passes": 20,
+      "max_projection_rel_err": 1.0178191579584924e-08,
+      "min_midplane_density_ratio": 0.8446857586269478,
+      "max_midplane_density_ratio": 1.0,
+      "all_pass": true
+    }
+  },
+  "check_a_cases": [
+    {
+      "galaxy": "DDO154",
+      "envelope": "low",
+      "strict_v1_failed": true,
+      "strict_v1_error": "HI: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "HI"
+      ],
+      "outer_log_slopes": [
+        -0.0009756693682041078,
+        null,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191547967297e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "DDO154",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "HI: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "HI"
+      ],
+      "outer_log_slopes": [
+        -0.0009756693682041078,
+        null,
+        -0.0013304455445544553
+      ],
+      "projection_max_rel_err": 1.0178191547967297e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "IC2574",
+      "envelope": "low",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.0008605428046578334,
+        -0.0005190302915516379,
+        null
+      ],
+      "projection_max_rel_err": 1.017819157861014e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "IC2574",
+      "envelope": "high",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.0008605428046578334,
+        -0.0005190302915516379,
+        -0.0004871513822920478
+      ],
+      "projection_max_rel_err": 1.017819158940206e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2403",
+      "envelope": "low",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.0015560631706455386,
+        -0.00015449291604499824,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191556135914e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2403",
+      "envelope": "high",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.0015560631706455386,
+        -0.00015449291604499824,
+        -0.0005329780146568948
+      ],
+      "projection_max_rel_err": 1.0178191556135914e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2841",
+      "envelope": "low",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.0008845165757983608,
+        -7.388705273754551e-05,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191538302734e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2841",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "H2: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "H2"
+      ],
+      "outer_log_slopes": [
+        -0.0008845165757983608,
+        -7.388705273754551e-05,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191538302734e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2976",
+      "envelope": "low",
+      "strict_v1_failed": true,
+      "strict_v1_error": "stars: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "stars"
+      ],
+      "outer_log_slopes": [
+        null,
+        null,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191529551431e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2976",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "stars: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "stars",
+        "HI"
+      ],
+      "outer_log_slopes": [
+        null,
+        null,
+        -0.0008379888268156424
+      ],
+      "projection_max_rel_err": 1.017819153185306e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3198",
+      "envelope": "low",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.0001983083832844854,
+        -0.00013868286745782665,
+        null
+      ],
+      "projection_max_rel_err": 1.017819156146457e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3198",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "H2: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "H2"
+      ],
+      "outer_log_slopes": [
+        -0.0001983083832844854,
+        -0.00013868286745782665,
+        null
+      ],
+      "projection_max_rel_err": 1.017819156146457e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3521",
+      "envelope": "low",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.00027653419897674436,
+        -0.00023542522414949393,
+        null
+      ],
+      "projection_max_rel_err": 1.017819154566142e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3521",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "H2: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "H2"
+      ],
+      "outer_log_slopes": [
+        -0.00027653419897674436,
+        -0.00023542522414949393,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191527879853e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC5055",
+      "envelope": "low",
+      "strict_v1_failed": true,
+      "strict_v1_error": "stars: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "stars"
+      ],
+      "outer_log_slopes": [
+        null,
+        -0.00015726483497528363,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191578727396e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC5055",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "stars: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "stars",
+        "H2"
+      ],
+      "outer_log_slopes": [
+        null,
+        -0.00015726483497528363,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191578727396e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC6946",
+      "envelope": "low",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.0005124771218192948,
+        -4.88085590911462e-05,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191581432924e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC6946",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "H2: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "H2"
+      ],
+      "outer_log_slopes": [
+        -0.0005124771218192948,
+        -4.88085590911462e-05,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191565525724e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC7331",
+      "envelope": "low",
+      "strict_v1_failed": false,
+      "strict_v1_error": null,
+      "truncated_components": [],
+      "outer_log_slopes": [
+        -0.00010397367620117236,
+        -0.00019315234295834205,
+        null
+      ],
+      "projection_max_rel_err": 1.0178191597536797e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC7331",
+      "envelope": "high",
+      "strict_v1_failed": true,
+      "strict_v1_error": "H2: Outer exponential tail is not decaying and has no finite source mass",
+      "truncated_components": [
+        "H2"
+      ],
+      "outer_log_slopes": [
+        -0.00010397367620117236,
+        -0.00019315234295834205,
+        null
+      ],
+      "projection_max_rel_err": 1.01781915782283e-08,
+      "projection_pass": true
+    }
+  ],
+  "check_b_cases": [
+    {
+      "galaxy": "DDO154",
+      "envelope": "low",
+      "raw_min_bulge_density": 0.0,
+      "raw_has_negative": false,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 1.0178191547967297e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "DDO154",
+      "envelope": "high",
+      "raw_min_bulge_density": 0.0,
+      "raw_has_negative": false,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 1.0178191547967297e-08,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "IC2574",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.0002195926588057395,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 4.472086574391909e-07,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "IC2574",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.0002195926588057395,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 4.472086574391909e-07,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2403",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.2975956289224684,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 2.3591891707308577e-05,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2403",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.2975956289224684,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 2.3591891707308577e-05,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2841",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.0001238973805880851,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.00021974272392255578,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2841",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.0001238973805880851,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.00021974272392255578,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2976",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.01550572138224442,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 4.246930632723078e-06,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC2976",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.01550572138224442,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 4.246930632723078e-06,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3198",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.00034856064180496094,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 6.778046036504115e-05,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3198",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.00034856064180496094,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 6.778046036504115e-05,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3521",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.0010520393266431403,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.0001798092796942985,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC3521",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.0010520393266431403,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.0001798092796942985,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC5055",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.0007453275982123671,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.0003199915715172974,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC5055",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.0007453275982123671,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.0003199915715172974,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC6946",
+      "envelope": "low",
+      "raw_min_bulge_density": -0.021689724707788977,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.0006004193623958543,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC6946",
+      "envelope": "high",
+      "raw_min_bulge_density": -0.021689724707788977,
+      "raw_has_negative": true,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.0006004193623958543,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC7331",
+      "envelope": "low",
+      "raw_min_bulge_density": 0.0,
+      "raw_has_negative": false,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.000163059617320771,
+      "projection_pass": true
+    },
+    {
+      "galaxy": "NGC7331",
+      "envelope": "high",
+      "raw_min_bulge_density": 0.0,
+      "raw_has_negative": false,
+      "pava_min_bulge_density": 0.0,
+      "pava_nonnegative": true,
+      "pava_surface_nonincreasing": true,
+      "projection_max_rel_err": 0.000163059617320771,
+      "projection_pass": true
+    }
+  ],
+  "check_c_cases": [
+    {
+      "galaxy": "DDO154",
+      "envelope": "low",
+      "projection_max_rel_err": 1.0178191547967297e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 1.0,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "DDO154",
+      "envelope": "high",
+      "projection_max_rel_err": 1.0178191547967297e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.8937894364789273,
+      "midplane_density_ratio_max": 0.9529153177289305
+    },
+    {
+      "galaxy": "IC2574",
+      "envelope": "low",
+      "projection_max_rel_err": 1.017819157861014e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 1.0,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "IC2574",
+      "envelope": "high",
+      "projection_max_rel_err": 1.017819157861014e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9099578282037355,
+      "midplane_density_ratio_max": 0.9895732165212459
+    },
+    {
+      "galaxy": "NGC2403",
+      "envelope": "low",
+      "projection_max_rel_err": 1.0178191556135914e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 1.0,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC2403",
+      "envelope": "high",
+      "projection_max_rel_err": 1.0178191556135914e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9915311825715791,
+      "midplane_density_ratio_max": 0.9983785141052304
+    },
+    {
+      "galaxy": "NGC2841",
+      "envelope": "low",
+      "projection_max_rel_err": 1.0178191538302734e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9578805043632328,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC2841",
+      "envelope": "high",
+      "projection_max_rel_err": 1.0178191538302734e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9071033821769093,
+      "midplane_density_ratio_max": 0.9988417575281884
+    },
+    {
+      "galaxy": "NGC2976",
+      "envelope": "low",
+      "projection_max_rel_err": 1.0178191529551431e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 1.0,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC2976",
+      "envelope": "high",
+      "projection_max_rel_err": 1.0178191529551431e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9248546609764712,
+      "midplane_density_ratio_max": 0.9668938413191696
+    },
+    {
+      "galaxy": "NGC3198",
+      "envelope": "low",
+      "projection_max_rel_err": 1.017819156146457e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.947442370256414,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC3198",
+      "envelope": "high",
+      "projection_max_rel_err": 1.017819156146457e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9039008133510171,
+      "midplane_density_ratio_max": 0.9600269317501492
+    },
+    {
+      "galaxy": "NGC3521",
+      "envelope": "low",
+      "projection_max_rel_err": 1.0178191527879853e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9281156247201351,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC3521",
+      "envelope": "high",
+      "projection_max_rel_err": 1.0178191543370582e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.8990754268708597,
+      "midplane_density_ratio_max": 0.9879896843009353
+    },
+    {
+      "galaxy": "NGC5055",
+      "envelope": "low",
+      "projection_max_rel_err": 1.0178191579584924e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9161419597800646,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC5055",
+      "envelope": "high",
+      "projection_max_rel_err": 1.0178191578727396e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.8868629312487527,
+      "midplane_density_ratio_max": 0.9691085155682502
+    },
+    {
+      "galaxy": "NGC6946",
+      "envelope": "low",
+      "projection_max_rel_err": 1.0178191541748992e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.8660820478204408,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC6946",
+      "envelope": "high",
+      "projection_max_rel_err": 1.0178191541748992e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.8446857586269478,
+      "midplane_density_ratio_max": 0.967798248307544
+    },
+    {
+      "galaxy": "NGC7331",
+      "envelope": "low",
+      "projection_max_rel_err": 1.01781915782283e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.9246752597562824,
+      "midplane_density_ratio_max": 1.0
+    },
+    {
+      "galaxy": "NGC7331",
+      "envelope": "high",
+      "projection_max_rel_err": 1.01781915782283e-08,
+      "projection_pass": true,
+      "midplane_density_ratio_min": 0.8954659715799017,
+      "midplane_density_ratio_max": 0.9888526081160905
+    }
+  ]
+}

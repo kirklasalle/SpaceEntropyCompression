@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "preregistration_id": "candidate-b-v2-interference-and-likelihood-draft",
+  "created_date": "2026-12-25",
+  "status": "draft_awaiting_pi_review_and_hepdata_browser_verification",
+  "fit_authorized": false,
+  "blinding_status": "blinded_to_2025_2026_outcome_values",
+  "sealed_companion": "knowledgebase/library/new_findings/SEALED_candidate_b_outcome_values_2026-12-25.md",
+  "parent_preregistrations": [
+    "knowledgebase/candidate_b_restricted_test_preregistration.json",
+    "knowledgebase/candidate_b_extended_test_preregistration.json"
+  ],
+  "scope": [
+    "Move Candidate B restricted extra-dimension Higgs-portal testing beyond limit-table envelopes toward interference-aware, loop-width-consistent, and published-likelihood statistical tests.",
+    "Each dataset and test statistic below requires its own finalized SHA-256 freeze before opening SEALED_candidate_b_outcome_values_2026-12-25.md or reading HEPData dependent_variables."
+  ],
+  "candidate_datasets_metadata_only": [
+    {
+      "catalogue_id": "PART-014",
+      "experiment_and_analysis": "CMS-HIG-24-002 published (JHEP 10 (2026) 006, arXiv:2605.26462)",
+      "channel": "Heavy scalar X -> ZZ -> 4l (130 GeV - 3 TeV), narrow + broad widths with H(125) and continuum interference",
+      "hepdata_record": "ins3161000 (DOI 10.17182/hepdata.172455)",
+      "gate": "Check in browser whether a post-v1 submission adds pyhf/HistFactory workspaces or interference tables; v1 local zip contains Limits_2D_ggH.yaml / Limits_2D_VBFH.yaml (no workspace JSON)."
+    },
+    {
+      "catalogue_id": "PART-007",
+      "experiment_and_analysis": "CMS-HIG-25-003 (Phys. Rev. D 114 (2026) 112013, arXiv:2607.23352)",
+      "channel": "Off-shell Higgs ZZ+WW width, Yukawa, self-coupling, compositeness (relaxes SM-like ggF loop assumption)",
+      "hepdata_record": "ins3183548 (DOI 10.17182/hepdata.181167)",
+      "gate": "Verify published profile-likelihood / workspace format in browser before freezing off-shell width test."
+    },
+    {
+      "catalogue_id": "PART-004",
+      "experiment_and_analysis": "ATLAS off-shell H* -> ZZ -> 4l using NSBI (2025)",
+      "channel": "Off-shell Higgs total width",
+      "hepdata_record": "DOI 10.17182/hepdata.156805 (DataCite description references likelihood)",
+      "gate": "Inspect likelihood format in browser before freezing."
+    },
+    {
+      "catalogue_id": "PART-001",
+      "experiment_and_analysis": "ATLAS HIGP-2025-16 (arXiv:2608.07332)",
+      "channel": "Full Run 2 Higgs combination (44 STXS regions, kappa-framework, single+double Higgs, on-/off-shell width, SMEFT)",
+      "hepdata_record": "Pending HEPData posting",
+      "gate": "Supersedes ATLAS Nature 2022 combo once HEPData likelihood is posted."
+    },
+    {
+      "catalogue_id": "PART-008",
+      "experiment_and_analysis": "ATLAS HIGP-2025-20 (arXiv:2612.11444)",
+      "channel": "Full Run 2 + Full Run 3 (447 fb^-1) H -> mu+ mu-",
+      "hepdata_record": "Pending HEPData posting",
+      "gate": "Wait for HEPData release and specify whether universal-rescaling kappa adds independent sensitivity over global-mu."
+    },
+    {
+      "catalogue_id": "PART-011",
+      "experiment_and_analysis": "ATLAS+CMS joint Run 2 HH combination (PRL 137 (2026) 131803, arXiv:2602.23991)",
+      "channel": "Higgs pair production / self-coupling",
+      "hepdata_record": "ins3124422 (CMS standalone: ins3065780 / 10.17182/hepdata.165282)",
+      "gate": "Requires computing cubic self-coupling shifts in the restricted extra-dimension Higgs portal before freezing."
+    },
+    {
+      "catalogue_id": "PART-021",
+      "experiment_and_analysis": "CMS-HIG-22-013 (arXiv:2507.05119)",
+      "channel": "Heavy scalar/pseudoscalar -> ttbar with 2D mass-width interference scan (0.5-25%)",
+      "hepdata_record": "ins2942928",
+      "gate": "Verify 2D interference workspace availability in browser."
+    }
+  ],
+  "theory_upgrades_required": [
+    "Include gg -> ZZ continuum and H(125) off-shell interference amplitudes for each bulk-scalar eigenstate.",
+    "Include one-loop heavy-scalar partial widths (including top-quark, W, Z, and scalar-pair thresholds) beyond tree-level approximations.",
+    "Replace >1 TeV continuity-scaled width extrapolations with explicit matched theory calculations.",
+    "Check whether coupling to the collision energy/entropy budget motivates a distinct testable observable beyond universal kappa rescaling."
+  ],
+  "forbidden_before_freeze": [
+    "Opening SEALED_candidate_b_outcome_values_2026-12-25.md.",
+    "Reading dependent_variables (limits/central values) from any new HEPData record.",
+    "Combining ATLAS and CMS likelihoods ad hoc without a published/validated correlation model.",
+    "Presenting parameter-space compatibility or coupling bounds as confirmation of Candidate B."
+  ]
+}

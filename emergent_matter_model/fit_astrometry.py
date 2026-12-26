@@ -11,7 +11,7 @@ import argparse
 import csv
 import json
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -667,6 +667,164 @@ def evaluate_multi_star_bifurcation(
             "interpretation": summary
         },
         "per_star_reports": star_reports
+    }
+
+
+@dataclass(frozen=True)
+class GaiaDR4OrbitParameters:
+    """ESA Gaia DR4 NSS two-body Thiele-Innes orbital parameters."""
+    source_id: str
+    period_days: float
+    t_periastron_days: float
+    eccentricity: float
+    a_thiele_innes: float
+    b_thiele_innes: float
+    f_thiele_innes: float
+    g_thiele_innes: float
+
+
+@dataclass(frozen=True)
+class GaiaDR4EpochSeries:
+    """Per-transit AGIS-accepted Gaia DR4 along-scan epoch astrometry series."""
+    source_id: str
+    transit_times_days: np.ndarray
+    scan_pos_angle_deg: np.ndarray
+    centroid_al_mas: np.ndarray
+    centroid_al_err_mas: np.ndarray
+    total_transits: int
+    accepted_ccd_count: int
+
+
+def _parse_gaia_tuple_field(raw_val: str) -> List[str]:
+    text = (raw_val or "").strip()
+    if text.startswith("(") and text.endswith(")"):
+        text = text[1:-1]
+    return [tok.strip() for tok in text.split(",") if tok.strip()]
+
+
+def load_gaia_dr4_epoch_astrometry(csv_path: Path | str) -> GaiaDR4EpochSeries:
+    """Load real ESA Gaia DR4 DataLink EPOCH_ASTROMETRY CSV (tuple-encoded CCDs).
+
+    Computes per-transit medians across CCD observations with used_by_agis_al == true.
+    Times are OBMT nanoseconds + obs_time_bary_corr converted to days.
+    """
+    path = Path(csv_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"Gaia DR4 epoch CSV not found: {path}")
+
+    times_days: List[float] = []
+    scan_deg: List[float] = []
+    pos_al: List[float] = []
+    err_al: List[float] = []
+    total_transits = 0
+    accepted_ccds = 0
+    source_id = ""
+
+    with path.open("r", encoding="utf-8-sig", newline="") as fh:
+        reader = csv.DictReader(fh)
+        required = {
+            "source_id", "obs_time_tcb", "obs_time_bary_corr",
+            "scan_pos_angle", "centroid_pos_al", "centroid_pos_error_al",
+            "used_by_agis_al",
+        }
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"Gaia DR4 epoch CSV missing required columns: {sorted(missing)}")
+
+        for row in reader:
+            total_transits += 1
+            if not source_id:
+                source_id = str(row.get("source_id", "")).strip()
+            t_toks = _parse_gaia_tuple_field(row["obs_time_tcb"])
+            psi_toks = _parse_gaia_tuple_field(row["scan_pos_angle"])
+            al_toks = _parse_gaia_tuple_field(row["centroid_pos_al"])
+            err_toks = _parse_gaia_tuple_field(row["centroid_pos_error_al"])
+            used_toks = _parse_gaia_tuple_field(row["used_by_agis_al"])
+            bary_ns = float(row["obs_time_bary_corr"] or 0.0)
+            n_ccd = min(len(t_toks), len(psi_toks), len(al_toks), len(err_toks), len(used_toks))
+
+            t_acc, psi_acc, al_acc, err_acc = [], [], [], []
+            for idx in range(n_ccd):
+                if used_toks[idx].lower() == "true":
+                    t_acc.append((float(t_toks[idx]) + bary_ns) / (86400.0 * 1e9))
+                    psi_acc.append(float(psi_toks[idx]))
+                    al_acc.append(float(al_toks[idx]))
+                    err_acc.append(float(err_toks[idx]))
+                    accepted_ccds += 1
+
+            if t_acc:
+                times_days.append(float(np.median(t_acc)))
+                scan_deg.append(float(np.median(psi_acc)))
+                pos_al.append(float(np.median(al_acc)))
+                # Robust median error scaled by 1/sqrt(n_acc) as per-transit summary
+                err_al.append(float(np.median(err_acc) / math.sqrt(len(err_acc))))
+
+    return GaiaDR4EpochSeries(
+        source_id=source_id,
+        transit_times_days=np.asarray(times_days, dtype=np.float64),
+        scan_pos_angle_deg=np.asarray(scan_deg, dtype=np.float64),
+        centroid_al_mas=np.asarray(pos_al, dtype=np.float64),
+        centroid_al_err_mas=np.asarray(err_al, dtype=np.float64),
+        total_transits=total_transits,
+        accepted_ccd_count=accepted_ccds,
+    )
+
+
+def predict_gaia_along_scan_orbit(
+    times_days: np.ndarray,
+    scan_pos_angle_deg: np.ndarray,
+    orbit: GaiaDR4OrbitParameters,
+) -> Dict[str, np.ndarray]:
+    """Predict Gaia DR4 Thiele-Innes sky & along-scan orbital offsets using solve_kepler_anomaly."""
+    if orbit.period_days <= 0.0:
+        raise ValueError(f"period_days must be positive, got {orbit.period_days!r}")
+    t = np.asarray(times_days, dtype=np.float64)
+    psi_rad = np.deg2rad(np.asarray(scan_pos_angle_deg, dtype=np.float64))
+    mean_anom = 2.0 * math.pi * (t - orbit.t_periastron_days) / orbit.period_days
+    ecc_anom = np.asarray(solve_kepler_anomaly(mean_anom, orbit.eccentricity), dtype=np.float64)
+    m_wrapped = np.mod(mean_anom, 2.0 * math.pi)
+    res = np.abs(np.mod(ecc_anom - orbit.eccentricity * np.sin(ecc_anom), 2.0 * math.pi) - m_wrapped)
+    res = np.minimum(res, 2.0 * math.pi - res)
+
+    x_orb = np.cos(ecc_anom) - orbit.eccentricity
+    y_orb = math.sqrt(max(1.0 - orbit.eccentricity**2, 0.0)) * np.sin(ecc_anom)
+    d_ra_star = orbit.b_thiele_innes * x_orb + orbit.g_thiele_innes * y_orb
+    d_dec = orbit.a_thiele_innes * x_orb + orbit.f_thiele_innes * y_orb
+    w_al = d_ra_star * np.sin(psi_rad) + d_dec * np.cos(psi_rad)
+    return {
+        "delta_ra_star_mas": d_ra_star,
+        "delta_dec_mas": d_dec,
+        "along_scan_orbital_offset_mas": w_al,
+        "kepler_residual_rad": res,
+    }
+
+
+def evaluate_gaia_dr4_epoch_benchmark(
+    csv_path: Path | str,
+    orbit: GaiaDR4OrbitParameters,
+) -> Dict[str, Any]:
+    """Software benchmark evaluating real Gaia DR4 along-scan epoch astrometry."""
+    series = load_gaia_dr4_epoch_astrometry(csv_path)
+    pred = predict_gaia_along_scan_orbit(
+        series.transit_times_days, series.scan_pos_angle_deg, orbit
+    )
+    res = pred["kepler_residual_rad"]
+    w_al = pred["along_scan_orbital_offset_mas"]
+    return {
+        "evidence_class": "real_gaia_dr4_epoch_software_benchmark_not_emrf_gravity_test",
+        "source_id": series.source_id or orbit.source_id,
+        "total_transits": series.total_transits,
+        "accepted_transits": int(len(series.transit_times_days)),
+        "accepted_ccd_count": series.accepted_ccd_count,
+        "time_span_days": (
+            float(np.max(series.transit_times_days) - np.min(series.transit_times_days))
+            if len(series.transit_times_days) else 0.0
+        ),
+        "max_kepler_residual_rad": float(np.max(res)) if len(res) else 0.0,
+        "rms_kepler_residual_rad": float(np.sqrt(np.mean(res**2))) if len(res) else 0.0,
+        "along_scan_orbital_offset_mas_range": (
+            [float(np.min(w_al)), float(np.max(w_al))] if len(w_al) else [0.0, 0.0]
+        ),
     }
 
 

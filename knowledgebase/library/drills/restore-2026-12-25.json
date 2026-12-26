@@ -1,0 +1,35 @@
+{
+  "backup_created_utc": "2026-12-25T23:33:23.155969+00:00",
+  "backup_manifest_sha256": "3afc37d76d11052612f0cdcf82214752c8dc952719ce0c734277db34ce1b50f7",
+  "catalog_datasets": 30,
+  "catalog_schema_version": "1.0.0",
+  "catalog_sha256": "0a3331a5050cde721be37f24ed781d9db318bdd2c2f15d25b415b922ed803ee1",
+  "catalog_verified": true,
+  "completed_utc": "2026-12-25T23:33:32.744547+00:00",
+  "duration_seconds": 14.354865999999674,
+  "emrf_version": "1.0.0",
+  "holdings_verified": 53,
+  "implementation": "cpython",
+  "objects_verified": 53,
+  "phase_seconds": {
+    "backup": 5.536044700000275,
+    "backup_verification": 0.475067699999272,
+    "final_verification": 2.06522269999914,
+    "restore": 6.155951599999753
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python_version": "3.10.0",
+  "recovery_objectives": {
+    "rpo_seconds": 300.0,
+    "rto_seconds": 300.0
+  },
+  "recovery_point_age_seconds": 9.588578,
+  "restored_holdings": 53,
+  "restored_objects": 53,
+  "rpo_met": true,
+  "rto_met": true,
+  "schema_version": "1.0.0",
+  "source_changed_during_drill": false,
+  "started_utc": "2026-12-25T23:33:18.397837+00:00",
+  "status": "passed"
+}

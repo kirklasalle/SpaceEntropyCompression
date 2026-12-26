@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-26T02:47:58.417872+00:00",
+  "evidence_class": "theory_only_exact_lo_quark_box_benchmark_no_lhc_data",
+  "outcome_values_read": false,
+  "sealed_file_opened": false,
+  "analytic_checks": {
+    "d0_zero_momentum_times_6mt4_real": 0.9999999999999832,
+    "d0_zero_momentum_rel_err": 1.6764367671839864e-14,
+    "sm_1500GeV_a0_higgs": [
+      -188565.82769556134,
+      1145212.142292762
+    ],
+    "sm_1500GeV_a0_box": [
+      -71835.86761565472,
+      -110933.807476912
+    ],
+    "sm_1500GeV_a_plus_box": [
+      -4930179.494211007,
+      131141.9398171958
+    ],
+    "sm_1500GeV_longitudinal_sum_over_higgs_sq": 0.8444568369706733,
+    "destructive_cancellation_verified": true
+  },
+  "benchmark_comparisons": [
+    {
+      "kappa": 1.0,
+      "mu4_GeV": 0.0,
+      "exact_lo_box": {
+        "has_heavy_states": false,
+        "continuum_model": "exact_lo_6flavor_quark_box_polarized",
+        "delta_total_interference_fraction": 0.0
+      },
+      "constant_phase_proxy": {
+        "has_heavy_states": true,
+        "window_GeV": [
+          340.0,
+          460.0
+        ],
+        "first_resonance_mass_GeV": 400.0,
+        "bw_integral_arb": 0.0,
+        "delta_h0_interference_fraction": 0.0,
+        "delta_continuum_interference_fraction": 0.0,
+        "delta_inter_tower_interference_fraction": 0.0,
+        "delta_total_interference_fraction": 0.0,
+        "peak_dip_below_m1_min": 0.0,
+        "peak_dip_below_m1_max": 0.0,
+        "peak_dip_above_m1_min": 0.0,
+        "peak_dip_above_m1_max": 0.0,
+        "note": "Theory-level coherent amplitude proxy; replace A_cont with MCFM/MadGraph matrix elements before any observational fit."
+      }
+    },
+    {
+      "kappa": 0.99,
+      "mu4_GeV": 48.71465264722404,
+      "exact_lo_box": {
+        "has_heavy_states": true,
+        "continuum_model": "exact_lo_6flavor_quark_box_polarized",
+        "window_GeV": [
+          341.1869310389802,
+          461.1869310389802
+        ],
+        "first_resonance_mass_GeV": 401.1869310389802,
+        "bw_integral_weighted": 13802931661.343788,
+        "delta_h0_interference_fraction": -0.025782658418043992,
+        "delta_continuum_interference_fraction": -2.391589964712759,
+        "delta_continuum_longitudinal_00_fraction": 1.560734981266307,
+        "delta_continuum_transverse_pm_fraction": -3.9523249459790675,
+        "delta_inter_tower_interference_fraction": -0.0035151862837062824,
+        "delta_total_interference_fraction": -2.4208878094145097,
+        "peak_dip_below_m1_min": -25572531734.767242,
+        "peak_dip_below_m1_max": -46501775.40012181,
+        "peak_dip_above_m1_min": -19172826261.797462,
+        "peak_dip_above_m1_max": 44677283087.19354
+      },
+      "constant_phase_proxy": {
+        "has_heavy_states": true,
+        "window_GeV": [
+          341.1869310389802,
+          461.1869310389802
+        ],
+        "first_resonance_mass_GeV": 401.1869310389802,
+        "bw_integral_arb": 398.66861035521646,
+        "delta_h0_interference_fraction": -0.08743756677476815,
+        "delta_continuum_interference_fraction": 0.2376993189038431,
+        "delta_inter_tower_interference_fraction": -0.0034240915323040353,
+        "delta_total_interference_fraction": 0.14683766059677092,
+        "peak_dip_below_m1_min": 0.14569325634665686,
+        "peak_dip_below_m1_max": 39.559857826686084,
+        "peak_dip_above_m1_min": -19.504661441653084,
+        "peak_dip_above_m1_max": 35.8202346105407,
+        "note": "Theory-level coherent amplitude proxy; replace A_cont with MCFM/MadGraph matrix elements before any observational fit."
+      }
+    },
+    {
+      "kappa": 0.976,
+      "mu4_GeV": 76.28120412763131,
+      "exact_lo_box": {
+        "has_heavy_states": true,
+        "continuum_model": "exact_lo_6flavor_quark_box_polarized",
+        "window_GeV": [
+          342.71447330834945,
+          462.71447330834945
+        ],
+        "first_resonance_mass_GeV": 402.71447330834945,
+        "bw_integral_weighted": 37744292683.59796,
+        "delta_h0_interference_fraction": -0.05229183090334476,
+        "delta_continuum_interference_fraction": -3.161235613216402,
+        "delta_continuum_longitudinal_00_fraction": 2.3761851576803132,
+        "delta_continuum_transverse_pm_fraction": -5.537420770896715,
+        "delta_inter_tower_interference_fraction": -0.007476619133226376,
+        "delta_total_interference_fraction": -3.2210040632529733,
+        "peak_dip_below_m1_min": -56722142046.94792,
+        "peak_dip_below_m1_max": -101437235.37577508,
+        "peak_dip_above_m1_min": -28321319038.58088,
+        "peak_dip_above_m1_max": 32800012276.673103
+      },
+      "constant_phase_proxy": {
+        "has_heavy_states": true,
+        "window_GeV": [
+          342.71447330834945,
+          462.71447330834945
+        ],
+        "first_resonance_mass_GeV": 402.71447330834945,
+        "bw_integral_arb": 1089.407582636453,
+        "delta_h0_interference_fraction": -0.09899640818050769,
+        "delta_continuum_interference_fraction": 0.25139529100437535,
+        "delta_inter_tower_interference_fraction": -0.006948350475189734,
+        "delta_total_interference_fraction": 0.1454505323486779,
+        "peak_dip_below_m1_min": 0.3366958577970659,
+        "peak_dip_below_m1_max": 66.00183156814728,
+        "peak_dip_above_m1_min": -18.794281372336343,
+        "peak_dip_above_m1_max": 44.1799184274634,
+        "note": "Theory-level coherent amplitude proxy; replace A_cont with MCFM/MadGraph matrix elements before any observational fit."
+      }
+    },
+    {
+      "kappa": 0.95,
+      "mu4_GeV": 112.36911725828529,
+      "exact_lo_box": {
+        "has_heavy_states": true,
+        "continuum_model": "exact_lo_6flavor_quark_box_polarized",
+        "window_GeV": [
+          345.1591660524333,
+          465.1591660524333
+        ],
+        "first_resonance_mass_GeV": 405.1591660524333,
+        "bw_integral_weighted": 77035278973.6957,
+        "delta_h0_interference_fraction": -0.08950924229852507,
+        "delta_continuum_interference_fraction": -3.70847489837976,
+        "delta_continuum_longitudinal_00_fraction": 3.0894476378517575,
+        "delta_continuum_transverse_pm_fraction": -6.797922536231518,
+        "delta_inter_tower_interference_fraction": -0.013001660658350749,
+        "delta_total_interference_fraction": -3.810985801336636,
+        "peak_dip_below_m1_min": -80537738765.86566,
+        "peak_dip_below_m1_max": -179046627.73420787,
+        "peak_dip_above_m1_min": -53223689462.910995,
+        "peak_dip_above_m1_max": 13856812765.697008
+      },
+      "constant_phase_proxy": {
+        "has_heavy_states": true,
+        "window_GeV": [
+          345.1591660524333,
+          465.1591660524333
+        ],
+        "first_resonance_mass_GeV": 405.1591660524333,
+        "bw_integral_arb": 2121.0999098506854,
+        "delta_h0_interference_fraction": -0.12913771194344598,
+        "delta_continuum_interference_fraction": 0.2939417984499842,
+        "delta_inter_tower_interference_fraction": -0.011699354254848034,
+        "delta_total_interference_fraction": 0.1531047322516902,
+        "peak_dip_below_m1_min": 0.6475734220490947,
+        "peak_dip_below_m1_max": 75.77147448899036,
+        "peak_dip_above_m1_min": -25.48006916840699,
+        "peak_dip_above_m1_max": 41.57413713937715,
+        "note": "Theory-level coherent amplitude proxy; replace A_cont with MCFM/MadGraph matrix elements before any observational fit."
+      }
+    }
+  ]
+}

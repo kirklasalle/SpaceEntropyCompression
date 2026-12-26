@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "gaia-wide-binary-dr4-v1",
+  "created_utc": "2026-12-26T02:53:45.007365+00:00",
+  "elapsed_seconds": 257.6433270999987,
+  "evidence_class": "preregistered_dr4_observational_reanalysis_of_pinned_200pc_pairs_not_first_principles_emrf_proof",
+  "candidate_confirmed": false,
+  "provenance": {
+    "preregistration_path": "research/preregistrations/gaia_wide_binary_dr4_v1.json",
+    "preregistration_sha256": "e8857868c78f59a5248cc2e32c1164182526a592299da4404863de9988fecdba",
+    "parent_dr3_catalog_sha256": "0b10a6e66d59bc781c0902a3cd3dc2c37db5ffdc9677113e0cdd54f9c80d6804",
+    "parent_selected_identifier_sha256": "b03dc97483efec5c65cc8f392e3a34dca4baf8f0855e93e786fef651fe9415f4",
+    "mass_relation_sha256": "9dee3bde5356254c028d50e933b2005bd0b6ce7dd4a78a376f100f3cb617ed11",
+    "dr4_tap_cache_path": "data/external/gaia_dr4/wide_binaries_200pc_dr4_tap_cache.json",
+    "dr4_tap_cache_sha256": "48e090c4b150726e20091950316b13ee9517dca8af33547076eaf4f401667a24",
+    "analyzer_script_sha256": "97429b151e06de36f414d8330a9efc57249451c99c0b771933ef00225613901d"
+  },
+  "dr4_crossmatch_and_hygiene_attrition": {
+    "initial_pinned_pairs": 19716,
+    "found_in_dr4": 19114,
+    "recovered_astrometry_from_all_source_astrometry": 1349,
+    "vetoed_optical_pair_table": 11,
+    "vetoed_duplicate_or_unreliable_or_lt120mas": 1910,
+    "vetoed_sb2_or_rv_mismatch": 151,
+    "vetoed_nss_inner_multiple": 6826,
+    "vetoed_parallax_or_distance_or_3d_match": 178,
+    "vetoed_ruwe": 557,
+    "vetoed_pm_rel_err": 0,
+    "retained_clean_pairs": 9227
+  },
+  "primary_clean_dr4_result": {
+    "calibrated_high_gN_kernel": {
+      "mu_wb": -0.8,
+      "sigma_wb": 0.6295066324781677,
+      "high_control_f_triple": 0.004337106389207377,
+      "mu_trip": -0.1,
+      "sigma_trip": 1.0,
+      "mu_opt": 1.35,
+      "sigma_opt": 0.75,
+      "median_ref_wb": 0.44932896411722156,
+      "n_high_control": 4035,
+      "converged": true
+    },
+    "internal_high_gN_control_gate_passed": true,
+    "bins": {
+      "high_control": {
+        "n_pairs": 4035,
+        "gamma_hat": 0.975213977117979,
+        "sigma_stat_gamma": 0.009743193776049179,
+        "ci95_gamma": [
+          0.9561173173169226,
+          0.9943106369190353
+        ],
+        "f_triple_hat": 0.004174710651464376,
+        "f_opt_hat": 0.0,
+        "nll_free": 592.2080615937207,
+        "nll_newtonian": 595.3619158627021,
+        "delta_lnL_vs_newtonian": 3.1538542689813767,
+        "delta_bic_newtonian_minus_free": -1.9950530427411195,
+        "naive_uncalibrated_median_gamma": 1.0859720070611938,
+        "naive_minus_mixture_bias": 0.11075802994321482
+      },
+      "mid_transition": {
+        "n_pairs": 3630,
+        "gamma_hat": 0.9972657973920789,
+        "sigma_stat_gamma": 0.010747847809066478,
+        "ci95_gamma": [
+          0.9762000156863085,
+          1.018331579097849
+        ],
+        "f_triple_hat": 0.014241480026246698,
+        "f_opt_hat": 0.0,
+        "nll_free": 802.114827017074,
+        "nll_newtonian": 802.1470916412046,
+        "delta_lnL_vs_newtonian": 0.03226462413056197,
+        "delta_bic_newtonian_minus_free": -8.132458678997864,
+        "naive_uncalibrated_median_gamma": 1.1099281899674978,
+        "naive_minus_mixture_bias": 0.11266239257541888
+      },
+      "low_test": {
+        "n_pairs": 1126,
+        "gamma_hat": 1.0981819292211707,
+        "sigma_stat_gamma": 0.0210566954491365,
+        "ci95_gamma": [
+          1.0569108061408632,
+          1.1394530523014783
+        ],
+        "f_triple_hat": 0.010339606042716512,
+        "f_opt_hat": 0.0,
+        "nll_free": 313.0759241786021,
+        "nll_newtonian": 324.9904670093287,
+        "delta_lnL_vs_newtonian": 11.914542830726589,
+        "delta_bic_newtonian_minus_free": 16.802658852753552,
+        "naive_uncalibrated_median_gamma": 1.199675543524821,
+        "naive_minus_mixture_bias": 0.10149361430365023
+      }
+    },
+    "low_acceleration_verdict": "favors_velocity_boost_over_pure_newtonian",
+    "within_cassini_de440_2pct_efe_bound": false
+  },
+  "sensitivity_checks": {
+    "strict_ruwe_1.15_with_nss_veto": {
+      "retained_clean_pairs": 8998,
+      "vetoed_nss_inner_multiple": 6826,
+      "low_test": {
+        "n_pairs": 1106,
+        "gamma_hat": 1.0877537812994413,
+        "sigma_stat_gamma": 0.021019913469011723,
+        "ci95_gamma": [
+          1.0465547509001785,
+          1.1289528116987042
+        ],
+        "f_triple_hat": 0.00955541642665779,
+        "f_opt_hat": 0.0,
+        "nll_free": 294.5971443594463,
+        "nll_newtonian": 304.0642042102054,
+        "delta_lnL_vs_newtonian": 9.467059850759085,
+        "delta_bic_newtonian_minus_free": 11.92561451943584,
+        "naive_uncalibrated_median_gamma": 1.1966994813931717,
+        "naive_minus_mixture_bias": 0.10894570009373039
+      },
+      "mid_transition": {
+        "n_pairs": 3562,
+        "gamma_hat": 0.9918692084973522,
+        "sigma_stat_gamma": 0.010776400533261486,
+        "ci95_gamma": [
+          0.9707474634521597,
+          1.0129909535425448
+        ],
+        "f_triple_hat": 0.013116473104598262,
+        "f_opt_hat": 0.0,
+        "nll_free": 745.9252687791627,
+        "nll_newtonian": 746.2074395138018,
+        "delta_lnL_vs_newtonian": 0.2821707346390667,
+        "delta_bic_newtonian_minus_free": -7.613735994571471,
+        "naive_uncalibrated_median_gamma": 1.1020102664833469,
+        "naive_minus_mixture_bias": 0.11014105798599472
+      },
+      "high_control": {
+        "n_pairs": 3932,
+        "gamma_hat": 0.9707963477947048,
+        "sigma_stat_gamma": 0.009829899563366221,
+        "ci95_gamma": [
+          0.951529744650507,
+          0.9900629509389026
+        ],
+        "f_triple_hat": 0.004203538145265998,
+        "f_opt_hat": 0.0,
+        "nll_free": 561.4135956187126,
+        "nll_newtonian": 565.695036011663,
+        "delta_lnL_vs_newtonian": 4.281440392950344,
+        "delta_bic_newtonian_minus_free": 0.28597730463366133,
+        "naive_uncalibrated_median_gamma": 1.080977464418426,
+        "naive_minus_mixture_bias": 0.11018111662372121
+      },
+      "low_acceleration_verdict": "favors_velocity_boost_over_pure_newtonian"
+    },
+    "relaxed_ruwe_1.40_with_nss_veto": {
+      "retained_clean_pairs": 9314,
+      "vetoed_nss_inner_multiple": 6826,
+      "low_test": {
+        "n_pairs": 1138,
+        "gamma_hat": 1.103500291790202,
+        "sigma_stat_gamma": 0.02109352357249001,
+        "ci95_gamma": [
+          1.0621569855881214,
+          1.1448435979922824
+        ],
+        "f_triple_hat": 0.01022253709617155,
+        "f_opt_hat": 0.0,
+        "nll_free": 324.4979026253076,
+        "nll_newtonian": 337.74581574799373,
+        "delta_lnL_vs_newtonian": 13.247913122686157,
+        "delta_bic_newtonian_minus_free": 19.458798630686033,
+        "naive_uncalibrated_median_gamma": 1.2035494795491846,
+        "naive_minus_mixture_bias": 0.10004918775898264
+      },
+      "mid_transition": {
+        "n_pairs": 3660,
+        "gamma_hat": 1.0014929121318974,
+        "sigma_stat_gamma": 0.010772992684354759,
+        "ci95_gamma": [
+          0.980377846470562,
+          1.0226079777932326
+        ],
+        "f_triple_hat": 0.014096029242145366,
+        "f_opt_hat": 0.0,
+        "nll_free": 827.1456576213354,
+        "nll_newtonian": 827.1552749792695,
+        "delta_lnL_vs_newtonian": 0.009617357934075699,
+        "delta_bic_newtonian_minus_free": -8.185983710527353,
+        "naive_uncalibrated_median_gamma": 1.1132477896892674,
+        "naive_minus_mixture_bias": 0.11175487755737001
+      },
+      "high_control": {
+        "n_pairs": 4071,
+        "gamma_hat": 0.9787574539519214,
+        "sigma_stat_gamma": 0.00976111531537214,
+        "ci95_gamma": [
+          0.959625667933792,
+          0.9978892399700507
+        ],
+        "f_triple_hat": 0.0042439295145947605,
+        "f_opt_hat": 0.0,
+        "nll_free": 622.8737608644509,
+        "nll_newtonian": 625.1904916943732,
+        "delta_lnL_vs_newtonian": 2.316730829922335,
+        "delta_bic_newtonian_minus_free": -3.6781822886584905,
+        "naive_uncalibrated_median_gamma": 1.087505544111059,
+        "naive_minus_mixture_bias": 0.10874809015913767
+      },
+      "low_acceleration_verdict": "favors_velocity_boost_over_pure_newtonian"
+    },
+    "ruwe_1.25_without_dr4_nss_veto": {
+      "retained_clean_pairs": 13540,
+      "vetoed_nss_inner_multiple": 0,
+      "low_test": {
+        "n_pairs": 1328,
+        "gamma_hat": 1.1282977315048777,
+        "sigma_stat_gamma": 0.020126470154230698,
+        "ci95_gamma": [
+          1.0888498500025854,
+          1.16774561300717
+        ],
+        "f_triple_hat": 0.018989228719932253,
+        "f_opt_hat": 0.0,
+        "nll_free": 432.495840284628,
+        "nll_newtonian": 454.8045567620608,
+        "delta_lnL_vs_newtonian": 22.308716477432824,
+        "delta_bic_newtonian_minus_free": 37.426003624829264,
+        "naive_uncalibrated_median_gamma": 1.2188204799130586,
+        "naive_minus_mixture_bias": 0.09052274840818098
+      },
+      "mid_transition": {
+        "n_pairs": 4241,
+        "gamma_hat": 1.028134979869569,
+        "sigma_stat_gamma": 0.010278125884838122,
+        "ci95_gamma": [
+          1.0079898531352862,
+          1.0482801066038516
+        ],
+        "f_triple_hat": 0.01973321231892555,
+        "f_opt_hat": 0.0,
+        "nll_free": 1114.9531665684312,
+        "nll_newtonian": 1118.8069589656193,
+        "delta_lnL_vs_newtonian": 3.8537923971880446,
+        "delta_bic_newtonian_minus_free": -0.6449695750984574,
+        "naive_uncalibrated_median_gamma": 1.1396123248572374,
+        "naive_minus_mixture_bias": 0.11147734498766848
+      },
+      "high_control": {
+        "n_pairs": 5983,
+        "gamma_hat": 1.0002172921392096,
+        "sigma_stat_gamma": 0.008183295006663814,
+        "ci95_gamma": [
+          0.9841780339261486,
+          1.0162565503522707
+        ],
+        "f_triple_hat": 0.005969148249725433,
+        "f_opt_hat": 0.0,
+        "nll_free": 1032.554446935284,
+        "nll_newtonian": 1032.5547995666434,
+        "delta_lnL_vs_newtonian": 0.0003526313594193198,
+        "delta_bic_newtonian_minus_free": -8.69597213067118,
+        "naive_uncalibrated_median_gamma": 1.1161729703948382,
+        "naive_minus_mixture_bias": 0.11595567825562858
+      },
+      "low_acceleration_verdict": "favors_velocity_boost_over_pure_newtonian"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated": "2026-10-09",
+  "generated": "2026-12-25",
   "catalog": "EMRF observational and reference data",
   "datasets": [
     {
@@ -138,41 +138,84 @@
     },
     {
       "id": "desi-dr2-bao",
-      "title": "DESI DR2 BAO base-LCDM best-fit summary",
+      "title": "DESI DR2 2025 Gaussian BAO consensus products (13 bins, full covariance)",
       "status": "existing_holding",
       "priority": "high",
-      "version": "dr2-bao-cosmo-params-v1.0",
+      "version": "bb0c1c9009dc76d1391300e169e8df38fd1096db",
       "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/",
-      "citation": "DESI Collaboration (2025), DESI DR2 Results II: Measurement of Baryon Acoustic Oscillations and Cosmological Constraints, arXiv:2503.14738",
-      "doi": "10.1103/PhysRevD.112.083515",
+      "citation": "DESI Collaboration (2025), DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints, PRD 112, 083515, arXiv:2503.14738",
+      "doi": "10.1103/tr6y-kpc6",
       "license_terms_url": "https://data.desi.lbl.gov/doc/releases/",
       "redistribution": "Public DESI scientific value-added product; preserve DESI acknowledgements and cite the DR2 Results II paper.",
       "acquisition": "Pinned base-LCDM BAO-only iminuit summary files from the official DESI DR2 cosmology VAC v1.0; full posterior chains are intentionally excluded.",
       "holdings": [
         {
-          "path": "data/external/desi_dr2_bao/bestfit.minimum.txt",
-          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/iminuit/base/desi-bao-all/bestfit.minimum.txt",
-          "bytes": 902,
-          "sha256": "bf8e35e2380ef35b137a77645dcb351af2ed2a93ca8da16c1fd71cb5dd7a1358"
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+          "bytes": 2547,
+          "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
         },
         {
-          "path": "data/external/desi_dr2_bao/bestfit.minimum",
-          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/iminuit/base/desi-bao-all/bestfit.minimum",
-          "bytes": 3940,
-          "sha256": "4f6437661facb925673155efad0f27478ce08f0bfc9f58e0bf03bddfc96c9f21"
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+          "bytes": 472,
+          "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
         },
         {
-          "path": "data/external/desi_dr2_bao/bestfit.minimize.updated.yaml",
-          "url": "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/iminuit/base/desi-bao-all/bestfit.minimize.updated.yaml",
-          "bytes": 3969,
-          "sha256": "c4c23032d1695635aaea6eb47fabd909006ff32df0a27eadbf64b36c89f31ba1"
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_BGS_BRIGHT-21.35_GCcomb_cov.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_BGS_BRIGHT-21.35_GCcomb_cov.txt",
+          "bytes": 15,
+          "sha256": "06d7260009fa0030171753fe2f8ece92c5e167da5fdf57f3a98aa2dfe9dc142f"
+        },
+        {
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_BGS_BRIGHT-21.35_GCcomb_mean.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_BGS_BRIGHT-21.35_GCcomb_mean.txt",
+          "bytes": 63,
+          "sha256": "06fc72ca4f4b4a03973c514bf7568c856716ff76a8c05df02e42b93aca769d59"
+        },
+        {
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_LRG+ELG_LOPnotqso_GCcomb_cov.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_LRG+ELG_LOPnotqso_GCcomb_cov.txt",
+          "bytes": 62,
+          "sha256": "8c8f5270dc3db24cbecd9aee1e463819a93e4fbfb0805fdf18357c39e5a8e95a"
+        },
+        {
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_LRG+ELG_LOPnotqso_GCcomb_mean.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_LRG+ELG_LOPnotqso_GCcomb_mean.txt",
+          "bytes": 98,
+          "sha256": "c34585b9afdb683e68c2522e9715950fd24b63435ceb8a94ae52acd5d2626f4a"
+        },
+        {
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_Lya_GCcomb_cov.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_Lya_GCcomb_cov.txt",
+          "bytes": 102,
+          "sha256": "02a049dbf3a1cd391189948516378a694abfd8d5b5cba1a15e97c6c5cf972357"
+        },
+        {
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_Lya_GCcomb_mean.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_Lya_GCcomb_mean.txt",
+          "bytes": 99,
+          "sha256": "9b4ab92080d038d0a0a5d76b9abead4e3919d7227e343d1e7feab7103e1f30cb"
+        },
+        {
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_QSO_GCcomb_cov.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_QSO_GCcomb_cov.txt",
+          "bytes": 62,
+          "sha256": "7445c6bca01e2732b15ff29e832cc7b682c27d096f3b3ae8a171b63b20e8f6da"
+        },
+        {
+          "path": "data/external/desi_dr2_bao/desi_gaussian_bao_QSO_GCcomb_mean.txt",
+          "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_QSO_GCcomb_mean.txt",
+          "bytes": 98,
+          "sha256": "9bffdd0bf27615ab5225e5232fcdf53e16318bf9d06b031a2756d6e89368dadd"
         }
       ],
       "verified": {
         "local_hashes": true,
-        "verified_at": "2026-10-09",
-        "source": "Official DESI dr2_vac_dr2_bao-cosmo-params_v1.0.sha256sum"
-      }
+        "verified_at": "2026-12-25",
+        "source": "results/real_data_followup/regime_baseline_upgrades_2026-12-25.json"
+      },
+      "pinned_revision": "bb0c1c9009dc76d1391300e169e8df38fd1096db"
     },
     {
       "id": "des-sn5yr",
@@ -215,17 +258,53 @@
     {
       "id": "union3-unity",
       "title": "Union3 and UNITY1.5 supernova compilation",
-      "status": "planned",
+      "status": "existing_holding",
       "priority": "medium",
       "url": "https://github.com/rubind/union3_release",
-      "citation": "Rubin et al. (2023), arXiv:2311.12098",
+      "citation": "Rubin et al. (2025), Union Through UNITY: Cosmology with 2,087 SNe Using a Bayesian Hierarchical Framework, ApJ, arXiv:2311.12098",
       "license_terms_url": "https://github.com/rubind/union3_release",
       "redistribution": "Confirm repository terms before mirroring; cite the Union3 paper.",
       "approximate_size": "Low tens of MB for binned products",
       "acquisition": "Pin the official release commit and acquire published binned products.",
       "verified": {
-        "needs_confirmation": ["licence", "public product completeness", "exact size"]
-      }
+        "local_hashes": true,
+        "verified_at": "2026-12-25",
+        "source": "results/real_data_followup/regime_baseline_upgrades_2026-12-25.json"
+      },
+      "version": "f5c387349b68f3535fdabf0fbc4f45cd407f9084",
+      "pinned_revision": "f5c387349b68f3535fdabf0fbc4f45cd407f9084",
+      "holdings": [
+        {
+          "path": "data/external/union3/paramfile_Union3.txt",
+          "url": "https://raw.githubusercontent.com/rubind/union3_release/f5c387349b68f3535fdabf0fbc4f45cd407f9084/paramfile_Union3.txt",
+          "bytes": 1461,
+          "sha256": "b8d91569103aa21c4c901ea24340e271b75f183ff35880f73b76f7a023043614"
+        },
+        {
+          "path": "data/external/union3/mu_mat_union3_cosmo=2_mu.fits",
+          "url": "https://raw.githubusercontent.com/rubind/union3_release/f5c387349b68f3535fdabf0fbc4f45cd407f9084/mu_mat_union3_cosmo=2_mu.fits",
+          "bytes": 8640,
+          "sha256": "ef98b7dde1025ee7134f3242aaea3f1f0ed3f2b29a718458c550a8e4e24d0349"
+        },
+        {
+          "path": "data/external/union3/mu_mat_union3.1_UNITY1.8_template_cosmo=2_0_mu.fits",
+          "url": "https://raw.githubusercontent.com/rubind/union3_release/f5c387349b68f3535fdabf0fbc4f45cd407f9084/mu_mat_union3.1_UNITY1.8_template_cosmo=2_0_mu.fits",
+          "bytes": 8640,
+          "sha256": "bfebb15f64f2c39eb33fca91a6b370cfaebbe8946fcdd58c8d1019ea302482b9"
+        },
+        {
+          "path": "data/external/union3/simple_Gaussian_check.py",
+          "url": "https://raw.githubusercontent.com/rubind/union3_release/f5c387349b68f3535fdabf0fbc4f45cd407f9084/simple_Gaussian_check.py",
+          "bytes": 819,
+          "sha256": "1813ed8aa9dc10879efb595523fcb83e8f113299ddabc15a976432bac2cb9c62"
+        },
+        {
+          "path": "data/external/union3/README.md",
+          "url": "https://raw.githubusercontent.com/rubind/union3_release/f5c387349b68f3535fdabf0fbc4f45cd407f9084/README.md",
+          "bytes": 1825,
+          "sha256": "a6e877690ca7cc406550f723b179a71ee092bf99541202d184e4a81d20729319"
+        }
+      ]
     },
     {
       "id": "planck-2018-likelihood",
@@ -243,24 +322,43 @@
       "verified": {
         "source_reachable": true,
         "verified_at": "2026-10-09",
-        "needs_confirmation": ["selected product sizes"]
+        "needs_confirmation": [
+          "selected product sizes"
+        ]
       }
     },
     {
       "id": "gwtc-catalogs",
-      "title": "Gravitational-Wave Transient Catalogs",
-      "status": "planned",
+      "title": "Gravitational-Wave Transient Catalogs (GWTC-1 through GWTC-6.0 / O4c)",
+      "status": "existing_holding",
       "priority": "medium",
       "url": "https://gwosc.org/eventapi/html/",
-      "citation": "Abbott et al., GWTC-1, GWTC-2/2.1 and GWTC-3 catalog papers",
+      "citation": "LVK Collaboration (2025-2026), GWTC-4.0 / GWTC-5.0 / GWTC-6.0 (arXiv:2508.18080, arXiv:2612.23563)",
       "license_terms_url": "https://gwosc.org/odw-overview/",
       "redistribution": "Follow GWOSC terms and cite the selected catalog release.",
       "approximate_size": "Tens to hundreds of MB for catalog metadata and selected posterior samples",
       "acquisition": "Use the GWOSC API; do not acquire full strain archives by default.",
       "verified": {
-        "source_reachable": true,
-        "verified_at": "2026-10-09"
-      }
+        "local_hashes": true,
+        "verified_at": "2026-12-25",
+        "source": "results/real_data_followup/regime_baseline_upgrades_2026-12-25.json"
+      },
+      "version": "gwtc-6.0-2026-12-15",
+      "data_doi": "10.7935/mfe7-gm11",
+      "holdings": [
+        {
+          "path": "data/external/gwosc/gwtc_all.json",
+          "url": "https://gwosc.org/eventapi/json/GWTC/",
+          "bytes": 928693,
+          "sha256": "781bb3c1811dddc342f093c9f8ee803a78e7f21e894410d6ac328907fa28371a"
+        },
+        {
+          "path": "data/external/gwosc/catalogs_v2.json",
+          "url": "https://gwosc.org/api/v2/catalogs?page-size=50",
+          "bytes": 10814,
+          "sha256": "c02235f02c5c844e5815e58c78c401880bde0bccb082d9b9ab5aaf754e93f57b"
+        }
+      ]
     },
     {
       "id": "gaia-chae-dr3-wide-binaries",
@@ -470,6 +568,357 @@
         "local_hashes": true,
         "verified_at": "2026-10-16",
         "source": "Local SHA-256 at fetch; topic revisions r30 (2023-11-13) and r16 (2016-12-13) read from the page footers"
+      }
+    },
+    {
+      "id": "des-dovekie-sn5yr",
+      "title": "DES-Dovekie recalibrated five-year Type Ia supernova Hubble diagram (1,820 SNe)",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "c9a4fcafc4cbd19bd750dee47fc76194a45c181f",
+      "pinned_revision": "c9a4fcafc4cbd19bd750dee47fc76194a45c181f",
+      "url": "https://github.com/des-science/DES-SN5YR",
+      "citation": "Popovic et al. (2026), DES-SN5YR recalibration with Dovekie (COS-007), MNRAS, arXiv:2511.07517",
+      "doi": "10.1093/mnras/stag632",
+      "license_terms_url": "https://github.com/des-science/DES-SN5YR",
+      "redistribution": "Public DES scientific release; cite the Dovekie and DES-SN5YR papers.",
+      "acquisition": "Pinned raw GitHub release files (STAT+SYS.npz stores upper-triangular inverse covariance per DES-Dovekie-SN_Likelihood.py).",
+      "holdings": [
+        {
+          "path": "data/external/des_dovekie/DES-Dovekie_HD.csv",
+          "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/DES-Dovekie_HD.csv",
+          "bytes": 148002,
+          "sha256": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf"
+        },
+        {
+          "path": "data/external/des_dovekie/DES-Dovekie_Metadata.csv",
+          "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/DES-Dovekie_Metadata.csv",
+          "bytes": 1269831,
+          "sha256": "45ad71f8470eaecfe2b386699ef66b26b0717c50f445d5f32941988d32c75388"
+        },
+        {
+          "path": "data/external/des_dovekie/STAT+SYS.npz",
+          "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/STAT+SYS.npz",
+          "bytes": 6244951,
+          "sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b"
+        },
+        {
+          "path": "data/external/des_dovekie/STATONLY.npz",
+          "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/STATONLY.npz",
+          "bytes": 19366,
+          "sha256": "ba596d4f035530e53bf5bf2c24359e2dc00ef6449661a30c83bdbe50ae26f6b2"
+        },
+        {
+          "path": "data/external/des_dovekie/DES-Dovekie-SN_Likelihood.py",
+          "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/DES-Dovekie-SN_Likelihood.py",
+          "bytes": 7674,
+          "sha256": "78526c0e6013619e3586a5509be504f0bc5f0461d1e55a3d5bec0154353645ff"
+        },
+        {
+          "path": "data/external/des_dovekie/README.md",
+          "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/README.md",
+          "bytes": 1680,
+          "sha256": "7afa1b4c11f465d90eeb0352eb4ca0721f2baa856f545e16ac24af9aa067cf7e"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-25",
+        "source": "results/real_data_followup/regime_baseline_upgrades_2026-12-25.json"
+      }
+    },
+    {
+      "id": "bullet-cluster-jwst-sl-2025",
+      "title": "Bullet Cluster (1E 0657-56) JWST strong-lensing multiple-image catalog (146 images)",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "zenodo-15208501",
+      "url": "https://zenodo.org/records/15208501",
+      "data_doi": "10.5281/zenodo.15208501",
+      "citation": "Cha et al. (2025), ApJL 987, L15, arXiv:2503.21870 (HIZ-001)",
+      "doi": "10.3847/2041-8213/add2f0",
+      "license_terms_url": "https://zenodo.org/records/15208501",
+      "redistribution": "Public Zenodo scientific deposit; cite Cha et al. (2025) and JWST GO-4598 (MAST 10.17909/8zea-jv19).",
+      "acquisition": "Direct HTTPS download from Zenodo 15208501. Note: 2D convergence FITS map is not included in this deposit.",
+      "holdings": [
+        {
+          "path": "data/external/bullet_cluster/SL_multiple_image_catalog.txt",
+          "url": "https://zenodo.org/api/records/15208501/files/SL_multiple_image_catalog.txt/content",
+          "bytes": 9003,
+          "sha256": "825f19f77df8829047a13afd155369451233bc0fa0016d2af05f89a50a27a21c"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-25",
+        "source": "results/real_data_followup/regime_baseline_upgrades_2026-12-25.json"
+      }
+    },
+    {
+      "id": "euclid-dr1-eclipse-lenses",
+      "title": "Euclid DR1-Foundation ECLIPSE strong-lens object catalogue and physical properties",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "zenodo-19654904",
+      "url": "https://zenodo.org/records/19654904",
+      "data_doi": "10.5281/zenodo.19654904",
+      "citation": "Euclid Collaboration (2026), ECLIPSE Strong Lens Catalogue (HIZ-006), arXiv:2611.15883",
+      "license_terms_url": "https://zenodo.org/records/19654904",
+      "redistribution": "Public Zenodo scientific release; cite Euclid Collaboration and ECLIPSE.",
+      "acquisition": "Object catalogue (26,662 rows) and redshift/physical-properties ZIP archives fetched from Zenodo 19654904; multi-GB image cutouts excluded.",
+      "holdings": [
+        {
+          "path": "data/external/euclid_dr1_eclipse/ECLIPSE_object_catalogue.zip",
+          "url": "https://zenodo.org/api/records/19654904/files/ECLIPSE_object_catalogue.zip/content",
+          "bytes": 3660518,
+          "sha256": "5486e82867a0209767d542478b5375413f68bc8adf033f157da940b4c6f75438"
+        },
+        {
+          "path": "data/external/euclid_dr1_eclipse/ECLIPSE_D_dr1_redshifts_and_physical_properties.zip",
+          "url": "https://zenodo.org/api/records/19654904/files/ECLIPSE_D_dr1_redshifts_and_physical_properties.zip/content",
+          "bytes": 26968438,
+          "sha256": "511b68d3aa00c2289098fe47e251b3e9667fc6ea025083396a9a9ebcda8fb186"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-25",
+        "source": "results/real_data_followup/regime_baseline_upgrades_2026-12-25.json"
+      }
+    },
+    {
+      "id": "gaia-dr4-epoch-benchmark",
+      "title": "ESA Gaia DR4 NSS two-body orbit and DataLink epoch-astrometry software benchmark",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "gaia-dr4-2026-12-02",
+      "url": "https://www.cosmos.esa.int/web/gaia/dr4",
+      "citation": "Gaia Collaboration (2026), Gaia Data Release 4 (GAIA-001, GAIA-002), arXiv:2612.06191",
+      "license_terms_url": "https://gea.esac.esa.int/archive/",
+      "redistribution": "ESA/Gaia public scientific archive; acknowledge ESA Gaia DPAC.",
+      "acquisition": "5 NSS orbital solutions via TAP plus 85-transit (697 accepted CCD) EPOCH_ASTROMETRY CSV for source 33951441597212928 via DataLink.",
+      "holdings": [
+        {
+          "path": "data/external/gaia_dr4/gaia_dr4_nss_orbit_benchmarks.csv",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+5+source_id%2C+period%2C+t_periastron%2C+eccentricity%2C+a_thiele_innes%2C+b_thiele_innes%2C+f_thiele_innes%2C+g_thiele_innes%2C+significance%2C+parallax%2C+ra%2C+dec%2C+pmra%2C+pmdec+FROM+gaiadr4.nss_two_body_orbit+WHERE+eccentricity+BETWEEN+0.15+AND+0.90+AND+period+BETWEEN+200+AND+1200+AND+significance+%3E+50+AND+a_thiele_innes+IS+NOT+NULL",
+          "bytes": 1426,
+          "sha256": "0dbb20881fc10e356291027387638d247d85e31fed46f3b4ec1aa46f92e4d2a2"
+        },
+        {
+          "path": "data/external/gaia_dr4/gaia_dr4_epoch_astrometry_33951441597212928.csv",
+          "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+33951441597212928&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&FORMAT=csv",
+          "bytes": 169091,
+          "sha256": "d1813854ce8aa390655e668dc62da049235edc6f9f6bd61113e39659fc8759ec"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-25",
+        "source": "results/gaia_dr4_epoch_astrometry_benchmark_2026-12-25.json"
+      }
+    },
+    {
+      "id": "cmb-spa-act-dr6-spt3g-planck-pr4",
+      "title": "CMB_SPA triad: ACT DR6, SPT-3G D1 (TT/TE/EE + lensing), and Planck PR4/NPIPE likelihoods",
+      "status": "planned",
+      "priority": "high",
+      "url": "https://lambda.gsfc.nasa.gov/product/act/actadv_prod_table.html",
+      "citation": "ACT Collaboration (2025, arXiv:2503.14452); SPT-3G (2025, arXiv:2506.20707); Planck PR4/HiLLiPoP (arXiv:2510.09430)",
+      "license_terms_url": "https://lambda.gsfc.nasa.gov/",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "des-y6-3x2pt",
+      "title": "Dark Energy Survey Year 6 (Y6) final 3x2pt and cosmic shear products",
+      "status": "planned",
+      "priority": "medium",
+      "url": "https://des.ncsa.illinois.edu/releases/y6a2",
+      "citation": "DES Collaboration (2026), arXiv:2601.14559",
+      "license_terms_url": "https://des.ncsa.illinois.edu/releases/y6a2",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "rubin-lsst-dp2",
+      "title": "Vera C. Rubin Observatory First Look and Data Preview 2 (DP2)",
+      "status": "planned",
+      "priority": "medium",
+      "url": "https://dp2.lsst.io/",
+      "citation": "Vera C. Rubin Observatory (2025-2026), noirlab2521 & DP2",
+      "license_terms_url": "https://rubinobservatory.org/",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "spherex-dr1",
+      "title": "SPHEREx DR1 102-band infrared spectral images and all-sky cube",
+      "status": "planned",
+      "priority": "medium",
+      "url": "https://irsa.ipac.caltech.edu/data/SPHEREx/docs/overview_dr1.html",
+      "citation": "SPHEREx Team (2026), 10.26131/IRSA678 & 10.26131/IRSA679",
+      "license_terms_url": "https://irsa.ipac.caltech.edu/data/SPHEREx/docs/overview_dr1.html",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "roman-space-telescope",
+      "title": "Nancy Grace Roman Space Telescope launch (Aug 2026) and first-light archive",
+      "status": "planned",
+      "priority": "medium",
+      "url": "https://science.nasa.gov/mission/roman-space-telescope/",
+      "citation": "NASA / STScI Roman Mission (2026), IMG-025",
+      "license_terms_url": "https://www.stsci.edu/roman",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "jwst-mom-z14",
+      "title": "MoM-z14 JWST spectroscopic redshift-record galaxy (z_spec = 14.44)",
+      "status": "planned",
+      "priority": "medium",
+      "url": "https://arxiv.org/abs/2505.11263",
+      "citation": "Naidu et al. (2025), arXiv:2505.11263 (HIZ-018)",
+      "license_terms_url": "https://archive.stsci.edu/",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "jwst-highz-disks-geko",
+      "title": "JWST z ~ 3.9-6.5 H-alpha disk kinematics and dark-matter fractions (geko samples)",
+      "status": "planned",
+      "priority": "high",
+      "url": "https://archive.stsci.edu/hlsp/jades",
+      "citation": "de Graaff / Danhaive et al. (2025), arXiv:2503.21863 & arXiv:2510.14779 (HIZ-015, HIZ-016)",
+      "license_terms_url": "https://archive.stsci.edu/hlsp/jades",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "cassini-de440-mond-efe-2026",
+      "title": "Cassini/DE440 Solar System MOND external-field quadrupole Q_2 constraint",
+      "status": "planned",
+      "priority": "high",
+      "url": "https://arxiv.org/abs/2602.17884",
+      "citation": "Desmond et al. (2026), PRD, doi:10.1103/r7n8-kw38, arXiv:2602.17884 (EXO-030)",
+      "license_terms_url": "https://arxiv.org/abs/2602.17884",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "mhongoose-feasts-deep-hi",
+      "title": "MHONGOOSE and FEASTS ultra-deep HI radial profiles (7+ Leroy/SPARC overlaps)",
+      "status": "planned",
+      "priority": "high",
+      "url": "https://arxiv.org/abs/2606.18104",
+      "citation": "MHONGOOSE & FEASTS (2026), arXiv:2606.18104 & arXiv:2603.02670 (GAL-001, GAL-002)",
+      "license_terms_url": "https://arxiv.org/abs/2606.18104",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metal-things-alpha-co",
+      "title": "Metal-THINGS spatially resolved alpha_CO(r) (NGC 2403, NGC 2976)",
+      "status": "planned",
+      "priority": "high",
+      "url": "https://arxiv.org/abs/2611.37406",
+      "citation": "Metal-THINGS Collaboration (2026), arXiv:2611.37406 (GAL-004)",
+      "license_terms_url": "https://arxiv.org/abs/2611.37406",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "manga-dynpop-dr17-v2",
+      "title": "MaNGA DynPop DR17 v2 (JAM v2, SP/SFH v2, positive 3D MGE profiles)",
+      "status": "planned",
+      "priority": "high",
+      "url": "https://manga-dynpop.github.io/pages/data_access/",
+      "citation": "Zhu / MaNGA DynPop (2025-2026), Zenodo 17518315 & 15742825 (GAL-007)",
+      "license_terms_url": "https://zenodo.org/records/17518315",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "candidate-b-2026-hepdata-queue",
+      "title": "Candidate B 2025-2026 blinded HEPData queue (CMS-HIG-24-002/25-003/22-013, ATLAS HIGP-2025-16/18/20)",
+      "status": "planned",
+      "priority": "high",
+      "url": "https://www.hepdata.net/record/ins3161000",
+      "citation": "ATLAS & CMS Collaborations (2025-2026); see results/candidate_b_blinded_data_readiness_2026-12-25.json",
+      "license_terms_url": "https://www.hepdata.net/terms",
+      "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
+      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "verified": {
+        "needs_confirmation": [
+          "machine-readable table release or browser HEPData verification"
+        ],
+        "catalogued_at": "2026-12-25"
       }
     }
   ]

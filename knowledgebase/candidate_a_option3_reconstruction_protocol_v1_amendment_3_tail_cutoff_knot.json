@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "protocol_id": "candidate-a-option3-reconstruction-v1-amendment-3-tail-cutoff-knot",
+  "date": "2026-12-25",
+  "status": "approved_and_frozen_for_model_only_validation",
+  "approval": {
+    "approver": "Kirk LaSalle",
+    "date": "2026-12-25",
+    "scope": "Explicitly approved Action 1A: refine infinite-tail quadrature panel breakpoints under Amendment 3 to resolve the 6/60 DDO154 V3 cases while keeping frozen v1, Amendment 1, and Amendment 2 intact and keeping fit_authorized: false pending PI review of the completed green gates.",
+    "limitations": [
+      "This approval does not itself execute or authorize an observational rotation-velocity fit.",
+      "Observed SPARC velocities must not be parsed for these validation gates.",
+      "No candidate verdict or physical confirmation follows from numerical validation."
+    ]
+  },
+  "parent_protocols": [
+    {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol.json",
+      "sha256": "cd9687ddac497025e709fccc0c6baf3d40ae5bce92166b8c23fefeec16270518",
+      "status": "frozen_and_unchanged"
+    },
+    {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_1_segmented_quadrature.json",
+      "sha256": "d71702204520526730b78f2df0298db272cd1b210572f83e5a6d02aac2898c3c",
+      "status": "frozen_and_unchanged"
+    },
+    {
+      "path": "knowledgebase/candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json",
+      "sha256": "5d86a74d1b403c07d4ab2f65aa78e3a5bfbff3df7b5ff5ebd1de41ccbb79b0f5",
+      "status": "frozen_and_unchanged"
+    }
+  ],
+  "amendment_scope": {
+    "root_cause_resolved": "Under Amendment 2 (results/candidate_a_option3_amendment2_full_validation_2026-12-25.json, SHA-256 c9a04b77b41748eedb74d21986e3dc08d116d4f9675614ff528e466526641d2f), outer_exponential_tails truncated non-decaying HI in DDO154 at source.cutoff_pc (1456.28 pc) while stars decayed exponentially from radii[-1] (1315.35 pc) to infinity. Because outer_exponential_tails omitted cutoff_pc from radial breakpoints, the single rational-map tail panel [1315.35, +inf) integrated across HI's step discontinuity at 1456.28 pc, degrading order-64 vs 128 convergence to 8.171e-3 (> 0.005) on 6/60 DDO154 cases.",
+    "change": {
+      "flag": "split_tail_at_cutoff",
+      "value": true,
+      "rule": "When outer_exponential_tails is active under Amendment 3, retain source.cutoff_pc in radial breakpoints (0, aligned ring centres, cutoff_pc) before starting the semi-infinite rational-map tail panel [max(cutoff_pc, field_radius), +inf). This places any truncated-component step drop at cutoff_pc onto an exact panel boundary while leaving smooth exponential-tail components exact on both [radii[-1], cutoff_pc] and [cutoff_pc, +inf)."
+    },
+    "unchanged": [
+      "Every source density formula, surface density value, PAVA bulge rule, outer truncation rule, nuisance, parameter grid, and threshold (V1 < 1e-3, V3 < 0.005, V3b < 1e-10).",
+      "Frozen v1, Amendment 1, and Amendment 2 files and artifacts remain immutable."
+    ]
+  },
+  "fit_authorized": false,
+  "observed_velocities_parsed": false,
+  "observational_fit_performed": false,
+  "candidate_confirmed": false
+}
