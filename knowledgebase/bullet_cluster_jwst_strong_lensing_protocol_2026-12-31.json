@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "protocol_id": "bullet-cluster-jwst-strong-lensing-centroid-and-baryon-ratio-v1",
+  "date": "2026-12-31",
+  "status": "frozen_before_jwst_lensing_optimization",
+  "author_context": "Principal Investigator Kirk LaSalle authorized Track 3 quantitative replacement of the legacy NOT TESTED synthetic Bullet Cluster illustration using the SHA-256-pinned 2025/2026 JWST 146-image strong-lensing catalog (Cha et al. 2025, ApJL 987, L15, Zenodo 15208501, HIZ-001).",
+  "blind": false,
+  "prior_knowledge_disclosed": "The spatial offset between the Bullet Cluster (1E 0657-56, z_d = 0.296) Chandra X-ray gas peaks and weak/strong-lensing mass centroids is known from Clowe et al. (2006), Bradac et al. (2006), and Cha et al. (2025).",
+  "dataset": {
+    "catalog_id": "bullet-cluster-jwst-sl-2025",
+    "path": "data/external/bullet_cluster/SL_multiple_image_catalog.txt",
+    "bytes": 9003,
+    "sha256": "825f19f77df8829047a13afd155369451233bc0fa0016d2af05f89a50a27a21c",
+    "lens_redshift": 0.296,
+    "flat_lcdm_omega_m": 0.3
+  },
+  "published_fixed_centroids_icrs_deg": {
+    "bcg_main_se": [104.6515, -55.9565],
+    "bcg_main_nw": [104.6360, -55.9455],
+    "bcg_subcluster_west": [104.5648, -55.9433],
+    "xray_gas_main": [104.6296, -55.9469],
+    "xray_gas_subcluster_bullet": [104.5883, -55.9417],
+    "observed_gas_to_star_baryon_mass_ratio": 5.666666666666667
+  },
+  "lens_models_compared": {
+    "U0_null_no_lensing": "Zero deflection reference (measures unfocused observed conjugate-image separation dispersion).",
+    "M1_baryon_proportionate_85_15": "Cored isothermal deflection sum anchored on published X-ray gas + BCG centroids with effective gas-to-stellar mass weight fixed to the observed 85:15 baryon budget (M_gas / M_star = 5.67), allowing overall amplification scale (uniform modified-gravity boost) and core radii to vary freely.",
+    "M2_pure_xray_gas_centroids": "Cored isothermal deflection sum anchored solely on the 2 Chandra X-ray gas peaks with free non-negative Einstein-scale amplitudes and core radii.",
+    "M3_collisionless_bcg_centroids": "Cored isothermal deflection sum anchored on the 3 collisionless BCG centroids (Main-SE, Main-NW, Subcluster-West) with free non-negative Einstein-scale amplitudes and core radii (standard collisionless halo centroid benchmark).",
+    "M4_exploratory_free_gas_star_weights": "Diagnostic joint cored-isothermal fit allowing both BCG and X-ray gas amplitudes to vary freely >= 0 to measure the empirical upper bound on (M_eff,gas / M_eff,star) demanded by the 146 JWST images. Strictly exploratory diagnostic, not confirmation of an unclosed entropy functional."
+  },
+  "objective_and_decision_rule": {
+    "conjugate_family_grouping": "Group rows by stripping trailing image letter [a-z] from ID (e.g. 5.1a, 5.1b, 5.1c -> family 5.1); retain all families with >= 2 images.",
+    "source_redshift_assignment": "Use spec_z when numeric; otherwise model_z.",
+    "deflection_profile": "Cored isothermal potential gradient alpha_infty(theta) = b * (theta - theta_0) / sqrt(|theta - theta_0|^2 + theta_c^2) in tangent-plane arcseconds.",
+    "statistic": "Source-plane back-projected RMS scatter sigma_beta (arcsec) and positional chi^2_beta assuming fiducial macro-model astrometric scatter sigma_pos = 1.0 arcsec across all conjugate image degrees of freedom 2 * (N_img - N_fam), reported separately for Total (146 images), Main Cluster (RA > 104.60 deg), and Western Bullet Subcluster (RA < 104.60 deg), plus BIC.",
+    "local_baryonic_falsification_criterion": "If M1_baryon_proportionate_85_15 and M2_pure_xray_gas_centroids exceed M3_collisionless_bcg_centroids by Delta_BIC > 50 and fail to focus the Western Bullet Subcluster conjugate families (Subcluster RMS reduction < 25% vs > 60% for M3), purely local baryon-proportionate density mappings without a collisionless or dynamically decoupled component are quantitatively falsified in 1E 0657-56."
+  },
+  "epistemic_invariants": [
+    "candidate_confirmed must remain false.",
+    "M4_exploratory_free_gas_star_weights must never be reported as confirmation of Candidate A entropy suppression unless w_gas/w_star is predicted from measured X-ray T_X, n_e prior to fitting lensing."
+  ]
+}

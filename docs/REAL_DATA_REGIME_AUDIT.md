@@ -1,9 +1,6 @@
 # Ten-regime and three-horizon real-data evidence audit
 
-> **Current follow-up:** the [top-down theory/toolkit audit](EMRF_TOP_DOWN_AUDIT_2026-10-08.md)
-> checks the original compression families and thermodynamics-as-output statement,
-> corrects the Bullet Cluster demonstration's unsupported verdicts, and reports
-> the new full-covariance Pantheon+ baseline using the manually downloaded data.
+> **December 31, 2026 status update:** See the [2026 year-end dual-candidate synthesis](EMRF_2026_YEAR_END_DUAL_CANDIDATE_SYNTHESIS.md) for executed December 2026 real-data tests across R02/R08 (live ESA Gaia DR4 wide binaries `24d41f21…7556` + `P > 20 yr` triples vs. 2026 Cassini/DE440 `7ea58b5b…1f5`), R03 (Candidate A Option-3 CUDA `float64` SPARC fit rejection `1aaa2ac3…2fe6`), R05 (Bullet Cluster 146-image JWST strong-lensing centroid rejection `db74e9f5…77c` under frozen protocol `53b88644…2d8c`), and R04/R07/R09 (`DESI DR2`, `DES-Dovekie`, `Union3`, `GWTC-6.0`, and `Euclid DR1 ECLIPSE` baselines in `regime_baseline_upgrades_2026-12-25.json`). Earlier [top-down theory/toolkit audit](EMRF_TOP_DOWN_AUDIT_2026-10-08.md) requirements remain preserved below.
 
 **Protocol:** [real_data_v1](REAL_DATA_VALIDATION_PROTOCOL.md). **Companion:** [SPARC paper](SPARC_HORIZON_TEST_PAPER.md). This report separates data authentication, baseline calculations and genuinely derived model tests. There is no combined “all regimes passed” score.
 

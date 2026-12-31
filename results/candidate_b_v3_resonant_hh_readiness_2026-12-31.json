@@ -1,0 +1,1051 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-31T22:18:08.010042+00:00",
+  "evidence_class": "preregistered_blinded_v3_resonant_hh_hy_theory_and_synthetic_readiness",
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v3-resonant-hh-hy-cascade",
+  "preregistration_sha256": "3a321031c603346c6b3332b76b216f73927f5fcbfc56bac3cdf3faca38144271",
+  "parent_v1_preregistration_sha256": "69458ad7edd1c1e7362e04b553f318d5942922a5cc109d4bc524253eb7167f6d",
+  "parent_v2a_preregistration_sha256": "de76803f38d67374c22dac1b72b3983715995871a4179289826cb25d78315383",
+  "parent_v2b_preregistration_sha256": "9082c073d3ef6a546fd44ad930c98af85f4f913e010ef2d6e862c1fe90698402",
+  "hxswg_theory_inputs_sha256": "bc2ec81ca932d9d1364c9d8f23324bf46f00f51b8e0f5ea39dab64e01f5c7833",
+  "sealed_outcomes_sha256": "e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3",
+  "sealed_file_opened": false,
+  "network_hepdata_requests_made": 0,
+  "candidate_confirmed": false,
+  "sm_limit_note": "At mu4 = 0, all resonant H_a -> h0 h0 and H_a -> H_b h0 rates vanish identically; agreement with LHC data bounds mu4 from above and never confirms Candidate B.",
+  "scalar_cascade_sum_rule_max_rel_err": 8.323114962618877e-15,
+  "external_v3_archives_present_count": 0,
+  "external_v3_archives_total_targets": 8,
+  "external_v3_archives_status": "awaiting_optional_manual_browser_v3_hepdata_archives",
+  "external_v3_archives": [
+    {
+      "record_id": "ins2726938",
+      "catalog_ref": "PART-011-RES-ATLAS",
+      "arxiv": "2311.15956",
+      "doi": "10.1103/PhysRevLett.132.231801",
+      "channel_class": "symmetric_X_to_HH_combination",
+      "expected_local_glob": "*ins2726938*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins2726938/1/zip",
+      "present_locally": false
+    },
+    {
+      "record_id": "ins2943676",
+      "catalog_ref": "PART-012",
+      "arxiv": "2507.03495",
+      "doi": "10.1016/j.physletb.2026.140280",
+      "channel_class": "symmetric_X_to_HH_bbyy",
+      "expected_local_glob": "*ins2943676*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins2943676/1/zip",
+      "present_locally": false
+    },
+    {
+      "record_id": "ins3139023",
+      "catalog_ref": "PART-012-CMS",
+      "arxiv": "2604.02127",
+      "doi": "10.1007/JHEP08(2026)019",
+      "channel_class": "symmetric_X_to_HH_bbWW",
+      "expected_local_glob": "*ins3139023*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3139023/1/zip",
+      "present_locally": false
+    },
+    {
+      "record_id": "ins3122096",
+      "catalog_ref": "PART-016",
+      "arxiv": "2602.18223",
+      "doi": "10.1103/1b65-rblz",
+      "channel_class": "asymmetric_and_symmetric_X_to_HY_HH_bbZZ",
+      "expected_local_glob": "*ins3122096*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3122096/1/zip",
+      "present_locally": false
+    },
+    {
+      "record_id": "ins2961026",
+      "catalog_ref": "PART-019",
+      "arxiv": "2508.11494",
+      "doi": "10.1007/JHEP12(2025)178",
+      "channel_class": "asymmetric_X_to_YH_bbyy",
+      "expected_local_glob": "*ins2961026*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins2961026/1/zip",
+      "present_locally": false
+    },
+    {
+      "record_id": "ins3062988",
+      "catalog_ref": "PART-019-ATLAS",
+      "arxiv": "2510.02857",
+      "doi": "10.1016/j.physletb.2026.140425",
+      "channel_class": "asymmetric_X_to_SH_bbyy",
+      "expected_local_glob": "*ins3062988*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3062988/1/zip",
+      "present_locally": false
+    },
+    {
+      "record_id": "ins3151125",
+      "catalog_ref": "PART-020",
+      "arxiv": "2605.02848",
+      "doi": null,
+      "channel_class": "asymmetric_X_to_YH_bbbb",
+      "expected_local_glob": "*ins3151125*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3151125/1/zip",
+      "present_locally": false
+    },
+    {
+      "record_id": "ins3113709",
+      "catalog_ref": "PART-015",
+      "arxiv": "2602.00273",
+      "doi": "10.1007/JHEP08(2026)050",
+      "channel_class": "asymmetric_boosted_X_to_HY_bb4q",
+      "expected_local_glob": "*ins3113709*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3113709/1/zip",
+      "present_locally": false
+    }
+  ],
+  "synthetic_verification": {
+    "synthetic_gate_passed": true,
+    "sm_limit_exact_zero": true,
+    "tier3_1d_nwa_hh_synthetic_mu4_excl_GeV": 41.77482110015511,
+    "tier3_1d_threshold_abs_err": 7.703837567873961e-13,
+    "dominant_state_relative_width_at_synthetic_root": 0.00141747748584521,
+    "nwa_gate_blocks_when_width_exceeds_cap": true,
+    "tier2_delta_nll_hh_synthetic_mu4_excl_GeV": 39.48241832915734,
+    "tier2_threshold_abs_err": 1.0658141036401503e-13,
+    "tier3_2d_asymmetric_hy_bb4q_synthetic_mu4_excl_GeV": 43.14411785845862
+  },
+  "grid_cascade_predictions": [
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 150.0,
+      "tower_levels": 299,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 1.7253343034363129,
+      "kappa_at_surviving_ceiling": 0.9759126381461622,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 150.0471475480916,
+        "u_1_sq": 0.0010472382016150819,
+        "gamma_total_GeV": 1.7620574135821287e-05,
+        "gamma_over_mass": 1.1743358286883606e-07,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.0,
+        "sigma_ggF_times_BR_h0h0_fb": 0.0,
+        "sigma_VBF_times_BR_h0h0_fb": 0.0,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.0,
+          "bbWW": 0.0,
+          "bbtautau": 0.0,
+          "bbZZ": 0.0,
+          "bbyy": 0.0
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 22,
+        "mass_GeV": 258.0836662201319,
+        "gamma_total_GeV": 0.0008477641878468752,
+        "gamma_over_mass": 3.284842470905449e-06,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.22859044611455315,
+        "sigma_ggF_times_BR_h0h0_fb": 0.3881708265418601,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.13022069195097988,
+          "bbWW": 0.09757558754614169,
+          "bbtautau": 0.02805860213308406,
+          "bbZZ": 0.012005844181944624,
+          "bbyy": 0.001020721584008026
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 3.1858715634572405,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 3.195387077857855,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.14463471496373348,
+        "open_asymmetric_HY_pair_count": 41196,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 26,
+          "daughter_state": 3,
+          "m_X_GeV": 291.55660796409586,
+          "m_Y_GeV": 151.49370779517497,
+          "parent_gamma_over_mass": 2.9406629185543577e-06,
+          "daughter_gamma_over_mass": 8.543350361466302e-07,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 0.35054248048157316,
+          "partial_width_GeV": 2.6415461837277317e-06,
+          "br_X_to_Y_h0": 0.003080988476928467,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.002386823468818239,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 2.6463303662097633e-06,
+            "bbbb": 0.0002244266321778384,
+            "bbZZ": 0.00011748400584992404,
+            "bbWW": 0.0010581526274138172,
+            "bb4q": 0.0004949908941272008
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 4.4333944893416355,
+        "H1_mass_GeV": 150.08007394217654,
+        "H1_gamma_over_mass": 4.4990636248238654e-08,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.0,
+        "dominant_state_index": 22,
+        "dominant_mass_GeV": 258.1689963405085,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 2.0454200678967016,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 15.830647362699546,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 3.784749521796394
+      }
+    },
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 300.0,
+      "tower_levels": 298,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 10.316351375082373,
+      "kappa_at_surviving_ceiling": 0.9759126381461676,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 300.03416288805073,
+        "u_1_sq": 5.709947276302884e-05,
+        "gamma_total_GeV": 0.0007091600142904573,
+        "gamma_over_mass": 2.3635975565724504e-06,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.3244847309517549,
+        "sigma_ggF_times_BR_h0h0_fb": 0.18198269282822158,
+        "sigma_VBF_times_BR_h0h0_fb": 0.02326676031363964,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.06105021439739257,
+          "bbWW": 0.04574549904776998,
+          "bbtautau": 0.01315446608562602,
+          "bbZZ": 0.005628593661638058,
+          "bbyy": 0.000478535865614921
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 8,
+        "mass_GeV": 308.3330398315245,
+        "gamma_total_GeV": 0.029266148093442135,
+        "gamma_over_mass": 9.491732741140352e-05,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.32579654113463946,
+        "sigma_ggF_times_BR_h0h0_fb": 6.621148605449335,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 2.221214202502407,
+          "bbWW": 1.6643766641678945,
+          "bbtautau": 0.4786041651800766,
+          "bbZZ": 0.20478735913955204,
+          "bbyy": 0.017410760496134197
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 128.83598696500533,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 129.2659177528135,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.27805219052976726,
+        "open_asymmetric_HY_pair_count": 40676,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 35,
+          "daughter_state": 7,
+          "m_X_GeV": 453.50924801781684,
+          "m_Y_GeV": 306.21699643974193,
+          "parent_gamma_over_mass": 5.2563307219330486e-05,
+          "daughter_gamma_over_mass": 9.11998737966636e-05,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 1.118095250062598,
+          "partial_width_GeV": 1.553839646610988e-05,
+          "br_X_to_Y_h0": 0.000651834537736531,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.0016596059127501595,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 9.533374691869829e-09,
+            "bbbb": 4.0768241477759507e-07,
+            "bbZZ": 0.00019988972938441433,
+            "bbWW": 0.000447616791584598,
+            "bb4q": 0.00030101758522946964
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 26.508749779859958,
+        "H1_mass_GeV": 300.0411671658635,
+        "H1_gamma_over_mass": 4.243631078776208e-07,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.026429434906877117,
+        "dominant_state_index": 20,
+        "dominant_mass_GeV": 356.54180194509536,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 22.224146656572135,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 420.8487590292064,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 6.248737197398457
+      }
+    },
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 600.0,
+      "tower_levels": 293,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 32.61678708483904,
+      "kappa_at_surviving_ceiling": 0.9759126381461678,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 600.0189473049539,
+        "u_1_sq": 6.778001175483797e-06,
+        "gamma_total_GeV": 0.0010277612654702856,
+        "gamma_over_mass": 1.7128813516416103e-06,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.22768344848352237,
+        "sigma_ggF_times_BR_h0h0_fb": 0.0030952739670986203,
+        "sigma_VBF_times_BR_h0h0_fb": 0.0005052207812753995,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.0010383797292658474,
+          "bbWW": 0.000778067683876688,
+          "bbtautau": 0.0002237392786815914,
+          "bbZZ": 9.573459520510402e-05,
+          "bbyy": 8.139233375115585e-06
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 14,
+        "mass_GeV": 614.2203217446639,
+        "gamma_total_GeV": 0.15897451741762458,
+        "gamma_over_mass": 0.0002588232785363808,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.2269361472507961,
+        "sigma_ggF_times_BR_h0h0_fb": 0.39740565482802337,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.13331872417608576,
+          "bbWW": 0.09989697218995376,
+          "bbtautau": 0.028726133938493614,
+          "bbZZ": 0.012291470771759287,
+          "bbyy": 0.0010450051929548159
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.0,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 11.372616095856282,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.03469924715694697,
+        "open_asymmetric_HY_pair_count": 38667,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 49,
+          "daughter_state": 13,
+          "m_X_GeV": 768.5298725730651,
+          "m_Y_GeV": 612.1804317686757,
+          "parent_gamma_over_mass": 0.00018127807005406657,
+          "daughter_gamma_over_mass": 0.0002521326444694015,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 2.520497782781706,
+          "partial_width_GeV": 3.591008739666966e-05,
+          "br_X_to_Y_h0": 0.0002577569832041161,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 6.344874839417663e-05,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 1.0196686995735829e-11,
+            "bbbb": 2.363403964187806e-09,
+            "bbZZ": 7.516017349897023e-06,
+            "bbWW": 1.5484593408021536e-05,
+            "bb4q": 1.0709295430341463e-05
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 83.81163223495402,
+        "H1_mass_GeV": 600.020718435442,
+        "H1_gamma_over_mass": 2.725824678357576e-07,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.000367310193990935,
+        "dominant_state_index": 33,
+        "dominant_mass_GeV": 681.6261015582431,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 0.6253510717963551,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 23.17585024058389,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.6953218819146147
+      }
+    },
+    {
+      "inverse_radius_GeV": 10.0,
+      "m5_GeV": 1200.0,
+      "tower_levels": 274,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 95.81503624518066,
+      "kappa_at_surviving_ceiling": 0.975912638146168,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 1200.009949377388,
+        "u_1_sq": 8.486279722438929e-07,
+        "gamma_total_GeV": 0.0009845751923430453,
+        "gamma_over_mass": 8.204725242935538e-07,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.22633217279046738,
+        "sigma_ggF_times_BR_h0h0_fb": 7.6018031782361546e-06,
+        "sigma_VBF_times_BR_h0h0_fb": 9.545713816542707e-06,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 2.5501969809632736e-06,
+          "bbWW": 1.9108865499621214e-06,
+          "bbtautau": 5.494899572241307e-07,
+          "bbZZ": 2.3511829900455595e-07,
+          "bbyy": 1.9989458379788088e-08
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 26,
+        "mass_GeV": 1226.0769134071106,
+        "gamma_total_GeV": 0.6010097764039163,
+        "gamma_over_mass": 0.0004901892938623133,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.2265023550523622,
+        "sigma_ggF_times_BR_h0h0_fb": 0.0038003164179989703,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.0012749021815814583,
+          "bbWW": 0.0009552961788783715,
+          "bbtautau": 0.00027470268000926443,
+          "bbZZ": 0.00011754105058088721,
+          "bbyy": 9.993190442644716e-06
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.0,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 0.20160311702870137,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.0011045321021162966,
+        "open_asymmetric_HY_pair_count": 32217,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 74,
+          "daughter_state": 24,
+          "m_X_GeV": 1404.8173934979986,
+          "m_Y_GeV": 1222.1534116858504,
+          "parent_gamma_over_mass": 0.0004398517406415727,
+          "daughter_gamma_over_mass": 0.0004741307465600915,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 5.492086248950571,
+          "partial_width_GeV": 7.560012417108495e-05,
+          "br_X_to_Y_h0": 0.00012234784328341,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 5.719859500333351e-07,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 1.6297539032816794e-13,
+            "bbbb": 5.121584180449989e-12,
+            "bbZZ": 7.841069984719681e-08,
+            "bbWW": 1.579961900726873e-07,
+            "bb4q": 1.1011669833942684e-07
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 246.20495450615903,
+        "H1_mass_GeV": 1200.0103912876891,
+        "H1_gamma_over_mass": 1.214746300554103e-07,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 8.383502552742287e-07,
+        "dominant_state_index": 62,
+        "dominant_mass_GeV": 1347.8234501567472,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 0.004988476334474379,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 0.35432483881648996,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.017705713302274686
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 150.0,
+      "tower_levels": 29,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 4.445097984059647,
+      "kappa_at_surviving_ceiling": 0.9827278529323727,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 150.57231149754674,
+        "u_1_sq": 0.0240921910034617,
+        "gamma_total_GeV": 0.0004257783261466337,
+        "gamma_over_mass": 2.8277332127797673e-06,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.0,
+        "sigma_ggF_times_BR_h0h0_fb": 0.0,
+        "sigma_VBF_times_BR_h0h0_fb": 0.0,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.0,
+          "bbWW": 0.0,
+          "bbtautau": 0.0,
+          "bbZZ": 0.0,
+          "bbyy": 0.0
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 4,
+        "mass_GeV": 335.44723236266105,
+        "gamma_total_GeV": 0.005021789572230607,
+        "gamma_over_mass": 1.497043077941217e-05,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.3224576002433737,
+        "sigma_ggF_times_BR_h0h0_fb": 0.784337268326052,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.26312369405572905,
+          "bbWW": 0.197161055283471,
+          "bbtautau": 0.05669516059764328,
+          "bbZZ": 0.024258986986491596,
+          "bbyy": 0.0020624681819976
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.9980658399155586,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 1.0077174192418925,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.06303661557703731,
+        "open_asymmetric_HY_pair_count": 405,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 4,
+          "daughter_state": 1,
+          "m_X_GeV": 335.44723236266105,
+          "m_Y_GeV": 150.57231149754674,
+          "parent_gamma_over_mass": 1.497043077941217e-05,
+          "daughter_gamma_over_mass": 2.8277332127797673e-06,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 1.499871250108229,
+          "partial_width_GeV": 7.580333602703806e-05,
+          "br_X_to_Y_h0": 0.015094884988055623,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.036716395731692074,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 4.326302540559689e-05,
+            "bbbb": 0.0037596411062306907,
+            "bbZZ": 0.001831667200548009,
+            "bbWW": 0.015980116978715275,
+            "bb4q": 0.007431975513197569
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 13.559402488390194,
+        "H1_mass_GeV": 154.5640132165186,
+        "H1_gamma_over_mass": 2.5175225380307284e-05,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.0,
+        "dominant_state_index": 3,
+        "dominant_mass_GeV": 251.02869351434614,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 9.066260609190385,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 15.335440088920414,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 3.442366914325669
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 300.0,
+      "tower_levels": 29,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 32.623329962689965,
+      "kappa_at_surviving_ceiling": 0.9759126381461674,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 301.19330923004225,
+        "u_1_sq": 0.007814355092669522,
+        "gamma_total_GeV": 0.09855863282448193,
+        "gamma_over_mass": 0.0003272271654255303,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.32477239292816307,
+        "sigma_ggF_times_BR_h0h0_fb": 24.8487476594913,
+        "sigma_VBF_times_BR_h0h0_fb": 3.167119500808213,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 8.336074978023367,
+          "bbWW": 6.246299275659775,
+          "bbtautau": 1.7961708516182946,
+          "bbZZ": 0.7685538740097511,
+          "bbyy": 0.06534147168547322
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 2,
+        "mass_GeV": 318.6808035224823,
+        "gamma_total_GeV": 0.2857843425074318,
+        "gamma_over_mass": 0.0008967730071863908,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.32559640832443487,
+        "sigma_ggF_times_BR_h0h0_fb": 55.85842081845612,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 18.738971898198436,
+          "bbWW": 14.041287644713606,
+          "bbtautau": 4.037679027788613,
+          "bbZZ": 1.7276607378518587,
+          "bbyy": 0.14688351591474602
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 129.77933354759682,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 130.0397129695151,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.2331022465258926,
+        "open_asymmetric_HY_pair_count": 403,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 5,
+          "daughter_state": 2,
+          "m_X_GeV": 500.56634971714647,
+          "m_Y_GeV": 318.6808035224823,
+          "parent_gamma_over_mass": 0.0004308992662385859,
+          "daughter_gamma_over_mass": 0.0008967730071863908,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 9.803404910568458,
+          "partial_width_GeV": 0.0016296732743839146,
+          "br_X_to_Y_h0": 0.007555498746218884,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.08470021316260576,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 4.288529805156934e-07,
+            "bbbb": 1.848235288222365e-05,
+            "bbZZ": 0.010258324905998255,
+            "bbWW": 0.022790098820961262,
+            "bb4q": 0.015366166313696151
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 83.82844472083049,
+        "H1_mass_GeV": 303.65054574122763,
+        "H1_gamma_over_mass": 0.00036360346912272547,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 21.706466258219734,
+        "dominant_state_index": 3,
+        "dominant_mass_GeV": 373.0275212064508,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 175.9616804944567,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 419.7572234997773,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 6.34561003331616
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 600.0,
+      "tower_levels": 29,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 103.14078610901612,
+      "kappa_at_surviving_ceiling": 0.9759126381461675,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 600.9910272311796,
+        "u_1_sq": 0.0021097395922283937,
+        "gamma_total_GeV": 0.3214824845540165,
+        "gamma_over_mass": 0.0005349206061114017,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.22762804396043435,
+        "sigma_ggF_times_BR_h0h0_fb": 0.9558488322882085,
+        "sigma_VBF_times_BR_h0h0_fb": 0.15665143654142627,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.3206611312086426,
+          "bbWW": 0.24027439734901737,
+          "bbtautau": 0.06909272992893403,
+          "bbZZ": 0.029563716171515046,
+          "bbyy": 0.00251346950222244
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 2,
+        "mass_GeV": 611.0716437597239,
+        "gamma_total_GeV": 1.360963904831812,
+        "gamma_over_mass": 0.0022271756818206235,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.2270907483607449,
+        "sigma_ggF_times_BR_h0h0_fb": 3.5447953782476227,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 1.1891818638005287,
+          "bbWW": 0.891065139657164,
+          "bbtautau": 0.25623255628851166,
+          "bbZZ": 0.10963796879652664,
+          "bbyy": 0.009321280493187844
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.0,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 11.374339387211469,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.0338163617043406,
+        "open_asymmetric_HY_pair_count": 399,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 6,
+          "daughter_state": 2,
+          "m_X_GeV": 782.4870029983973,
+          "m_Y_GeV": 611.0716437597239,
+          "parent_gamma_over_mass": 0.0017258249801378818,
+          "daughter_gamma_over_mass": 0.0022271756818206235,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 23.212532219373312,
+          "partial_width_GeV": 0.0036394686233016957,
+          "br_X_to_Y_h0": 0.002695033053839792,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.0055187656763775435,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 8.91998912455996e-10,
+            "bbbb": 2.0637526589114695e-07,
+            "bbZZ": 0.0006534585973207888,
+            "bbWW": 0.0013464077471052073,
+            "bb4q": 0.000931154334672748
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 265.02909717343096,
+        "H1_mass_GeV": 601.9675963572226,
+        "H1_gamma_over_mass": 0.00025385178701251866,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.3344435800916263,
+        "dominant_state_index": 4,
+        "dominant_mass_GeV": 686.501964846598,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 5.808045385604493,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 23.17575359868951,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.6813406991590449
+      }
+    },
+    {
+      "inverse_radius_GeV": 100.0,
+      "m5_GeV": 1200.0,
+      "tower_levels": 27,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 302.9706879250692,
+      "kappa_at_surviving_ceiling": 0.9759126381461675,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 1200.6928020004523,
+        "u_1_sq": 0.0004581613781369389,
+        "gamma_total_GeV": 0.5324425378703755,
+        "gamma_over_mass": 0.00044344609793885896,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.2263366912237957,
+        "sigma_ggF_times_BR_h0h0_fb": 0.004089416041833811,
+        "sigma_VBF_times_BR_h0h0_fb": 0.005144238529301949,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.0013718871956123393,
+          "bbWW": 0.0010279679608006821,
+          "bbtautau": 0.0002956000034744819,
+          "bbZZ": 0.00012648269379436967,
+          "bbyy": 1.075339756229285e-05
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 4,
+        "mass_GeV": 1239.9779707331454,
+        "gamma_total_GeV": 6.212152268804773,
+        "gamma_over_mass": 0.005009889220154286,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.22659113748574605,
+        "sigma_ggF_times_BR_h0h0_fb": 0.03533091621464727,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.011852555736146528,
+          "bbWW": 0.008881231335441286,
+          "bbtautau": 0.0025538656006061575,
+          "bbZZ": 0.0010927598002593655,
+          "bbyy": 9.29050466887176e-05
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.0,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 0.2015685241208081,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.0010904623776472207,
+        "open_asymmetric_HY_pair_count": 333,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 8,
+          "daughter_state": 3,
+          "m_X_GeV": 1391.4828104264175,
+          "m_Y_GeV": 1219.5316792813987,
+          "parent_gamma_over_mass": 0.004448157263031886,
+          "daughter_gamma_over_mass": 0.004330362726502315,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 52.73613479641125,
+          "partial_width_GeV": 0.006318852002768365,
+          "br_X_to_Y_h0": 0.0010208929501743446,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 5.250448618174483e-05,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 1.4929626949288806e-11,
+            "bbbb": 4.722026013805918e-10,
+            "bbZZ": 7.1954105575910205e-06,
+            "bbWW": 1.4499092162409163e-05,
+            "bb4q": 1.0105143968112777e-05
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 778.5091710075232,
+        "H1_mass_GeV": 1201.0161664842415,
+        "H1_gamma_over_mass": 0.00011769445872246817,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.0008066874227330706,
+        "dominant_state_index": 7,
+        "dominant_mass_GeV": 1358.2029261464277,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 0.04815176406970539,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 0.3543042102088191,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.017654178291535587
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 150.0,
+      "tower_levels": 2,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 4.3724882809667935,
+      "kappa_at_surviving_ceiling": 0.9878809863103797,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 150.5627531559409,
+        "u_1_sq": 0.02408872506328081,
+        "gamma_total_GeV": 0.00042533034560936824,
+        "gamma_over_mass": 2.8249373546513523e-06,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.0,
+        "sigma_ggF_times_BR_h0h0_fb": 0.0,
+        "sigma_VBF_times_BR_h0h0_fb": 0.0,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.0,
+          "bbWW": 0.0,
+          "bbtautau": 0.0,
+          "bbZZ": 0.0,
+          "bbyy": 0.0
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 2,
+        "mass_GeV": 1011.1885594265574,
+        "gamma_total_GeV": 0.0016472777805063234,
+        "gamma_over_mass": 1.6290510460684905e-06,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.23089729393266437,
+        "sigma_ggF_times_BR_h0h0_fb": 6.0930740471451795e-05,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 2.044059636311278e-05,
+          "bbWW": 1.531633083838216e-05,
+          "bbtautau": 4.404327393156897e-06,
+          "bbZZ": 1.8845439326488648e-06,
+          "bbyy": 1.6022152536003457e-07
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.0,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 6.0966828684135274e-05,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 3.027654094655545e-06,
+        "open_asymmetric_HY_pair_count": 3,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 2,
+          "daughter_state": 1,
+          "m_X_GeV": 1011.1885594265574,
+          "m_Y_GeV": 150.5627531559409,
+          "parent_gamma_over_mass": 1.6290510460684905e-06,
+          "daughter_gamma_over_mass": 2.8249373546513523e-06,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 0.9990874206672844,
+          "partial_width_GeV": 1.8888583807050977e-05,
+          "br_X_to_Y_h0": 0.011466544398629111,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 3.0258693333192486e-06,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 3.5675593159925956e-09,
+            "bbbb": 3.1010443715741144e-07,
+            "bbZZ": 1.5096796322040547e-07,
+            "bbWW": 1.3167007542679805e-06,
+            "bb4q": 6.123262112427133e-07
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 15.985827367950293,
+        "H1_mass_GeV": 157.35549450028148,
+        "H1_gamma_over_mass": 6.894272978598985e-05,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.0,
+        "dominant_state_index": 2,
+        "dominant_mass_GeV": 1011.2026717496053,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 0.0004850186148592602,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 0.0004853051864206705,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.0003226880745164828
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 300.0,
+      "tower_levels": 2,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 67.16251994679521,
+      "kappa_at_surviving_ceiling": 0.9759126381461677,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 306.0652403676805,
+        "u_1_sq": 0.047084428399922655,
+        "gamma_total_GeV": 0.6326560176230083,
+        "gamma_over_mass": 0.002067062619927012,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.3255967142034039,
+        "sigma_ggF_times_BR_h0h0_fb": 148.12394162880017,
+        "sigma_VBF_times_BR_h0h0_fb": 18.634957546949778,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 49.6915297454195,
+          "bbWW": 37.23432995426806,
+          "bbtautau": 10.707014696526851,
+          "bbZZ": 4.581366865340817,
+          "bbyy": 0.38950197694096084
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 1,
+        "mass_GeV": 306.0652403676805,
+        "gamma_total_GeV": 0.6326560176230083,
+        "gamma_over_mass": 0.002067062619927012,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.3255967142034039,
+        "sigma_ggF_times_BR_h0h0_fb": 148.12394162880017,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 49.6915297454195,
+          "bbWW": 37.23432995426806,
+          "bbtautau": 10.707014696526851,
+          "bbZZ": 4.581366865340817,
+          "bbyy": 0.38950197694096084
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 148.12394162880017,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 148.13389155380887,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.0010397639632674718,
+        "open_asymmetric_HY_pair_count": 3,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 2,
+          "daughter_state": 1,
+          "m_X_GeV": 1044.2753139187414,
+          "m_Y_GeV": 306.0652403676805,
+          "parent_gamma_over_mass": 0.00036172476931024784,
+          "daughter_gamma_over_mass": 0.002067062619927012,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 22.539399765248795,
+          "partial_width_GeV": 0.008681510589367798,
+          "br_X_to_Y_h0": 0.02298275245429277,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.0010390136440266593,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 5.978037400012711e-09,
+            "bbbb": 2.5562008498019245e-07,
+            "bbZZ": 0.00012513728513984155,
+            "bbWW": 0.0002802507570783803,
+            "bb4q": 0.00018845939391603033
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 172.57985610636803,
+        "H1_mass_GeV": 337.9287051544808,
+        "H1_gamma_over_mass": 0.012368214894921866,
+        "H1_nwa_2pct_eligible": true,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 530.3779686611836,
+        "dominant_state_index": 1,
+        "dominant_mass_GeV": 337.9287051544808,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 530.3779686611836,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 530.4199649767378,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.02922199125289234
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 600.0,
+      "tower_levels": 2,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 292.3312032627419,
+      "kappa_at_surviving_ceiling": 0.9759126381461676,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 612.3065811798012,
+        "u_1_sq": 0.04117485595449745,
+        "gamma_total_GeV": 6.639381289511281,
+        "gamma_over_mass": 0.01084323032543342,
+        "nwa_2pct_eligible": true,
+        "br_H1_to_h0h0": 0.22702939305899286,
+        "sigma_ggF_times_BR_h0h0_fb": 17.01646750481925,
+        "sigma_VBF_times_BR_h0h0_fb": 2.923731889615212,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 5.708559277315927,
+          "bbWW": 4.2774770827954285,
+          "bbtautau": 1.2300210597531553,
+          "bbZZ": 0.526307088067456,
+          "bbyy": 0.04474595842371255
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 1,
+        "mass_GeV": 612.3065811798012,
+        "gamma_total_GeV": 6.639381289511281,
+        "gamma_over_mass": 0.01084323032543342,
+        "nwa_2pct_eligible": true,
+        "br_to_h0h0": 0.22702939305899286,
+        "sigma_ggF_times_BR_h0h0_fb": 17.01646750481925,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 5.708559277315927,
+          "bbWW": 4.2774770827954285,
+          "bbtautau": 1.2300210597531553,
+          "bbZZ": 0.526307088067456,
+          "bbyy": 0.04474595842371255
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.0,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 17.07713907416561,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.005986233331064186,
+        "open_asymmetric_HY_pair_count": 3,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 2,
+          "daughter_state": 1,
+          "m_X_GeV": 1169.5374983805855,
+          "m_Y_GeV": 612.3065811798012,
+          "parent_gamma_over_mass": 0.00551600260262385,
+          "daughter_gamma_over_mass": 0.01084323032543342,
+          "both_nwa_2pct_eligible": true,
+          "g_ab0_GeV": 108.29631996950008,
+          "partial_width_GeV": 0.14077287867445995,
+          "br_X_to_Y_h0": 0.02182128785054239,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.005975904101579509,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 9.597528179957594e-10,
+            "bbbb": 2.2249757551658912e-07,
+            "bbZZ": 0.000707929143126712,
+            "bbWW": 0.0014584668070807903,
+            "bb4q": 0.001008694053549516
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 751.1701025281848,
+        "H1_mass_GeV": 673.5722536662005,
+        "H1_gamma_over_mass": 0.058488376366325825,
+        "H1_nwa_2pct_eligible": false,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 34.717767703486196,
+        "dominant_state_index": 1,
+        "dominant_mass_GeV": 673.5722536662005,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 34.717767703486196,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 34.974665539921915,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.1565988532270004
+      }
+    },
+    {
+      "inverse_radius_GeV": 1000.0,
+      "m5_GeV": 1200.0,
+      "tower_levels": 2,
+      "tightest_surviving_prior_mu4_ceiling_GeV": 956.4088465412898,
+      "kappa_at_surviving_ceiling": 0.9759126381461678,
+      "leading_H1_at_surviving_ceiling": {
+        "mass_GeV": 1215.3127105927122,
+        "u_1_sq": 0.024000119821527256,
+        "gamma_total_GeV": 28.896556546398173,
+        "gamma_over_mass": 0.023777054493493467,
+        "nwa_2pct_eligible": false,
+        "br_H1_to_h0h0": 0.22643265733563145,
+        "sigma_ggF_times_BR_h0h0_fb": 0.19839506031166648,
+        "sigma_VBF_times_BR_h0h0_fb": 0.25919931083367803,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.06655611464571398,
+          "bbWW": 0.04987112181671248,
+          "bbtautau": 0.01434082028277815,
+          "bbZZ": 0.006136216370996421,
+          "bbyy": 0.0005216933019536283
+        }
+      },
+      "dominant_single_resonance_HH_at_surviving_ceiling": {
+        "state_index": 1,
+        "mass_GeV": 1215.3127105927122,
+        "gamma_total_GeV": 28.896556546398173,
+        "gamma_over_mass": 0.023777054493493467,
+        "nwa_2pct_eligible": false,
+        "br_to_h0h0": 0.22643265733563145,
+        "sigma_ggF_times_BR_h0h0_fb": 0.19839506031166648,
+        "exclusive_ggF_HH_channels_fb": {
+          "bbbb": 0.06655611464571398,
+          "bbWW": 0.04987112181671248,
+          "bbtautau": 0.01434082028277815,
+          "bbZZ": 0.006136216370996421,
+          "bbyy": 0.0005216933019536283
+        }
+      },
+      "inclusive_cascade_at_surviving_ceiling": {
+        "symmetric_ggF_HH_250_to_600_fb": 0.0,
+        "symmetric_ggF_HH_all_below_3TeV_fb": 0.22653009830034276,
+        "asymmetric_ggF_HY_all_below_3TeV_fb": 0.0013812978144535208,
+        "open_asymmetric_HY_pair_count": 3,
+        "dominant_asymmetric_HY_transition": {
+          "parent_state": 2,
+          "daughter_state": 1,
+          "m_X_GeV": 1577.077894999575,
+          "m_Y_GeV": 1215.3127105927122,
+          "parent_gamma_over_mass": 0.0326027514886378,
+          "daughter_gamma_over_mass": 0.023777054493493467,
+          "both_nwa_2pct_eligible": false,
+          "g_ab0_GeV": 342.5314689171082,
+          "partial_width_GeV": 0.5634921850867439,
+          "br_X_to_Y_h0": 0.010959241548828883,
+          "sigma_ggF_times_BR_X_to_Y_h0_fb": 0.0013519303619205527,
+          "exclusive_ggF_HY_channels_fb": {
+            "bbyy": 3.831517130199092e-10,
+            "bbbb": 1.224540380425292e-08,
+            "bbZZ": 0.00018518315950030219,
+            "bbWW": 0.0003731722615135013,
+            "bb4q": 0.0002600777163623704
+          }
+        }
+      },
+      "at_v2b_nonresonant_hh_ceiling_kappa_0p8671": {
+        "mu4_GeV": 2457.5745705448203,
+        "H1_mass_GeV": 1273.9525486943423,
+        "H1_gamma_over_mass": 0.07582455732941049,
+        "H1_nwa_2pct_eligible": false,
+        "H1_sigma_ggF_times_BR_h0h0_fb": 0.31734478585538306,
+        "dominant_state_index": 1,
+        "dominant_mass_GeV": 1273.9525486943423,
+        "dominant_sigma_ggF_times_BR_h0h0_fb": 0.31734478585538306,
+        "inclusive_symmetric_ggF_HH_all_below_3TeV_fb": 0.40543429380351537,
+        "inclusive_asymmetric_ggF_HY_all_below_3TeV_fb": 0.01830246270656633
+      }
+    }
+  ]
+}

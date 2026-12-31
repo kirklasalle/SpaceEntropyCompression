@@ -29,3 +29,27 @@ REST v1 remains stable for existing clients; new functionality targets v2.
 Current supported Python versions are `3.10.1+` and `3.12` (`3.12` recommended;
 CPython `3.10.0` triggers a `bpo-45662` warning in `emrf doctor`). JavaFX
 compatibility is certified on Java 17 and exercised on JDK 25.
+
+## December 2026 research & tooling status
+
+As of December 31, 2026, EMRF registers **78 CLI commands** (documented in the
+[CLI reference](reference/cli.md) and [REST v2 reference](reference/api-v2.md)),
+tracks **34 observational datasets** (`21 existing_holding`, `13 planned`) in the
+content-addressed data library, maintains a **124-node / 148-edge** evidence-qualified
+knowledge graph, and passes **690+ non-golden software tests**. Neither Candidate A
+nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
+
+- **Candidate A:** Option 2 (`153` SPARC galaxies) and fixed-power-law 3-D Option 3
+  (`10` primary + `6` CO Leroy/SPARC galaxies under Amendments 1–3 on CUDA `float64`)
+  are quantitatively **rejected**, and the 146-image JWST Bullet Cluster strong-lensing
+  centroid comparison rejects local 85:15 baryon (`ΔBIC = +4,230.1`) and pure X-ray
+  gas (`+4,671.2`) centroids relative to collisionless BCG peaks. Live ESA Gaia DR4
+  wide-binary reanalysis vetoes `6,826` (`35.7%`) NSS inner multiples (`γ_low = 1.0982 ± 0.0211`),
+  with `59.3%` of the post-NSS boost explained by `P > 20 yr` hierarchical triples
+  at `f_star = 0.125` (`4.20σ` tension for smooth unscreened EFE vs. 2026 Cassini/DE440).
+- **Candidate B:** Restricted `S^1` Higgs-portal evaluations across `v1` (ATLAS contour
+  & global-`mu`), `v2-A-box` (exact 6-flavor `gg -> ZZ` quark-box continuum), live
+  5-archive `v2-B` external HEPData profile likelihoods (`ins3124422` `HH` `κ_lo = 0.86712`
+  across `12/12` points, `ins3183548` `0.80076`, `156805` `0.68886`, `ins2942928`
+  `H -> ttbar` `357.00 / 374.95 GeV` at `(1000, 300)`), and blinded `v3` resonant
+  `X -> HH / HY` cascade readiness yield 95% CL upper bounds on `μ4`, never confirmation.

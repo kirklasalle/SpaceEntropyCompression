@@ -276,3 +276,36 @@ retained its 1 GiB CuPy pool limit; peak device memory was not measured.
 observational fit was performed, and `fit_permitted` is false. Do not edit the
 frozen protocol or change invalid source behavior without a separately
 approved and versioned protocol.
+
+## Amendments 2–3 and CUDA `float64` SPARC fit checkpoint (2026-12-25..31)
+
+On December 25, 2026, Kirk approved two separately versioned and SHA-256-frozen
+protocol amendments preserving frozen v1 and Amendment 1 byte-identically:
+
+- **Amendment 2** (`candidate_a_option3_reconstruction_protocol_v1_amendment_2_source_regularization.json`,
+  `5d86a74d…b0f5`): truncates non-decaying outer exponential tails at the measured
+  profile boundary and applies monotone pool-adjacent-violators (`PAVA`)
+  regularization to spherical inner-bulge Abel deprojections.
+- **Amendment 3** (`candidate_a_option3_reconstruction_protocol_v1_amendment_3_tail_cutoff_knot.json`,
+  `b3d0223c…026c`): inserts an exact radial quadrature panel knot at `cutoff_pc`
+  before the outer tail (`DDO 154` boundary discontinuity resolved).
+
+Under Amendment 3 (`results/candidate_a_option3_amendment3_full_validation_2026-12-25.json`,
+`062a02bb…adc6`), **all model-only gates pass** (`all_model_only_gates_passed: true`,
+`observed_velocities_parsed: false`): `V1 = 6.004e-4 < 1e-3` (`240/240` sources),
+`V2` passed, `V3 = 1.212e-3 < 5e-3` (`120/120` cases), `V3b = 1.050e-15 < 1e-10`
+(`50/50` GPU/CPU `float64` cases), and `V5 = 12/12` variants (`180/180` cases each).
+
+Under frozen fit authorization `candidate_a_option3_fit_authorization_2026-12-25.json`
+(`ce9ffb82…010b`), the fused Pascal CUDA `float64` 3-D DCT-II Chebyshev +
+analytical-Jacobian Levenberg–Marquardt solver (`tools/option3_cuda_batch_lm.py`)
+followed by exact order-64 `DeviceSegmentedQuadrature` SciPy TRF polish
+(`tools/evaluate_candidate_a_option3_sparc_fit.py`) completed the full Stage 2–3
+observational SPARC fit on the GTX 1050 Ti in **`7,149.0 s` (`1h 59m 09s`)**
+within `< 360 MiB` dedicated VRAM (`pre-velocity V3b = 5.327e-14`,
+`max |Q_cheb - Q_exact| = 9.73e-11`). The artifact
+`results/candidate_a_option3_sparc_fit_2026-12-25.json` (`1aaa2ac3…2fe6`) reports
+**`outcome: rejected`** on both the 10-galaxy primary sample (`267` pts,
+`ΔQ_cons = 263.53–307.78 > 45.31`) and the independent 6-galaxy CO sample (`162`
+pts, `254.65–345.78 > 32.91`). Rejection applies strictly to this fixed power-law
+Option-3 operationalization and 2008 Leroy/SPARC source family.

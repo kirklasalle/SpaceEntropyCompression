@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v3-resonant-hh-hy-cascade",
+  "date": "2026-12-31",
+  "status": "frozen_blinded_before_v3_resonant_hh_hepdata_download",
+  "decision_authority": "Kirk LaSalle authorized Track 2 (Candidate B v3 resonant X -> HH / HY cascade corridor) on 2026-12-31 following completion of v2-B, maintaining strict anti-bot/Cloudflare boundaries and blinding rules.",
+  "blinding_and_access_status": {
+    "sealed_outcomes_file": "knowledgebase/library/new_findings/SEALED_candidate_b_outcome_values_2026-12-25.md",
+    "sealed_outcomes_sha256": "e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3",
+    "sealed_file_opened": false,
+    "ins3124422_blinded_table_audit": "Blinded submission.yaml inspection of locally ingested HEPData-ins3124422-v1.zip (PART-011) confirmed all 32 tables cover non-resonant HH (mu_HH, kappa_lambda, kappa_2V); spin-0 resonant X -> HH and asymmetric X -> HY / SH limit and likelihood tables reside in dedicated external HEPData records.",
+    "cloudflare_boundary": "hepdata.net enforces Cloudflare anti-bot challenges against automated HTTP clients. No automated bypass, CAPTCHA solving, or unofficial mirror/cache scraping is ever permitted. Only open public JSON metadata APIs (inspirehep.net/api/literature) were queried for record discovery; any v3 HEPData .zip download must be performed manually by the user in a standard visible browser into data/external/candidate_b/raw/."
+  },
+  "parent_preregistrations": [
+    {
+      "path": "knowledgebase/candidate_b_restricted_test_preregistration.json",
+      "sha256": "69458ad7edd1c1e7362e04b553f318d5942922a5cc109d4bc524253eb7167f6d"
+    },
+    {
+      "path": "knowledgebase/candidate_b_v2a_interference_oneloop_preregistration.json",
+      "sha256": "de76803f38d67374c22dac1b72b3983715995871a4179289826cb25d78315383"
+    },
+    {
+      "path": "knowledgebase/candidate_b_v2b_external_hepdata_preregistration.json",
+      "sha256": "9082c073d3ef6a546fd44ad930c98af85f4f913e010ef2d6e862c1fe90698402"
+    }
+  ],
+  "physics_motivation_and_scope": {
+    "v2b_diagnostic_trigger": "In v2-B (results/candidate_b_v2b_external_hepdata_test_2026-12-31.json), at m5 = 300 GeV across R^-1 in {100, 300, 1000} GeV, the inclusive resonant cascade sigma(ggF -> H_a) * BR(H_a -> h0 h0) for 2*M_H < M_a <= 600 GeV reaches 153.94-177.08 fb even at the tightest global on-shell rate ceiling kappa = 0.97059 (and 477.12-506.48 fb at kappa = 0.90), while higher KK states with M_a > M_b + M_H open asymmetric H_a -> H_b h0 cascades.",
+    "objective": "Freeze the exact tree-level cubic + 1-loop total-width resonant symmetric (H_a -> h0 h0) and asymmetric (H_a -> H_b h0, H_a -> H_b H_c) KK scalar-cascade predictions and 3-tier statistical comparison rules across the 12-point (R^-1, m5) grid prior to ingesting any spin-0 resonant HH or HY HEPData archives."
+  },
+  "theory_observables_frozen": {
+    "hxswg_cross_section_inputs": {
+      "path": "knowledgebase/candidate_b_theory_inputs.json",
+      "sha256": "bc2ec81ca932d9d1364c9d8f23324bf46f00f51b8e0f5ea39dab64e01f5c7833",
+      "production_modes": [
+        "ggF",
+        "VBF"
+      ],
+      "scaling": "sigma_prod(H_a) = u_a^2 * sigma_prod_SM_HXSWG(M_a) via log-linear interpolation within [130, 3000] GeV."
+    },
+    "cubic_couplings_and_partial_widths": {
+      "cubic_tensor": "g_abc = d^3 V / d y_a d y_b d y_c from tools.prepare_candidate_b_test.cubic_tensor_slice.",
+      "symmetric_hh_partial_width": "Gamma(H_a -> h0 h0) = g_{a00}^2 * sqrt(max(0, 1 - 4*M_h0^2 / M_a^2)) / (32 * pi * M_a) for M_a > 2*M_h0 (identical-boson symmetry factor 1/2).",
+      "asymmetric_hy_partial_width": "Gamma(H_a -> H_b h0) = g_{ab0}^2 * sqrt(max(0, (1 - (M_b + M_h0)^2/M_a^2) * (1 - (M_b - M_h0)^2/M_a^2))) / (16 * pi * M_a) for a > b >= 1 and M_a > M_b + M_h0 (distinct-boson symmetry factor 1).",
+      "heavy_heavy_partial_width": "Gamma(H_a -> H_b H_c) = S_{bc} * g_{abc}^2 * lambda^{1/2}(1, M_b^2/M_a^2, M_c^2/M_a^2) / (16 * pi * M_a) with S_{bb} = 1/2 and S_{bc} = 1 for 1 <= b < c < a.",
+      "scalar_width_sum_rule": "sum_{b=0}^{a-1} sum_{c=b}^{a-1} Gamma(H_a -> y_b y_c) == two_scalar_width(a) to < 1e-12 relative error.",
+      "total_width": "Gamma_tot(H_a) = u_a^2 * Gamma_SM_1loop(M_a) + Gamma_scalar(H_a)."
+    },
+    "h0_onshell_branching_ratios_125p20_GeV": {
+      "note": "Universal Higgs-component mixing factor u_0^2 = kappa^2 cancels identically in all on-shell h0 SM decay branching fractions because M_h0 < 2*m5 forbids invisible/exotic scalar decays.",
+      "BR_bb": 0.5792,
+      "BR_WW": 0.2170,
+      "BR_tautau": 0.0624,
+      "BR_ZZ": 0.0267,
+      "BR_gammagamma": 0.00227
+    }
+  },
+  "target_external_records": [
+    {
+      "record_id": "ins2726938",
+      "catalog_ref": "PART-011-RES-ATLAS",
+      "arxiv": "2311.15956",
+      "doi": "10.1103/PhysRevLett.132.231801",
+      "title": "ATLAS Run-2 combination of searches for spin-0 resonant Higgs boson pair production (Phys. Rev. Lett. 132, 231801, HEPData ins2726938)",
+      "expected_local_glob": "*ins2726938*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins2726938/1/zip",
+      "channel_class": "symmetric_X_to_HH_combination",
+      "observable": "sigma(pp -> X -> HH) [fb or pb]"
+    },
+    {
+      "record_id": "ins2943676",
+      "catalog_ref": "PART-012",
+      "arxiv": "2507.03495",
+      "doi": "10.1016/j.physletb.2026.140280",
+      "title": "ATLAS Run 2+3 (308 fb^-1) HH -> b bbar gamma gamma resonant and non-resonant search (Phys. Lett. B 2026, HEPData ins2943676)",
+      "expected_local_glob": "*ins2943676*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins2943676/1/zip",
+      "channel_class": "symmetric_X_to_HH_bbyy",
+      "observable": "sigma(pp -> X -> HH) or sigma * BR(HH -> bbyy)"
+    },
+    {
+      "record_id": "ins3139023",
+      "catalog_ref": "PART-012-CMS",
+      "arxiv": "2604.02127",
+      "doi": "10.1007/JHEP08(2026)019",
+      "title": "CMS Run 3 (13.6 TeV) HH -> b bbar WW search (JHEP 08 (2026) 019, HEPData ins3139023)",
+      "expected_local_glob": "*ins3139023*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3139023/1/zip",
+      "channel_class": "symmetric_X_to_HH_bbWW",
+      "observable": "sigma(pp -> X -> HH) or sigma * BR(HH -> bbWW)"
+    },
+    {
+      "record_id": "ins3122096",
+      "catalog_ref": "PART-016",
+      "arxiv": "2602.18223",
+      "doi": "10.1103/1b65-rblz",
+      "title": "CMS X -> HY / HH -> b bbar ZZ resonant search (Phys. Rev. 2026, HEPData ins3122096)",
+      "expected_local_glob": "*ins3122096*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3122096/1/zip",
+      "channel_class": "asymmetric_and_symmetric_X_to_HY_HH_bbZZ",
+      "observable": "sigma(pp -> X -> HY -> bbZZ)"
+    },
+    {
+      "record_id": "ins2961026",
+      "catalog_ref": "PART-019",
+      "arxiv": "2508.11494",
+      "doi": "10.1007/JHEP12(2025)178",
+      "title": "CMS asymmetric X -> Y H -> b bbar gamma gamma search (JHEP 12 (2025) 178, HEPData ins2961026)",
+      "expected_local_glob": "*ins2961026*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins2961026/1/zip",
+      "channel_class": "asymmetric_X_to_YH_bbyy",
+      "observable": "sigma(pp -> X -> YH -> bbyy)"
+    },
+    {
+      "record_id": "ins3062988",
+      "catalog_ref": "PART-019-ATLAS",
+      "arxiv": "2510.02857",
+      "doi": "10.1016/j.physletb.2026.140425",
+      "title": "ATLAS Run 2+3 X -> S H -> b bbar gamma gamma search (Phys. Lett. B 2026, HEPData ins3062988)",
+      "expected_local_glob": "*ins3062988*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3062988/1/zip",
+      "channel_class": "asymmetric_X_to_SH_bbyy",
+      "observable": "sigma(pp -> X -> SH) or sigma * BR(X -> SH -> bbyy)"
+    },
+    {
+      "record_id": "ins3151125",
+      "catalog_ref": "PART-020",
+      "arxiv": "2605.02848",
+      "doi": null,
+      "title": "CMS asymmetric X -> Y H -> b bbar b bbar search (arXiv:2605.02848, HEPData ins3151125)",
+      "expected_local_glob": "*ins3151125*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3151125/1/zip",
+      "channel_class": "asymmetric_X_to_YH_bbbb",
+      "observable": "sigma(pp -> X -> YH -> bbbb)"
+    },
+    {
+      "record_id": "ins3113709",
+      "catalog_ref": "PART-015",
+      "arxiv": "2602.00273",
+      "doi": "10.1007/JHEP08(2026)050",
+      "title": "CMS boosted heavy scalar X -> H Y -> b bbar 4q search (JHEP 08 (2026) 050, HEPData ins3113709)",
+      "expected_local_glob": "*ins3113709*.zip",
+      "direct_hepdata_zip_url": "https://www.hepdata.net/download/submission/ins3113709/1/zip",
+      "channel_class": "asymmetric_boosted_X_to_HY_bb4q",
+      "observable": "sigma(pp -> X -> HY -> bb4q)"
+    }
+  ],
+  "statistical_evaluation_rules": {
+    "tier_1_histfactory_pyhf_workspace": {
+      "trigger": "Archive provides a valid HistFactory / pyhf JSON workspace for spin-0 resonant X -> HH or X -> HY.",
+      "evaluation": "Evaluate exact binned Poisson x auxiliary-constraint profile log-likelihood ratio q(mu4) with 1-dof 95% CL threshold 3.841458820694124."
+    },
+    "tier_2_tabulated_delta_nll_scan": {
+      "trigger": "Archive provides a tabulated 1D/2D -2 Delta ln L scan as a function of sigma(X -> HH/HY) at tabulated (M_X) or (M_X, M_Y).",
+      "evaluation": "Evaluate piecewise linear/bilinear interpolated -2 Delta ln L at each open KK state within narrow-width validity, taking max_a q_a(mu4) across resolved individual resonances (never summing separate narrow-mass likelihood scans as independent experiments)."
+    },
+    "tier_3_upper_limit_envelope_with_nwa_gate": {
+      "trigger": "Archive provides 1D narrow-width-approximation (NWA) 95% CL upper limits vs M_X, or 2D NWA upper limits vs (M_X, M_Y), or 2D width-dependent limits vs (M_X, Gamma_X).",
+      "nwa_relative_width_ceiling": 0.02,
+      "evaluation": "For 1D/2D NWA tables without a Gamma_X axis, a KK mode H_a (and daughter H_b in X -> HY) is eligible ONLY while Gamma_tot(H_a) / M_a <= 0.02 (2% detector mass-resolution NWA gate). Evaluate each eligible individual state H_a against the conservative bracketing interval max(limit_lo, limit_hi) (1D) or 4-corner local-box max (2D M_X, M_Y or M_X, Gamma_X). Never sum cross sections of widely separated KK states against a single-mass NWA limit, and never combine separate experiments."
+    }
+  },
+  "synthetic_verification_gate": {
+    "required_before_real_archive_ingestion": true,
+    "checks": [
+      "Verify exact scalar cascade width sum rule: sum_{0 <= b <= c < a} Gamma(H_a -> y_b y_c) == two_scalar_width(a) to < 1e-12 relative error across all 12 grid points and all open KK levels.",
+      "Verify SM limit invariant: at mu4 -> 0 (kappa -> 1), all resonant sigma(H_a) * BR(H_a -> h0 h0) and sigma(H_a) * BR(H_a -> H_b h0) vanish monotonically to 0.",
+      "Execute synthetic 1D NWA resonant X -> HH and 2D (M_X, M_Y) asymmetric X -> HY Tier-2/Tier-3 verification gates, confirming NWA gate blocking when Gamma_tot / M_a > 0.02 and exact 95% CL root recovery to < 1e-5.",
+      "Verify SEALED_candidate_b_outcome_values_2026-12-25.md binary SHA-256 matches e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3 without reading its contents."
+    ]
+  },
+  "forbidden": [
+    "Modifying this preregistration after freezing its SHA-256 digest.",
+    "Bypassing Cloudflare or scraping hepdata.net via unofficial mirrors or automated browsers.",
+    "Opening SEALED_candidate_b_outcome_values_2026-12-25.md.",
+    "Applying NWA-only resonant upper-limit curves to broad KK modes with Gamma_tot(H_a) / M_a > 0.02.",
+    "Summing widely separated KK mode cross sections against a single-mass narrow-resonance limit or claiming confirmation of Candidate B (candidate_confirmed must remain false)."
+  ]
+}

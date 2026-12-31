@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-31T22:03:25.990688+00:00",
+  "study_id": "gaia-dr4-long-period-triples-and-cassini-2026-consistency",
+  "evidence_class": "astrometric_hierarchical_triple_forward_model_and_solar_system_consistency_audit",
+  "candidate_confirmed": false,
+  "provenance": {
+    "parent_dr4_mixture_result_path": "results/real_data_followup/gaia_dr4_wide_binary_mixture_test_2026-12-25.json",
+    "parent_dr4_mixture_result_sha256": "24d41f217d53c06d4c0ba9f374ba2933e16c2cefab2356e1648b94621c4c7556",
+    "cassini_reference": "Desmond et al. (2026), PRD, doi:10.1103/r7n8-kw38, arXiv:2602.17884 (EXO-030)",
+    "multiplicity_prior_reference": "Tokovinin (2014, AJ 147, 87) & Raghavan et al. (2010, ApJS 190, 1)"
+  },
+  "observed_dr4_benchmarks": {
+    "high_control_gamma_hat": 0.975213977117979,
+    "mid_transition_gamma_hat": 0.9972657973920789,
+    "low_test_gamma_hat_ruwe125": 1.0981819292211707,
+    "low_test_sigma_stat": 0.0210566954491365,
+    "low_test_gamma_hat_ruwe115": 1.0877537812994413,
+    "observed_ruwe125_minus_ruwe115_drop": 0.010428147921729414
+  },
+  "calibrated_newtonian_simulation_kernel": {
+    "mu_wb": -0.6483692295949273,
+    "sigma_wb": 0.5233354095221182,
+    "pm_noise_mas_yr": 0.016,
+    "dr4_window_yr": 5.5
+  },
+  "mardling_aarseth_and_dr4_window_scan": [
+    {
+      "per_star_inner_companion_prob": 0.0,
+      "intrinsic_pair_subsystem_prob": 0.0,
+      "high_control_surviving_hidden_pair_frac": 0.0,
+      "mid_transition_surviving_hidden_pair_frac": 0.0,
+      "low_test_surviving_hidden_pair_frac": 0.0,
+      "low_test_median_hidden_period_yr": 0.0,
+      "low_test_period_p16_p84_yr": [
+        0.0,
+        0.0
+      ],
+      "mle_fitted_far_tail_ftriple_low": 0.02292385834929851,
+      "mle_fitted_far_tail_ftriple_mid": 0.01671636098520783,
+      "mle_fitted_far_tail_ftriple_hi": 0.01797373503425135,
+      "predicted_calibrated_gamma_mid": 0.9986601348125338,
+      "predicted_calibrated_gamma_low_ruwe125": 1.005141859252792,
+      "predicted_calibrated_gamma_low_ruwe115": 0.9994478661038285,
+      "predicted_ruwe125_minus_ruwe115_drop": 0.005693993148963572
+    },
+    {
+      "per_star_inner_companion_prob": 0.12,
+      "intrinsic_pair_subsystem_prob": 0.22560000000000002,
+      "high_control_surviving_hidden_pair_frac": 0.015123046606479996,
+      "mid_transition_surviving_hidden_pair_frac": 0.0625320826916795,
+      "low_test_surviving_hidden_pair_frac": 0.08979419227516211,
+      "low_test_median_hidden_period_yr": 281.3847283116618,
+      "low_test_period_p16_p84_yr": [
+        101.62902578441725,
+        811.405694552103
+      ],
+      "mle_fitted_far_tail_ftriple_low": 0.12894788687299397,
+      "mle_fitted_far_tail_ftriple_mid": 0.03559823542457029,
+      "mle_fitted_far_tail_ftriple_hi": 0.018550518808267854,
+      "predicted_calibrated_gamma_mid": 1.0213199214222894,
+      "predicted_calibrated_gamma_low_ruwe125": 1.0550031516539409,
+      "predicted_calibrated_gamma_low_ruwe115": 1.060092021799784,
+      "predicted_ruwe125_minus_ruwe115_drop": -0.0050888701458431385
+    },
+    {
+      "per_star_inner_companion_prob": 0.22,
+      "intrinsic_pair_subsystem_prob": 0.39159999999999995,
+      "high_control_surviving_hidden_pair_frac": 0.02909277820611668,
+      "mid_transition_surviving_hidden_pair_frac": 0.11722141823444283,
+      "low_test_surviving_hidden_pair_frac": 0.17615687119538867,
+      "low_test_median_hidden_period_yr": 294.2461376874634,
+      "low_test_period_p16_p84_yr": [
+        107.47651745690055,
+        806.7483441117092
+      ],
+      "mle_fitted_far_tail_ftriple_low": 0.25136664840132317,
+      "mle_fitted_far_tail_ftriple_mid": 0.04187736399229102,
+      "mle_fitted_far_tail_ftriple_hi": 0.022843702581591255,
+      "predicted_calibrated_gamma_mid": 1.0605470250220626,
+      "predicted_calibrated_gamma_low_ruwe125": 1.1186282999989232,
+      "predicted_calibrated_gamma_low_ruwe115": 1.1151255799309316,
+      "predicted_ruwe125_minus_ruwe115_drop": 0.0035027200679915715
+    },
+    {
+      "per_star_inner_companion_prob": 0.32,
+      "intrinsic_pair_subsystem_prob": 0.5376000000000001,
+      "high_control_surviving_hidden_pair_frac": 0.04736413359711393,
+      "mid_transition_surviving_hidden_pair_frac": 0.18662952646239556,
+      "low_test_surviving_hidden_pair_frac": 0.2650760849145219,
+      "low_test_median_hidden_period_yr": 300.3622043837795,
+      "low_test_period_p16_p84_yr": [
+        109.07787751155558,
+        801.1319982604012
+      ],
+      "mle_fitted_far_tail_ftriple_low": 0.36635289267363175,
+      "mle_fitted_far_tail_ftriple_mid": 0.07906338359521863,
+      "mle_fitted_far_tail_ftriple_hi": 0.020595786853246256,
+      "predicted_calibrated_gamma_mid": 1.0871261354947406,
+      "predicted_calibrated_gamma_low_ruwe125": 1.1600982446032355,
+      "predicted_calibrated_gamma_low_ruwe115": 1.1525874781237884,
+      "predicted_ruwe125_minus_ruwe115_drop": 0.007510766479447151
+    },
+    {
+      "per_star_inner_companion_prob": 0.42,
+      "intrinsic_pair_subsystem_prob": 0.6636,
+      "high_control_surviving_hidden_pair_frac": 0.06485771012574454,
+      "mid_transition_surviving_hidden_pair_frac": 0.26325799136859046,
+      "low_test_surviving_hidden_pair_frac": 0.3655007830561563,
+      "low_test_median_hidden_period_yr": 292.43904733418617,
+      "low_test_period_p16_p84_yr": [
+        107.16316060611676,
+        774.5907437458928
+      ],
+      "mle_fitted_far_tail_ftriple_low": 0.41586381899044045,
+      "mle_fitted_far_tail_ftriple_mid": 0.10833934317088226,
+      "mle_fitted_far_tail_ftriple_hi": 0.022245106269778096,
+      "predicted_calibrated_gamma_mid": 1.1090971360475579,
+      "predicted_calibrated_gamma_low_ruwe125": 1.274111317290247,
+      "predicted_calibrated_gamma_low_ruwe115": 1.272010915657717,
+      "predicted_ruwe125_minus_ruwe115_drop": 0.0021004016325298913
+    },
+    {
+      "per_star_inner_companion_prob": 0.52,
+      "intrinsic_pair_subsystem_prob": 0.7696000000000001,
+      "high_control_surviving_hidden_pair_frac": 0.08160158331430312,
+      "mid_transition_surviving_hidden_pair_frac": 0.34142992017852547,
+      "low_test_surviving_hidden_pair_frac": 0.4752412735636331,
+      "low_test_median_hidden_period_yr": 292.95683643636113,
+      "low_test_period_p16_p84_yr": [
+        105.50226797207308,
+        794.1221744716782
+      ],
+      "mle_fitted_far_tail_ftriple_low": 0.41586381899044045,
+      "mle_fitted_far_tail_ftriple_mid": 0.13959085867886284,
+      "mle_fitted_far_tail_ftriple_hi": 0.02288457896647341,
+      "predicted_calibrated_gamma_mid": 1.168300765876786,
+      "predicted_calibrated_gamma_low_ruwe125": 1.4946307914018977,
+      "predicted_calibrated_gamma_low_ruwe115": 1.4902586082146894,
+      "predicted_ruwe125_minus_ruwe115_drop": 0.004372183187208334
+    }
+  ],
+  "joint_hypothesis_comparison": {
+    "H0_pure_newtonian_zero_hidden_triples_or_pm_floor": {
+      "chi2_dr4_mid_low": 21.805875958048457
+    },
+    "H1_newtonian_plus_long_period_triples_and_dr4_pm_floor": {
+      "tokovinin_prior_per_star_f": 0.28,
+      "best_fit_per_star_f": 0.125,
+      "implied_surviving_post_nss_hidden_pair_frac_in_low_gN": 0.09411232622117344,
+      "predicted_mid_transition_gamma": 1.023281276602278,
+      "predicted_low_test_gamma": 1.05818440907119,
+      "fraction_of_observed_boost_explained_at_tokovinin_prior": 1.4616769898484119,
+      "fraction_of_observed_boost_explained_at_best_fit": 0.5926183110551863,
+      "chi2_dr4_mid_low": 9.46712076884994,
+      "chi2_joint_with_tokovinin_prior_and_cassini": 14.370181993339736
+    },
+    "H2_smooth_unscreened_efe_gravity_without_hidden_triples": {
+      "joint_compromise_gamma_efe": 1.0186724841690467,
+      "chi2_joint_dr4_plus_cassini_de440": 17.60637112489953,
+      "gaussian_tension_sigma_dr4_vs_cassini": 4.195994652629997,
+      "delta_chi2_smooth_efe_minus_newtonian_triples": 3.236189131559792
+    }
+  }
+}

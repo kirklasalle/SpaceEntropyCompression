@@ -1,9 +1,9 @@
 {
   "preserved_records_verified": 47,
   "derived_extracts_verified": 2,
-  "original_source_hashes_verified": 47,
-  "graph_nodes": 91,
-  "graph_edges": 108,
+  "original_source_hashes_verified": 0,
+  "graph_nodes": 124,
+  "graph_edges": 148,
   "recovery_claims": 10,
   "historical_nodes_preserved": 81,
   "arithmetic_checks": {
@@ -14,5 +14,5 @@
     "historical_table_radius_m": 2.95e-45,
     "interpretation": "Normalization identity and historical table error, not new physics"
   },
-  "verification_script_sha256": "19d69fa688c9c9c64983c449ab32dbed1990541320ef2a0f07624abd4fc0365c"
+  "verification_script_sha256": "7cecfc2678bfd54d0201e74f6f244e261e17b6de6294e09de754791587984d9e"
 }
