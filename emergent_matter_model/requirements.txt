@@ -1,6 +1,6 @@
 # Core
 astropy>=6.1,<8
-fastapi>=0.143,<0.144
+fastapi>=0.143,<0.163
 Flask>=3.0,<4
 flask-cors>=6.0,<7
 jsonschema>=4.23,<5
