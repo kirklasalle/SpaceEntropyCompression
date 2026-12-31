@@ -113,23 +113,36 @@ theory-only one-loop/interference code, and upgraded full-covariance baselines
 `Euclid DR1 ECLIPSE`) are prepared. Remaining PI gates before any new fit:
 
 1. **Candidate A Option 3:** **Path 1A** Amendments 2 (`5d86a74d…b0f5`) and 3
-   (`b3d0223c…026c`) executed on GTX 1050 Ti + CPU
-   ([artifact](results/candidate_a_option3_amendment3_full_validation_2026-12-25.json),
-   `062a02bb…adc6`): **`all_model_only_gates_passed: true`** (V1 `240/240` at
-   `6.004e-4`, V2 `true`, V3 `120/120` at `1.212e-3` with `DDO154` at `1.046e-4`,
-   V3b `50/50` at `1.050e-15`, V4 `20/20` model-only, V5 `12/12` variants complete;
-   `observed_velocities_parsed: false`). Ready for explicit PI decision on
-   **Action 1B** (first frozen observational SPARC Option-3 fit; currently
-   `fit_authorized: false`). **Path 1B** MGE prototype (`10/10` non-negative,
-   `3.64e-16` projection) and v2 draft await 2026 tabular releases (`GAL-001`,
-   `GAL-002`, `GAL-004`).
-2. **Candidate B:** **v2-A** (`de76803f…5383`) is complete (`0` uncovered,
-   `2/12` tighter than ATLAS rate bounds; bounds only, never confirmation).
-   **v2-B** awaits manual browser download of the 5 `hepdata.net` records
-   (`ins3161000`, `ins3183548`, `ins2942928`, `ins3124422`, `156805`) and
-   HEPData posting for `HIGP-2025-16` / `HIGP-2025-20` before opening
-   `SEALED_candidate_b_outcome_values_2026-12-25.md`.
-3. **Candidate A Gaia DR4 wide binaries:** Confirm distance/RUWE/NSS cuts and
-   mass–luminosity relation to freeze
-   `research/preregistrations/gaia_wide_binary_dr4_v1_draft.json` prior to
-   querying real DR4 wide-binary kinematics.
+   (`b3d0223c…026c`) passed all model-only gates
+   ([validation artifact](results/candidate_a_option3_amendment3_full_validation_2026-12-25.json),
+   `062a02bb…adc6`), and **Action 1B** executed the first frozen observational
+   SPARC fit on CUDA `float64` + exact TRF polish
+   ([fit artifact](results/candidate_a_option3_sparc_fit_2026-12-25.json),
+   `1aaa2ac3…2fe6`): **`outcome: rejected`** (`low T1/T2 ΔQ_cons = 307.78 / 300.13`,
+   `high T1/T2 = 266.84 / 263.53` vs `45.31`; secondary 6-CO sample also
+   `rejected` at `254.65–345.78` vs `32.91`). Rejection applies only to this
+   Option-3 operationalization and literature-constrained 3-D source family.
+   **Path 1B** MGE prototype (`10/10` non-negative, `3.64e-16` projection) and
+   v2 draft await 2026 tabular releases (`GAL-001`, `GAL-002`, `GAL-004`).
+2. **Candidate B:** **v2-A** (`de76803f…5383`), **v2-A-box** (`792f812e…2807`
+   + Amendment 1 `b29aceb8…7d21`, exact 6-flavor quark-box amplitudes), and
+   **v2-B** (`9082c073…8402`, live external HEPData evaluation completed
+   `2026-12-31` in [candidate_b_v2b_external_hepdata_test_2026-12-31.json](results/candidate_b_v2b_external_hepdata_test_2026-12-31.json),
+   `d5822a5c…c16e`; [report](docs/engineering/CANDIDATE_B_V2B_RESULTS_2026-12-31.md))
+   are complete (`bounds only, never confirmation`): `ins3161000` confirmed still
+   at `v1`, joint ATLAS+CMS `HH` `ins3124422` sets `κ_lo = 0.86712` across all
+   `12/12` points, CMS off-shell `ZZ+WW` `ins3183548` sets `κ_lo = 0.80076`,
+   ATLAS NSBI `156805` sets `κ_lo = 0.68886`, and CMS heavy `H -> ttbar`
+   `ins2942928` excludes `μ4 >= 357.00 GeV` (Tier 2) / `374.95 GeV` (Tier 3) at
+   `(R^-1=1000, m5=300)`. Next if pursued: mass-resolved resonant `X -> HH`
+   tables for the `m5 = 300 GeV` cascade corridor (`153.9–177.1 fb` diagnostic)
+   and future HEPData postings for `HIGP-2025-16` (`PART-001`) / `HIGP-2025-20`
+   (`PART-008`) under a new `v3` preregistration.
+3. **Candidate A Gaia DR4 wide binaries:** Frozen protocol
+   [gaia_wide_binary_dr4_v1.json](research/preregistrations/gaia_wide_binary_dr4_v1.json)
+   (`e8857868…cdba`) executed live across `39,432` sources
+   ([artifact](results/real_data_followup/gaia_dr4_wide_binary_mixture_test_2026-12-25.json),
+   `24d41f21…7556`): `6,826` NSS inner multiples vetoed, high-$g_N$ control
+   passed (`0.9752 ± 0.0097`), low-$g_N$ `γ_hat = 1.0982 ± 0.0211` (`ΔBIC +16.80`
+   vs naive `1.1997`). Next: hierarchical long-period triple modeling ($P > 20$ yr)
+   to test tension with the 2026 Cassini/DE440 `≤ 2%` quadrupole bound.
