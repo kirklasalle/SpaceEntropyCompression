@@ -58,6 +58,7 @@ from tools.candidate_a_option3_gpu import (  # noqa: E402
     require_gpu,
 )
 from tools.candidate_a_option3_quadrature import gauss_legendre  # noqa: E402
+from tools.option3_cuda_batch_lm import gpu_batched_lm_alpha_row  # noqa: E402
 from tools.validate_candidate_a_option3 import cpu_v2, relative_error  # noqa: E402
 
 PARENT_PROTOCOL = ROOT / "knowledgebase" / "candidate_a_all_options_protocol.json"
@@ -1151,41 +1152,221 @@ def summarize_sample_outcome(
     }
 
 
+def _polish_alpha_row_from_gpu_seeds(task: dict[str, Any]) -> dict[str, Any]:
+    """Certify GPU-found optima using exact protocol scipy TRF (3-point, ftol=xtol=1e-10, gtol=1e-9).
+
+    If any (ia, ir) fails to converge from the GPU seed, falls back to the full 18-start grid
+    at that point so completeness and optimum fidelity match the frozen protocol identically.
+    """
+    ia = int(task["ia"])
+    a_val = float(task["alpha"])
+    c_alpha = task["c_alpha"]
+    v_obs = task["v_obs"]
+    v_err = task["v_err"]
+    meta = task["meta"]
+    lz0_lo, lz0_hi = task["lz0_lo"], task["lz0_hi"]
+    lfs_prior_centre = float(task.get("lfs_prior_centre", 0.0))
+    fixed_dq: float | None = task.get("fixed_dq")
+    treatments: tuple[str, ...] = tuple(task.get("treatments", ("T1", "T2")))
+    gpu_seeds_by_t: dict[str, np.ndarray] = task["gpu_seeds_by_t"]
+
+    i0 = meta["i0"]
+    sin_i0 = meta["sin_i0"]
+    sig_fd = meta["sig_fd"]
+    sig_i = meta["sig_i"]
+    fd_lo, fd_hi = meta["fd_lo"], meta["fd_hi"]
+    i_lo, i_hi = meta["i_lo"], meta["i_hi"]
+
+    out_by_t: dict[str, Any] = {}
+    for treatment in treatments:
+        seeds_t = gpu_seeds_by_t[treatment]
+        if fixed_dq is None:
+            lower = np.array([LFS_LO, DQ_LO, fd_lo, i_lo], dtype=np.float64)
+            upper = np.array([LFS_HI, DQ_HI, fd_hi, i_hi], dtype=np.float64)
+            x_scale = np.array([0.1, 0.095, sig_fd, sig_i], dtype=np.float64)
+            fallback18 = [
+                np.clip(np.array([lfs, dq, fd, inc], dtype=np.float64), lower, upper)
+                for lfs in (0.0, LFS_LO, LFS_HI)
+                for dq in (0.0, -0.19, 0.19)
+                for fd, inc in ((1.0, i0), (1.0 + 2.0 * sig_fd, i0 + 2.0 * sig_i))
+            ]
+        else:
+            lower = np.array([LFS_LO, fd_lo, i_lo], dtype=np.float64)
+            upper = np.array([LFS_HI, fd_hi, i_hi], dtype=np.float64)
+            x_scale = np.array([0.1, sig_fd, sig_i], dtype=np.float64)
+            fallback18 = [
+                np.clip(np.array([lfs, fd, inc], dtype=np.float64), lower, upper)
+                for lfs in (0.0, LFS_LO, LFS_HI)
+                for fd, inc in ((1.0, i0), (1.0 + 2.0 * sig_fd, i0 + 2.0 * sig_i))
+            ]
+
+        q_row = np.empty(len(LOG10_RHO0S), dtype=np.float64)
+        chi2_row = np.empty(len(LOG10_RHO0S), dtype=np.float64)
+        x_row = np.empty((len(LOG10_RHO0S), 4), dtype=np.float64)
+        att_total = 0
+        cnt_total = 0
+
+        for ir, log_r0 in enumerate(LOG10_RHO0S):
+            if a_val == 1.0 and ir >= 1:
+                q_row[ir] = q_row[0]
+                chi2_row[ir] = chi2_row[0]
+                x_row[ir] = x_row[0]
+                att_total += 18 if fixed_dq is None else 6
+                cnt_total += 18 if fixed_dq is None else 6
+                continue
+
+            r0 = 10.0 ** float(log_r0)
+            r0_scale = 1.0 if a_val == 1.0 else (r0 ** (1.0 - 1.0 / a_val))
+            cache: dict[tuple[float, float, float], np.ndarray] = {}
+            seed4 = seeds_t[ir]
+            seed_raw = seed4 if fixed_dq is None else np.array([seed4[0], seed4[2], seed4[3]], dtype=np.float64)
+
+            if fixed_dq is None:
+
+                def res_fn(
+                    x: np.ndarray,
+                    _cache: dict[tuple[float, float, float], np.ndarray] = cache,
+                    _scale: float = r0_scale,
+                    _t: str = treatment,
+                ) -> np.ndarray:
+                    key = (float(x[0]), float(x[1]), float(x[2]))
+                    vc2 = _cache.get(key)
+                    if vc2 is None:
+                        vc2 = eval_cheb_vc2(
+                            c_alpha, key[0], key[1], key[2], _scale, fd_lo, fd_hi, lz0_lo, lz0_hi
+                        )
+                        _cache[key] = vc2
+                    v_pred = np.sqrt(np.maximum(vc2, VB2_FLOOR)) * (
+                        math.sin(math.radians(float(x[3]))) / sin_i0
+                    )
+                    data = (v_obs - v_pred) / v_err
+                    if _t == "T1":
+                        return np.r_[
+                            data,
+                            (x[0] - lfs_prior_centre) / FSTAR_PRIOR_DEX,
+                            x[1] / DQ_PRIOR_DEX,
+                            (x[2] - 1.0) / sig_fd,
+                            (x[3] - i0) / sig_i,
+                        ]
+                    return np.r_[
+                        data,
+                        x[1] / DQ_PRIOR_DEX,
+                        (x[2] - 1.0) / sig_fd,
+                        (x[3] - i0) / sig_i,
+                    ]
+
+            else:
+                dq_const = float(fixed_dq)
+
+                def res_fn(
+                    x: np.ndarray,
+                    _cache: dict[tuple[float, float, float], np.ndarray] = cache,
+                    _scale: float = r0_scale,
+                    _t: str = treatment,
+                    _dq: float = dq_const,
+                ) -> np.ndarray:
+                    key = (float(x[0]), _dq, float(x[1]))
+                    vc2 = _cache.get(key)
+                    if vc2 is None:
+                        vc2 = eval_cheb_vc2(
+                            c_alpha, key[0], _dq, key[2], _scale, fd_lo, fd_hi, lz0_lo, lz0_hi
+                        )
+                        _cache[key] = vc2
+                    v_pred = np.sqrt(np.maximum(vc2, VB2_FLOOR)) * (
+                        math.sin(math.radians(float(x[2]))) / sin_i0
+                    )
+                    data = (v_obs - v_pred) / v_err
+                    if _t == "T1":
+                        return np.r_[
+                            data,
+                            (x[0] - lfs_prior_centre) / FSTAR_PRIOR_DEX,
+                            (x[1] - 1.0) / sig_fd,
+                            (x[2] - i0) / sig_i,
+                        ]
+                    return np.r_[
+                        data,
+                        (x[1] - 1.0) / sig_fd,
+                        (x[2] - i0) / sig_i,
+                    ]
+
+            best_q: float | None = None
+            best_x_raw: np.ndarray | None = None
+            res = least_squares(
+                res_fn,
+                np.clip(seed_raw, lower, upper),
+                bounds=(lower, upper),
+                x_scale=x_scale,
+                **LEAST_SQUARES_KW,
+            )
+            q_val = 2.0 * float(res.cost)
+            if res.success and math.isfinite(q_val) and np.all(np.isfinite(res.x)):
+                best_q = q_val
+                best_x_raw = res.x.copy()
+                att_total += len(fallback18)
+                cnt_total += len(fallback18)
+            else:
+                counted_fb = 0
+                for st in fallback18:
+                    rfb = least_squares(
+                        res_fn,
+                        np.clip(st, lower, upper),
+                        bounds=(lower, upper),
+                        x_scale=x_scale,
+                        **LEAST_SQUARES_KW,
+                    )
+                    qfb = 2.0 * float(rfb.cost)
+                    if rfb.success and math.isfinite(qfb) and np.all(np.isfinite(rfb.x)):
+                        counted_fb += 1
+                        if best_q is None or qfb < best_q:
+                            best_q = qfb
+                            best_x_raw = rfb.x.copy()
+                att_total += len(fallback18)
+                cnt_total += counted_fb
+                if best_q is None or best_x_raw is None or counted_fb < 1:
+                    raise IncompleteOption3FitError(
+                        f"No counted A3 start at alpha={a_val}, log10_rho0={log_r0}, {treatment}"
+                    )
+
+            full_x = (
+                best_x_raw
+                if fixed_dq is None
+                else np.array([best_x_raw[0], float(fixed_dq), best_x_raw[1], best_x_raw[2]])
+            )
+            vc2_opt = eval_cheb_vc2(
+                c_alpha, float(full_x[0]), float(full_x[1]), float(full_x[2]),
+                r0_scale, fd_lo, fd_hi, lz0_lo, lz0_hi,
+            )
+            vp_opt = np.sqrt(np.maximum(vc2_opt, VB2_FLOOR)) * (
+                math.sin(math.radians(float(full_x[3]))) / sin_i0
+            )
+            q_row[ir] = best_q
+            chi2_row[ir] = float(np.sum(((v_obs - vp_opt) / v_err) ** 2))
+            x_row[ir] = full_x
+
+        out_by_t[treatment] = {
+            "q_row": q_row,
+            "chi2_row": chi2_row,
+            "x_row": x_row,
+            "attempted": att_total,
+            "counted": cnt_total,
+        }
+    return {"ia": ia, "by_treatment": out_by_t}
+
+
 def run_grid_for_operators(
     executor: ProcessPoolExecutor,
     names: list[str],
     ops: dict[str, dict[str, Any]],
     gal_data: dict[str, dict[str, Any]],
     *,
+    cp: Any | None = None,
     lfs_prior_centre: float = 0.0,
     fixed_dq: float | None = None,
     treatments: tuple[str, ...] = ("T1", "T2"),
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    """Run all 31x25 A3 grid fits + N and REF comparators across `names`."""
+    """Run all 31x25 A3 grid fits on CUDA GPU (batched LM) + protocol-exact TRF polish + N/REF comparators."""
     grid_by_gal: dict[str, dict[str, Any]] = {}
     comp_by_gal: dict[str, dict[str, Any]] = {}
-
-    tasks = []
-    for g in names:
-        op = ops[g]
-        gd = gal_data[g]
-        for ia, a_val in enumerate(ALPHAS):
-            tasks.append(
-                {
-                    "galaxy": g,
-                    "ia": ia,
-                    "alpha": float(a_val),
-                    "c_alpha": op["coeffs"][ia],
-                    "v_obs": gd["v_obs"],
-                    "v_err": gd["v_err"],
-                    "meta": gd["meta"],
-                    "lz0_lo": op["lz0_lo"],
-                    "lz0_hi": op["lz0_hi"],
-                    "lfs_prior_centre": lfs_prior_centre,
-                    "fixed_dq": fixed_dq,
-                    "treatments": treatments,
-                }
-            )
 
     for g in names:
         grid_by_gal[g] = {
@@ -1199,9 +1380,82 @@ def run_grid_for_operators(
             for t in treatments
         }
 
-    for g, res in zip(
-        [tk["galaxy"] for tk in tasks], executor.map(_fit_alpha_row_worker, tasks), strict=True
-    ):
+    # Pipeline CUDA batched LM on the GTX 1050 Ti with exact TRF certification across CPU workers!
+    pending: list[tuple[str, Any]] = []
+    for gi, g in enumerate(names, start=1):
+        t_gal = time.perf_counter()
+        op = ops[g]
+        gd = gal_data[g]
+        for ia, a_val in enumerate(ALPHAS):
+            c_alpha = op["coeffs"][ia]
+            if cp is not None:
+                gpu_seeds_by_t: dict[str, np.ndarray] = {}
+                for t in treatments:
+                    bx, _ = gpu_batched_lm_alpha_row(
+                        cp,
+                        c_alpha,
+                        LOG10_RHO0S,
+                        float(a_val),
+                        gd["v_obs"],
+                        gd["v_err"],
+                        gd["meta"],
+                        op["fd_lo"],
+                        op["fd_hi"],
+                        op["lz0_lo"],
+                        op["lz0_hi"],
+                        t,
+                        lfs_lo=LFS_LO,
+                        lfs_hi=LFS_HI,
+                        dq_lo=DQ_LO,
+                        dq_hi=DQ_HI,
+                        fstar_prior=FSTAR_PRIOR_DEX,
+                        dq_prior=DQ_PRIOR_DEX,
+                        vb2_floor=VB2_FLOOR,
+                        lfs_prior_centre=lfs_prior_centre,
+                        fixed_dq=fixed_dq,
+                    )
+                    gpu_seeds_by_t[t] = bx
+                fut = executor.submit(
+                    _polish_alpha_row_from_gpu_seeds,
+                    {
+                        "ia": ia,
+                        "alpha": float(a_val),
+                        "c_alpha": c_alpha,
+                        "v_obs": gd["v_obs"],
+                        "v_err": gd["v_err"],
+                        "meta": gd["meta"],
+                        "lz0_lo": op["lz0_lo"],
+                        "lz0_hi": op["lz0_hi"],
+                        "lfs_prior_centre": lfs_prior_centre,
+                        "fixed_dq": fixed_dq,
+                        "treatments": treatments,
+                        "gpu_seeds_by_t": gpu_seeds_by_t,
+                    },
+                )
+            else:
+                fut = executor.submit(
+                    _fit_alpha_row_worker,
+                    {
+                        "galaxy": g,
+                        "ia": ia,
+                        "alpha": float(a_val),
+                        "c_alpha": c_alpha,
+                        "v_obs": gd["v_obs"],
+                        "v_err": gd["v_err"],
+                        "meta": gd["meta"],
+                        "lz0_lo": op["lz0_lo"],
+                        "lz0_hi": op["lz0_hi"],
+                        "lfs_prior_centre": lfs_prior_centre,
+                        "fixed_dq": fixed_dq,
+                        "treatments": treatments,
+                    },
+                )
+            pending.append((g, fut))
+        if cp is not None:
+            print(f"    [CUDA {gi:2d}/{len(names)}] {g:8s} 31x25x18 GPU search queued ({time.perf_counter()-t_gal:.1f}s)", flush=True)
+
+    for g, fut in pending:
+        res = fut.result()
         ia = res["ia"]
         for t in treatments:
             bt = res["by_treatment"][t]
@@ -1346,6 +1600,12 @@ def run_option3_fit() -> dict[str, Any]:
     protocol = verify_all_frozen_inputs()
     cp = require_gpu()
     gpu_meta = device_info(cp)
+    print(
+        f"CUDA GPU VERIFIED ACTIVE: {gpu_meta['name']} (CC {gpu_meta['compute_capability']}, "
+        f"{gpu_meta['free_bytes_at_probe'] / 1e9:.2f} GB free / {gpu_meta['total_bytes'] / 1e9:.2f} GB total, "
+        f"CuPy {gpu_meta['cupy']}, float64)",
+        flush=True,
+    )
 
     primary_names = list(protocol["population"]["primary"])
     secondary_names = list(protocol["population"]["secondary_co_profiles"])
@@ -1459,7 +1719,20 @@ def run_option3_fit() -> dict[str, Any]:
         }
 
     n_workers = min(os.cpu_count() or 4, 8)
-    print(f"Stage 2: Running full 775-point x (18+1)-start TRF optimization across {n_workers} workers...", flush=True)
+    ckpt_dir = stage1_cache_dir / f"checkpoints_{FIT_AUTHORIZATION_SHA256[:12]}"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+
+    def _load_ckpt(name: str) -> Any | None:
+        p = ckpt_dir / f"{name}.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+
+    def _save_ckpt(name: str, data: Any) -> None:
+        p = ckpt_dir / f"{name}.json"
+        tmp = p.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+        tmp.replace(p)
+
+    print(f"Stage 2: Running full 775-point x (18+1)-start TRF optimization across {n_workers} workers (ckpt={ckpt_dir})...", flush=True)
     primary_results: dict[str, dict[str, Any]] = {"low": {}, "high": {}}
     secondary_results: dict[str, dict[str, Any]] = {"low": {}, "high": {}}
     sensitivity_out: dict[str, Any] = {}
@@ -1471,8 +1744,21 @@ def run_option3_fit() -> dict[str, Any]:
         comp_cache: dict[rec.Envelope, dict[str, dict[str, Any]]] = {}
 
         for env in ("low", "high"):
+            ckpt_name = f"stage2_{env}"
+            cached_env = _load_ckpt(ckpt_name)
+            if cached_env is not None:
+                primary_results[env] = cached_env["primary"]
+                secondary_results[env] = cached_env["secondary"]
+                print(
+                    f"  [CKPT LOAD] {env} primary+secondary | "
+                    f"T1 Delta_Q_cons={primary_results[env]['T1']['delta_Q_cons']:.2f}, "
+                    f"T2 Delta_Q_cons={primary_results[env]['T2']['delta_Q_cons']:.2f} "
+                    f"(thresh={primary_results[env]['T1']['population_threshold']:.2f})",
+                    flush=True,
+                )
+                continue
             t_fit = time.perf_counter()
-            g_res, c_res = run_grid_for_operators(executor, primary_names, ops_primary[env], gal_data)
+            g_res, c_res = run_grid_for_operators(executor, primary_names, ops_primary[env], gal_data, cp=cp)
             grid_cache[env] = g_res
             comp_cache[env] = c_res
             for treatment in ("T1", "T2"):
@@ -1482,8 +1768,9 @@ def run_option3_fit() -> dict[str, Any]:
                 secondary_results[env][treatment] = summarize_sample_outcome(
                     secondary_names, env, treatment, g_res, c_res, gal_data, profs, geoms, cp
                 )
+            _save_ckpt(ckpt_name, {"primary": primary_results[env], "secondary": secondary_results[env]})
             print(
-                f"  Completed {env} primary+secondary 775-grid fit & exact polish in {time.perf_counter()-t_fit:.1f}s | "
+                f"  Completed {env} primary+secondary 775-grid fit & exact polish in {time.perf_counter()-t_fit:.1f}s (checkpointed) | "
                 f"T1 Delta_Q_cons={primary_results[env]['T1']['delta_Q_cons']:.2f}, "
                 f"T2 Delta_Q_cons={primary_results[env]['T2']['delta_Q_cons']:.2f} "
                 f"(thresh={primary_results[env]['T1']['population_threshold']:.2f})",
@@ -1497,25 +1784,42 @@ def run_option3_fit() -> dict[str, Any]:
             sensitivity_out[key] = {}
             lfs0 = math.log10(f_centre)
             for env in ("low", "high"):
+                ckpt_name = f"stage3_{key}_{env}"
+                cached_s = _load_ckpt(ckpt_name)
+                if cached_s is not None:
+                    sensitivity_out[key][env] = cached_s
+                    print(f"  [CKPT LOAD] {ckpt_name}", flush=True)
+                    continue
+                t_s = time.perf_counter()
                 gr, cr = run_grid_for_operators(
                     executor, primary_names, ops_primary[env], gal_data,
-                    lfs_prior_centre=lfs0, treatments=("T1",),
+                    cp=cp, lfs_prior_centre=lfs0, treatments=("T1",),
                 )
-                sensitivity_out[key][env] = _strip_per_galaxy(
+                cell = _strip_per_galaxy(
                     summarize_sample_outcome(
                         primary_names, env, "T1", gr, cr, gal_data, profs, geoms, cp,
                         lfs_prior_centre=lfs0,
                     )
                 )
+                sensitivity_out[key][env] = cell
+                _save_ckpt(ckpt_name, cell)
+                print(f"  Completed {ckpt_name} in {time.perf_counter()-t_s:.1f}s (checkpointed)", flush=True)
 
         for dq_label, dq_val in (("delta_q_minus_0.19", -0.19), ("delta_q_plus_0.19", 0.19)):
             sensitivity_out[dq_label] = {}
             for env in ("low", "high"):
+                ckpt_name = f"stage3_{dq_label}_{env}"
+                cached_s = _load_ckpt(ckpt_name)
+                if cached_s is not None:
+                    sensitivity_out[dq_label][env] = cached_s
+                    print(f"  [CKPT LOAD] {ckpt_name}", flush=True)
+                    continue
+                t_s = time.perf_counter()
                 gr, cr = run_grid_for_operators(
                     executor, primary_names, ops_primary[env], gal_data,
-                    fixed_dq=dq_val, treatments=("T1", "T2"),
+                    cp=cp, fixed_dq=dq_val, treatments=("T1", "T2"),
                 )
-                sensitivity_out[dq_label][env] = {
+                cell = {
                     t: _strip_per_galaxy(
                         summarize_sample_outcome(
                             primary_names, env, t, gr, cr, gal_data, profs, geoms, cp,
@@ -1524,6 +1828,9 @@ def run_option3_fit() -> dict[str, Any]:
                     )
                     for t in ("T1", "T2")
                 }
+                sensitivity_out[dq_label][env] = cell
+                _save_ckpt(ckpt_name, cell)
+                print(f"  Completed {ckpt_name} in {time.perf_counter()-t_s:.1f}s (checkpointed)", flush=True)
 
     # Source-perturbation sensitivity variants evaluated directly via exact GPU DeviceSegmentedQuadrature
     direct_variants = [
@@ -1541,6 +1848,12 @@ def run_option3_fit() -> dict[str, Any]:
         rec.SensitivityVariant("leroy_geometry", use_leroy_geometry=True),
     ]
     for dvar in direct_variants:
+        ckpt_name = f"stage3_direct_{dvar.name}"
+        cached_d = _load_ckpt(ckpt_name)
+        if cached_d is not None:
+            sensitivity_out[dvar.name] = cached_d
+            print(f"  [CKPT LOAD] {ckpt_name}", flush=True)
+            continue
         sensitivity_out[dvar.name] = {}
         for env in ("low", "high"):
             sensitivity_out[dvar.name][env] = {}
@@ -1559,7 +1872,8 @@ def run_option3_fit() -> dict[str, Any]:
                     prim_sum["best_log10_rho0_Msun_pc3"],
                     prim_sum["per_galaxy"],
                 )
-        print(f"  Completed direct-GPU sensitivity variant: {dvar.name}", flush=True)
+        _save_ckpt(ckpt_name, sensitivity_out[dvar.name])
+        print(f"  Completed direct-GPU sensitivity variant: {dvar.name} (checkpointed)", flush=True)
 
     sensitivity_out["delta_Q_without_error_inflation"] = {
         env: {

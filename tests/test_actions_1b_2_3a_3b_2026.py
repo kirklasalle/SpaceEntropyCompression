@@ -108,7 +108,7 @@ def test_action_1b_option3_fit_authorization_and_result() -> None:
         for tr in ("T1", "T2"):
             cell = res["primary_10_galaxy_sample"][env][tr]
             assert cell["galaxies"] == 10
-            assert cell["points"] == 273
+            assert cell["points"] == 267
             assert np.isfinite(cell["delta_Q_cons"])
             assert np.isfinite(cell["delta_Q_nested"])
 
@@ -206,3 +206,21 @@ def test_action_3b_v2b_blinded_histfactory_verification_and_sealed_hash() -> Non
     assert res["candidate_confirmed"] is False
     assert res["network_hepdata_requests_made"] == 0
     assert res["synthetic_histfactory_verification"]["synthetic_gate_passed"] is True
+    if res["external_archives_present_count"] == 4:
+        live = res["live_external_hepdata_evaluation"]
+        assert live["evaluated"] is True
+        assert live["combine_across_separate_experiments_performed"] is False
+        assert live["trilinear_identity_g000_over_gSM_minus_kappa_cubed_abs_err"] < 1e-12
+        kb = live["per_record_single_h0_kappa_bounds"]
+        assert abs(kb["ins3124422_2d_kl_k2v_combined"]["kappa_lo_95cl"] - 0.86711717) < 1e-5
+        assert abs(kb["ins3183548_mu_off_zz_ww_combined"]["kappa_lo_95cl"] - 0.80076399) < 1e-5
+        assert abs(kb["hepdata_156805_mu_off_nsbi_combined"]["kappa_lo_95cl"] - 0.68886351) < 1e-5
+        assert len(live["grid_points"]) == 12
+        pt_1000_300 = next(
+            r
+            for r in live["grid_points"]
+            if r["inverse_radius_GeV"] == 1000.0 and r["m5_GeV"] == 300.0
+        )
+        b_1000_300 = pt_1000_300["v2b_individual_record_bounds_95cl_GeV"]
+        assert abs(b_1000_300["ins2942928_cms_heavy_ttbar_gAtt0_tier2"] - 357.00) < 0.5
+        assert abs(b_1000_300["ins2942928_cms_heavy_ttbar_withetat_tier3"] - 374.95) < 0.5

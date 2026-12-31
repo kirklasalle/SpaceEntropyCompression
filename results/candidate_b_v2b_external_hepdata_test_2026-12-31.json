@@ -1,0 +1,797 @@
+{
+  "schema_version": "1.1.0",
+  "created_utc": "2026-12-31T21:21:00.502500+00:00",
+  "evidence_class": "preregistered_v2b_external_hepdata_tier2_tier3_bound_not_confirmation",
+  "preregistration_id": "candidate-b-restricted-higgs-portal-v2b-external-hepdata-likelihoods",
+  "preregistration_sha256": "9082c073d3ef6a546fd44ad930c98af85f4f913e010ef2d6e862c1fe90698402",
+  "parent_v1_preregistration_sha256": "69458ad7edd1c1e7362e04b553f318d5942922a5cc109d4bc524253eb7167f6d",
+  "parent_v2a_preregistration_sha256": "de76803f38d67374c22dac1b72b3983715995871a4179289826cb25d78315383",
+  "sealed_outcomes_sha256": "e8939fcd50607849374e46fa6793551edc298ba1fe65a323d22bb6979651dff3",
+  "sealed_file_opened": false,
+  "network_hepdata_requests_made": 0,
+  "candidate_confirmed": false,
+  "sm_limit_note": "At mu4 = 0, Candidate B reduces identically to the Standard Model; agreement yields upper bounds on mu4, never confirmation.",
+  "external_archives_present_count": 4,
+  "external_archives_total_targets": 5,
+  "external_archives_status": "4_new_archives_ingested_plus_ins3161000_confirmed_v1",
+  "external_archives": [
+    {
+      "record_id": "ins3161000_v2plus",
+      "catalog_ref": "PART-014",
+      "expected_local_glob": "hepdata_ins3161000_v2*.zip",
+      "present_locally": false,
+      "detected_tier": "tier_3_2d_limit_table_only_evaluated_in_v2a_box",
+      "status": "confirmed_still_v1_on_hepdata_identical_to_v1_original",
+      "verified_v1_download_name": "HEPData-ins3161000-v1.zip",
+      "verified_v1_sha256": "9a3f9a6d59dcb35ced2fcc29dd5b5f5dc76784ca5cc11776631de3a0fbd471c6"
+    },
+    {
+      "record_id": "ins3183548",
+      "catalog_ref": "PART-007",
+      "archive_name": "HEPData-ins3183548-v1.zip",
+      "archive_bytes": 48429,
+      "archive_sha256": "48715a8722c2d38c2af64fc0b484f439460db3f1dd29795d5af454bb8bfdad60",
+      "present_locally": true,
+      "detected_tier": "tier_2_tabulated_1d_or_2d_delta_nll_scan",
+      "histfactory_json_count": 0,
+      "histfactory_json_members": [],
+      "delta_nll_table_count": 36,
+      "delta_nll_table_sample": [
+        "figure_12.yaml",
+        "figure_13_all.yaml",
+        "figure_13_custodial.yaml",
+        "figure_13_heavy.yaml",
+        "figure_13_light.yaml",
+        "figure_13_sm.yaml",
+        "figure_14-a_4l.yaml",
+        "figure_14-a_all.yaml",
+        "figure_14-a_zz.yaml",
+        "figure_14-b_4l.yaml",
+        "figure_14-b_all.yaml",
+        "figure_14-b_zz.yaml"
+      ],
+      "limit_or_auxiliary_yaml_count": 0,
+      "status": "archive_ingested_and_evaluated"
+    },
+    {
+      "record_id": "hepdata_156805",
+      "catalog_ref": "PART-004",
+      "archive_name": "HEPData-156805-ins2854934-v1.zip",
+      "archive_bytes": 1788497,
+      "archive_sha256": "b5654cdcf2022dfc7a0c187f54cbb1ffaeafee90f82992d2bf61f540989cae9e",
+      "present_locally": true,
+      "detected_tier": "tier_2_tabulated_1d_or_2d_delta_nll_scan",
+      "histfactory_json_count": 0,
+      "histfactory_json_members": [],
+      "delta_nll_table_count": 13,
+      "delta_nll_table_sample": [
+        "$/kappa_{g,/mathrm{off-shell}}$_nsbi_stat+syst_vs_stat-only.yaml",
+        "$/kappa_{h}$_nsbi_stat+syst_vs_stat-only.yaml",
+        "$/kappa_{h}$_nsbi_vs_histogram-based,_4l_only.yaml",
+        "$/kappa_{h}$_nsbi_vs_histogram-based.yaml",
+        "$/kappa_{v,/mathrm{off-shell}}$_nsbi_stat+syst_vs_stat-only.yaml",
+        "$/mu_{/mathrm{off-shell}}$_nsbi_stat+syst_vs_stat-only,_4l_only.yaml",
+        "$/mu_{/mathrm{off-shell}}$_nsbi_stat+syst_vs_stat-only.yaml",
+        "$/mu_{/mathrm{off-shell}}$_nsbi_vs_histogram-based,_4l_only.yaml",
+        "$/mu_{/mathrm{off-shell}}$_nsbi_vs_histogram-based.yaml",
+        "$r_{gg}$_nsbi_stat+syst_vs_stat-only.yaml",
+        "$r_{gg}$_nsbi_vs_histogram-based.yaml",
+        "$r_{vv}$_nsbi_stat+syst_vs_stat-only.yaml"
+      ],
+      "limit_or_auxiliary_yaml_count": 0,
+      "status": "archive_ingested_and_evaluated"
+    },
+    {
+      "record_id": "ins2942928",
+      "catalog_ref": "PART-021",
+      "archive_name": "HEPData-ins2942928-v2.zip",
+      "archive_bytes": 13187577,
+      "archive_sha256": "3498e1334b653654443617776d7f09ba2fb32c50f417ac2dc6bc2c5a859c85a6",
+      "present_locally": true,
+      "detected_tier": "tier_2_tabulated_1d_or_2d_delta_nll_scan",
+      "histfactory_json_count": 0,
+      "histfactory_json_members": [],
+      "delta_nll_table_count": 1764,
+      "delta_nll_table_sample": [
+        "a_m1000_w21p0__h_m1000_w21p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m1000_w2p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m1000_w5p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m365_w21p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m365_w2p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m365_w5p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m400_w21p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m400_w2p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m400_w5p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m450_w21p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m450_w2p0_2dnll.yaml",
+        "a_m1000_w21p0__h_m450_w5p0_2dnll.yaml"
+      ],
+      "limit_or_auxiliary_yaml_count": 64,
+      "status": "archive_ingested_and_evaluated"
+    },
+    {
+      "record_id": "ins3124422",
+      "catalog_ref": "PART-011",
+      "archive_name": "HEPData-ins3124422-v1.zip",
+      "archive_bytes": 2048279,
+      "archive_sha256": "7382f08cec4d586bbb7d921f75bbd1ad4a69598a70ed14cf6ed603c4cc10fcf3",
+      "present_locally": true,
+      "detected_tier": "tier_2_tabulated_1d_or_2d_delta_nll_scan",
+      "histfactory_json_count": 0,
+      "histfactory_json_members": [],
+      "delta_nll_table_count": 27,
+      "delta_nll_table_sample": [
+        "likelihood_k2v_allall.yaml",
+        "likelihood_k2v_bbbb.yaml",
+        "likelihood_k2v_bbtt.yaml",
+        "likelihood_k2v_bbww.yaml",
+        "likelihood_k2v_bbyy.yaml",
+        "likelihood_k2v_ml.yaml",
+        "likelihood_kl_allall.yaml",
+        "likelihood_kl_bbbb.yaml",
+        "likelihood_kl_bbtt.yaml",
+        "likelihood_kl_bbww.yaml",
+        "likelihood_kl_bbyy.yaml",
+        "likelihood_kl_k2v_atlas_exp_95CL.yaml"
+      ],
+      "limit_or_auxiliary_yaml_count": 5,
+      "status": "archive_ingested_and_evaluated"
+    }
+  ],
+  "synthetic_histfactory_verification": {
+    "synthetic_gate_passed": true,
+    "constructive_dispersive_case": {
+      "mu4_hat_GeV": 0.0,
+      "q_at_mu4_hat": 0.0,
+      "q_at_sm_mu4_zero": 0.0,
+      "sm_nuisance_pull_max_abs": 1.3524161670871045e-07,
+      "mu4_excl_95cl_GeV": 33.87662761617215,
+      "q_at_mu4_excl": 3.841458820699536,
+      "threshold_abs_err": 5.412115200442713e-12,
+      "net_signal_plus_interference_events_at_excl": 38.76977150129169
+    },
+    "destructive_net_deficit_case": {
+      "mu4_hat_GeV": 0.0,
+      "q_at_mu4_hat": 0.0,
+      "q_at_sm_mu4_zero": 0.0,
+      "sm_nuisance_pull_max_abs": 1.3524161670871045e-07,
+      "mu4_excl_95cl_GeV": 30.52411494043527,
+      "q_at_mu4_excl": 3.841458820780659,
+      "threshold_abs_err": 8.653477934217335e-11,
+      "net_signal_plus_interference_events_at_excl": -32.50967747887389
+    }
+  },
+  "live_external_hepdata_evaluation": {
+    "evaluated": true,
+    "trilinear_identity_g000_over_gSM_minus_kappa_cubed_abs_err": 2.55351295663786e-15,
+    "combine_across_separate_experiments_performed": false,
+    "per_record_single_h0_kappa_bounds": {
+      "ins3183548_mu_off_zz_ww_combined": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 1.0,
+        "raw_2delta_nll_at_cb_hat": 0.26656,
+        "raw_2delta_nll_at_sm_kappa_1": 0.26656,
+        "kappa_lo_95cl": 0.8007639856336825,
+        "kappa_lo_95cl_raw_unsubtracted": 0.8105585293286504,
+        "q_cb_at_kappa_lo": 3.841458822072563
+      },
+      "ins3183548_mu_off_zz_only": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 0.9575,
+        "raw_2delta_nll_at_cb_hat": 0.0009866433400454438,
+        "raw_2delta_nll_at_sm_kappa_1": 0.089632,
+        "kappa_lo_95cl": 0.6412288172958883,
+        "kappa_lo_95cl_raw_unsubtracted": 0.641280313208567,
+        "q_cb_at_kappa_lo": 3.8414588206926554
+      },
+      "ins3183548_gamma_h_profiled": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 1.0,
+        "raw_2delta_nll_at_cb_hat": 0.00029155,
+        "raw_2delta_nll_at_sm_kappa_1": 0.00029155,
+        "kappa_lo_95cl": null,
+        "kappa_lo_95cl_raw_unsubtracted": null,
+        "q_cb_at_kappa_lo": null
+      },
+      "hepdata_156805_mu_off_nsbi_combined": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 1.0,
+        "raw_2delta_nll_at_cb_hat": 0.013,
+        "raw_2delta_nll_at_sm_kappa_1": 0.013,
+        "kappa_lo_95cl": 0.6888635145712841,
+        "kappa_lo_95cl_raw_unsubtracted": 0.6895725783627753,
+        "q_cb_at_kappa_lo": 3.841458821281946
+      },
+      "hepdata_156805_kappa_h_nsbi_combined": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 1.0,
+        "raw_2delta_nll_at_cb_hat": 0.008,
+        "raw_2delta_nll_at_sm_kappa_1": 0.008,
+        "kappa_lo_95cl": 0.4617703589073904,
+        "kappa_lo_95cl_raw_unsubtracted": 0.462401291905283,
+        "q_cb_at_kappa_lo": 3.841458820905887
+      },
+      "ins3124422_2d_kl_k2v_combined": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 1.0,
+        "raw_2delta_nll_at_cb_hat": 0.27217426470588235,
+        "raw_2delta_nll_at_sm_kappa_1": 0.27217426470588235,
+        "kappa_lo_95cl": 0.867117171907001,
+        "kappa_lo_95cl_raw_unsubtracted": 0.8727377423439883,
+        "q_cb_at_kappa_lo": 3.8414588206940956
+      },
+      "ins3124422_1d_k2v_combined": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 1.0,
+        "raw_2delta_nll_at_cb_hat": 0.0118,
+        "raw_2delta_nll_at_sm_kappa_1": 0.0118,
+        "kappa_lo_95cl": 0.8561235450771487,
+        "kappa_lo_95cl_raw_unsubtracted": 0.8563714059119043,
+        "q_cb_at_kappa_lo": 3.8414588206940796
+      },
+      "ins3124422_1d_kl_combined": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 1.0,
+        "raw_2delta_nll_at_cb_hat": 0.2532,
+        "raw_2delta_nll_at_sm_kappa_1": 0.2532,
+        "kappa_lo_95cl": null,
+        "kappa_lo_95cl_raw_unsubtracted": null,
+        "q_cb_at_kappa_lo": null
+      },
+      "ins3124422_1d_mu_hh_nonresonant": {
+        "covered": true,
+        "kappa_hat_on_cb_domain": 0.9095,
+        "raw_2delta_nll_at_cb_hat": 0.00026793409021189183,
+        "raw_2delta_nll_at_sm_kappa_1": 0.053899999999999906,
+        "kappa_lo_95cl": null,
+        "kappa_lo_95cl_raw_unsubtracted": null,
+        "q_cb_at_kappa_lo": null
+      }
+    },
+    "summary": {
+      "total_grid_points": 12,
+      "v2b_primary_bounds_stronger_than_v1_onshell_rate": 0,
+      "ins2942928_ttbar_tier2_excluded_grid_points_within_kappa_0.50": 1,
+      "ins2942928_ttbar_tier3_excluded_grid_points_within_kappa_0.50": 1
+    },
+    "grid_points": [
+      {
+        "inverse_radius_GeV": 10.0,
+        "m5_GeV": 150.0,
+        "tower_levels": 299,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 1.7253343034363129,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": 2.3485180631004527,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": 2.3020777171071503
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 5.7731587474607675,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 8.121668814118806,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 4.433514593459326,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 13.367996978127378,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": false,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.0,
+          "tier3_max_ratio_noetat_in_scan": 0.0,
+          "dominant_state": null
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 3.867591047583786,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 12.243012616697893,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 4.433514593459326,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 1.7253343034363129
+      },
+      {
+        "inverse_radius_GeV": 10.0,
+        "m5_GeV": 300.0,
+        "tower_levels": 298,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 10.316351375082373,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": null,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": 18.177005490090096
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 34.51964878013229,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 48.562176658531236,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 26.50946792258582,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 79.93172901780888,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": true,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.18730028882920763,
+          "tier3_max_ratio_noetat_in_scan": 0.1902639329486412,
+          "dominant_state": {
+            "state_index": 61,
+            "mass_GeV": 674.7313718925342,
+            "rel_width": 0.005146289407422034,
+            "g_Htt_pred": 0.1411682276905738,
+            "g_Htt_95cl_envelope_withetat": 0.7537,
+            "g_Htt_95cl_envelope_noetat": 0.74196,
+            "ratio_withetat": 0.18730028882920763,
+            "ratio_noetat": 0.1902639329486412
+          }
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 153.88243494664763,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 377.9301962169362,
+          "unit_acceptance_reference_mu4_GeV": 7.509697530073026
+        },
+        "tightest_v2b_individual_bound_GeV": 26.50946792258582,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 10.316351375082373
+      },
+      {
+        "inverse_radius_GeV": 10.0,
+        "m5_GeV": 600.0,
+        "tower_levels": 293,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 32.61678708483904,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": null,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": null
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 109.13936464247357,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 153.5370518954436,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 83.81390275749965,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 252.71688525402763,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": false,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.0,
+          "tier3_max_ratio_noetat_in_scan": 0.0,
+          "dominant_state": null
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 0.0,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 0.0,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 83.81390275749965,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 32.61678708483904
+      },
+      {
+        "inverse_radius_GeV": 10.0,
+        "m5_GeV": 1200.0,
+        "tower_levels": 274,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 95.81503624518066,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": null,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": null
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 320.6076721105162,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 451.0302671466426,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 246.211624390579,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 742.3808316067718,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": false,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.0,
+          "tier3_max_ratio_noetat_in_scan": 0.0,
+          "dominant_state": null
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 0.0,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 0.0,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 246.211624390579,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 95.81503624518066
+      },
+      {
+        "inverse_radius_GeV": 100.0,
+        "m5_GeV": 150.0,
+        "tower_levels": 29,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 5.276882601708971,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": 4.445097984059647,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": 4.445097984059647
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 17.657030808872577,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 24.839877568485285,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 13.55976982318889,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 40.88561302762179,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": false,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.0,
+          "tier3_max_ratio_noetat_in_scan": 0.0,
+          "dominant_state": null
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 1.6608303148394172,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 10.706169309575857,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 13.55976982318889,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 4.445097984059647
+      },
+      {
+        "inverse_radius_GeV": 100.0,
+        "m5_GeV": 300.0,
+        "tower_levels": 29,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 32.623329962689965,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": 68.17411070132279,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": 43.91770067518087
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 109.16125783292564,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 153.5678511943914,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 83.8307156988395,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 252.76757987660903,
+          "tier2_g_att_zero_covered": true,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 2.2611643118649676,
+          "tier3_envelope_covered": true,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.740063434163001,
+          "tier3_max_ratio_noetat_in_scan": 0.9104203376005185,
+          "dominant_state": {
+            "state_index": 5,
+            "mass_GeV": 524.6044877125046,
+            "rel_width": 0.021247365670869364,
+            "g_Htt_pred": 0.3666274252843507,
+            "g_Htt_95cl_envelope_withetat": 0.4954,
+            "g_Htt_95cl_envelope_noetat": 0.42414,
+            "ratio_withetat": 0.740063434163001,
+            "ratio_noetat": 0.8644019080594867
+          }
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 154.9683620066432,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 379.34287756912437,
+          "unit_acceptance_reference_mu4_GeV": 23.64982345071919
+        },
+        "tightest_v2b_individual_bound_GeV": 83.8307156988395,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 32.623329962689965
+      },
+      {
+        "inverse_radius_GeV": 100.0,
+        "m5_GeV": 600.0,
+        "tower_levels": 29,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 103.14078610901612,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": null,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": null
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 345.12043860677005,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 485.5147807221554,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 265.036277018571,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 799.1411950025631,
+          "tier2_g_att_zero_covered": true,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 1.3468072554202577,
+          "tier3_envelope_covered": true,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.23520486341364036,
+          "tier3_max_ratio_noetat_in_scan": 0.23736579278069916,
+          "dominant_state": {
+            "state_index": 7,
+            "mass_GeV": 876.5958699835048,
+            "rel_width": 0.029194546299251667,
+            "g_Htt_pred": 0.2531039535194184,
+            "g_Htt_95cl_envelope_withetat": 1.0761,
+            "g_Htt_95cl_envelope_noetat": 1.0692,
+            "ratio_withetat": 0.23520486341364036,
+            "ratio_noetat": 0.2367227399171515
+          }
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 0.0,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 0.0,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 265.036277018571,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 103.14078610901612
+      },
+      {
+        "inverse_radius_GeV": 100.0,
+        "m5_GeV": 1200.0,
+        "tower_levels": 27,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 302.9706879250692,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": null,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": null
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 1013.7733155453859,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 1426.1743841830387,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 778.5302614287168,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 2347.435643386314,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": false,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.0,
+          "tier3_max_ratio_noetat_in_scan": 0.0,
+          "dominant_state": null
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 0.0,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 0.0,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 778.5302614287168,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 302.9706879250692
+      },
+      {
+        "inverse_radius_GeV": 1000.0,
+        "m5_GeV": 150.0,
+        "tower_levels": 2,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 6.221168992076648,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": 4.3724882809667935,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": 4.3724882809667935
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 20.816717151282642,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 29.284918342885597,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 15.986260436493188,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 48.20200242982662,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": false,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.0,
+          "tier3_max_ratio_noetat_in_scan": 0.0,
+          "dominant_state": null
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 0.0,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 0.0,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 15.986260436493188,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 4.3724882809667935
+      },
+      {
+        "inverse_radius_GeV": 1000.0,
+        "m5_GeV": 300.0,
+        "tower_levels": 2,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 67.16251994679521,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": 126.59417082419421,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": 57.59550653126502
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 224.7331944656149,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 316.15423320750887,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 172.58453142939615,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": 356.998437313341,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": 374.95457611702216,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": 335.8548219470423
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 520.3793617874472,
+          "tier2_g_att_zero_covered": true,
+          "tier2_mu4_excl_95cl_GeV": 356.998437313341,
+          "tier2_kappa_at_excl": 0.6438985949812122,
+          "tier2_max_2dnll_in_scan": 13.22023403612201,
+          "tier3_envelope_covered": true,
+          "tier3_withetat_mu4_excl_95cl_GeV": 374.95457611702216,
+          "tier3_noetat_mu4_excl_95cl_GeV": 335.8548219470423,
+          "tier3_max_ratio_withetat_in_scan": 1.4752258908931248,
+          "tier3_max_ratio_noetat_in_scan": 1.8276479618968748,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 519.2203504212576,
+            "rel_width": 0.09932868637126607,
+            "g_Htt_pred": 0.824621768491439,
+            "g_Htt_95cl_envelope_withetat": 0.55898,
+            "g_Htt_95cl_envelope_noetat": 0.47481,
+            "ratio_withetat": 1.4752258908931248,
+            "ratio_noetat": 1.7367405246128746
+          }
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 177.09821986399967,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 452.5391937289826,
+          "unit_acceptance_reference_mu4_GeV": 45.44098723361651
+        },
+        "tightest_v2b_individual_bound_GeV": 172.58453142939615,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 67.16251994679521
+      },
+      {
+        "inverse_radius_GeV": 1000.0,
+        "m5_GeV": 600.0,
+        "tower_levels": 2,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 292.3312032627419,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": 538.57843740356,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": 538.57843740356
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 978.1724271700409,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 1376.0911217056062,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 751.1904523126708,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 2265.0002576575594,
+          "tier2_g_att_zero_covered": true,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 1.8849974890673233,
+          "tier3_envelope_covered": true,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.6630786320636893,
+          "tier3_max_ratio_noetat_in_scan": 0.7047738432815689,
+          "dominant_state": {
+            "state_index": 1,
+            "mass_GeV": 674.2384621450888,
+            "rel_width": 0.058953113020833836,
+            "g_Htt_pred": 0.4494413275990893,
+            "g_Htt_95cl_envelope_withetat": 0.67781,
+            "g_Htt_95cl_envelope_noetat": 0.63771,
+            "ratio_withetat": 0.6630786320636893,
+            "ratio_noetat": 0.7047738432815689
+          }
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 0.0,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 0.0,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 751.1904523126708,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 292.3312032627419
+      },
+      {
+        "inverse_radius_GeV": 1000.0,
+        "m5_GeV": 1200.0,
+        "tower_levels": 2,
+        "prior_bounds_GeV": {
+          "v1_atlas_onshell_rate_mu4_max_GeV": 956.4088465412898,
+          "v2a_box_cms_hig_24_002_core_mu4_excl_GeV": null,
+          "v2a_box_cms_hig_24_002_wide_mu4_excl_GeV": null
+        },
+        "v2b_individual_record_bounds_95cl_GeV": {
+          "ins3183548_cms_offshell_zz_ww_tier2": 3200.249416916856,
+          "hepdata_156805_atlas_nsbi_offshell_zz_tier2": 4502.104830948466,
+          "ins3124422_atlas_cms_hh_kl_k2v_tier2": 2457.641148158467,
+          "ins2942928_cms_heavy_ttbar_gAtt0_tier2": null,
+          "ins2942928_cms_heavy_ttbar_withetat_tier3": null,
+          "ins2942928_cms_heavy_ttbar_noetat_tier3_sensitivity": null
+        },
+        "ins2942928_heavy_ttbar_detail": {
+          "scan_top_kappa": 0.5,
+          "scan_top_mu4_GeV": 7410.314942996319,
+          "tier2_g_att_zero_covered": false,
+          "tier2_mu4_excl_95cl_GeV": null,
+          "tier2_kappa_at_excl": null,
+          "tier2_max_2dnll_in_scan": 0.0,
+          "tier3_envelope_covered": false,
+          "tier3_withetat_mu4_excl_95cl_GeV": null,
+          "tier3_noetat_mu4_excl_95cl_GeV": null,
+          "tier3_max_ratio_withetat_in_scan": 0.0,
+          "tier3_max_ratio_noetat_in_scan": 0.0,
+          "dominant_state": null
+        },
+        "resonant_hh_cascade_benchmark_diagnostic": {
+          "kinematic_acceptance_unmodeled_not_primary_exclusion": true,
+          "ins3124422_nonresonant_obs_95cl_limit_fb": 72.64,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.97059_fb": 0.0,
+          "ggF_cascade_250_to_600GeV_at_kappa_0.90_fb": 0.0,
+          "unit_acceptance_reference_mu4_GeV": null
+        },
+        "tightest_v2b_individual_bound_GeV": 2457.641148158467,
+        "overall_tightest_individual_bound_across_v1_v2a_v2b_GeV": 956.4088465412898
+      }
+    ]
+  }
+}
