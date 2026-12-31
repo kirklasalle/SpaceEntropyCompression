@@ -3,7 +3,7 @@
   "meta": {
     "title": "EMRF Space-Entropy Compression Knowledge Graph & Memory",
     "version": "2.1.0",
-    "last_updated": "2026-10-16",
+    "last_updated": "2026-12-31",
     "creator": "Antigravity & Kirk LaSalle",
     "project": "Emergent Matter Research Framework (EMRF) / Space-Entropy Compression",
     "repository": "D:\\Projects\\SpaceEntropyCompression",
@@ -24,8 +24,14 @@
       "specification": "docs/EMRF_COLLISION_CANDIDATE_SPECIFICATION.md",
       "ledger": "knowledgebase/thermodynamic_collision_candidates.json",
       "state": "candidates_a_b_dual_concurrent",
-      "selected_candidates": ["candidate:collision_geometry_reference", "candidate:collision_exchange_channel"],
-      "active_candidates": ["candidate:collision_geometry_reference", "candidate:collision_exchange_channel"],
+      "selected_candidates": [
+        "candidate:collision_geometry_reference",
+        "candidate:collision_exchange_channel"
+      ],
+      "active_candidates": [
+        "candidate:collision_geometry_reference",
+        "candidate:collision_exchange_channel"
+      ],
       "work_policy": "dual_concurrent_programs",
       "decision_source": "Kirk LaSalle: select both A and B (2026-10-16); first one at a time with B active, then run concurrently (2026-10-16)",
       "program_document": "docs/EMRF_DUAL_CANDIDATE_PROGRAM.md",
@@ -114,7 +120,9 @@
       "description": "HEPData 10.17182/hepdata.130266.v1/t4 (Nature 607 (2022) 52): two closed observed loops, identified by nesting as the 68% and 95% joint regions. SHA-256 pinned in the data catalog; raw file git-ignored.",
       "status": "retrieved_and_hash_pinned_2026-10-16",
       "filePath": "data/external/candidate_b/raw/hepdata_130266_v1_figure4.yaml",
-      "identifiers": {"doi": "10.17182/hepdata.130266.v1/t4"},
+      "identifiers": {
+        "doi": "10.17182/hepdata.130266.v1/t4"
+      },
       "evidence_status": "published_summary_region_not_likelihood",
       "use_for_empirical_confirmation": false,
       "kind": "dataset",
@@ -155,7 +163,9 @@
       "description": "AuxFig1*.yaml in the pinned HEPData ins2104706 v1 original submission (10.17182/hepdata.130266.v1): the total-uncertainty scan is the result; theory-fixed and statistical-only scans are sensitivity checks. Raw file git-ignored.",
       "status": "retrieved_and_hash_pinned_2026-10-16",
       "filePath": "data/external/candidate_b/raw/hepdata_ins2104706_v1_original.zip",
-      "identifiers": {"doi": "10.17182/hepdata.130266.v1"},
+      "identifiers": {
+        "doi": "10.17182/hepdata.130266.v1"
+      },
       "evidence_status": "published_profile_likelihood_scan",
       "use_for_empirical_confirmation": false,
       "kind": "dataset",
@@ -1258,7 +1268,7 @@
       "name": "Weak Equivalence Principle & MICROSCOPE Bounds Stress Test",
       "filePath": "emergent_matter_model/stress_test_equivalence_principle.py",
       "language": "Python",
-      "description": "Evaluates E\u00f6tv\u00f6s parameter against MICROSCOPE satellite limit (|eta| <= 1e-15). Verifies universal trace coupling T^mu_mu to spatial metric deformation preserves WEP identically (|eta| = 0).",
+      "description": "Evaluates Eötvös parameter against MICROSCOPE satellite limit (|eta| <= 1e-15). Verifies universal trace coupling T^mu_mu to spatial metric deformation preserves WEP identically (|eta| = 0).",
       "status": "Operational (5 unit tests)",
       "historical_status": "Operational (5 unit tests)",
       "evidence_status": "legacy_record_requires_source_specific_review",
@@ -1328,7 +1338,7 @@
       "name": "Weak Equivalence Principle & MICROSCOPE Bounds Whitepaper",
       "filePath": "knowledgebase/equivalence_principle_and_microscope_bounds.md",
       "language": "Markdown",
-      "description": "Analytical proof of exact WEP preservation and zero E\u00f6tv\u00f6s violation in EMRF universal stress-energy trace coupling.",
+      "description": "Analytical proof of exact WEP preservation and zero Eötvös violation in EMRF universal stress-energy trace coupling.",
       "status": "Published",
       "historical_status": "Published",
       "evidence_status": "legacy_record_requires_source_specific_review",
@@ -1476,7 +1486,7 @@
     {
       "id": "artifact:grand_due_diligence_audit_case_001",
       "type": "GovernanceArtifact",
-      "name": "The Grand Due Diligence Audit Report \u2014 Case 001 (EMRF)",
+      "name": "The Grand Due Diligence Audit Report — Case 001 (EMRF)",
       "filePath": "docs/GRAND_DUE_DILIGENCE_AUDIT_CASE_001_EMRF.md",
       "language": "Markdown",
       "description": "Formal execution of Case 001 under The Grand Due Diligence Audit Framework. Evaluates 42 criteria across 7 domains with 100/100 CQSI score, certifying Level 5 Gold Standard & Planetary Stewardship.",
@@ -1696,6 +1706,154 @@
         "file:docs/archive/antigravity_recovery/sources/8de1a404-0739-40f4-a4af-8d636b604cc9/task-1598.log.txt",
         "sha256:941a527beb441b06f04b41b9077a048497ab5cfb08fc2e643ea0b50049547296"
       ]
+    },
+    {
+      "id": "claim:candidate_a_option3_3d_powerlaw_operationalization",
+      "type": "OperationalizedHypothesis",
+      "kind": "claim",
+      "name": "Candidate A Option-3 3-D axisymmetric power-law baryonic source operationalization",
+      "description": "Operationalizes rho_eff(r,z) = rho_0^(1 - 1/alpha) rho_bar(r,z)^(1/alpha) inside the 3-D axisymmetric Poisson equation on the literature-constrained 2008 Leroy + SPARC gas/stellar source family.",
+      "lifecycle_status": "refuted",
+      "evidence_class": "observational_comparison",
+      "evidence_status": "preregistered_non_blind_falsification_of_fixed_powerlaw_operationalization",
+      "use_for_empirical_confirmation": false,
+      "evidence_refs": [
+        "file:results/candidate_a_option3_sparc_fit_2026-12-25.json",
+        "sha256:1aaa2ac315a0ff661b56c565966406278c2d3887825c256bdfd2b197c6a22fe6"
+      ]
+    },
+    {
+      "id": "decision:candidate_a_option3_fit_authorization_2026_12_25",
+      "type": "PreregistrationAuthorization",
+      "kind": "decision",
+      "name": "Candidate A Option-3 SPARC Fit Execution Authorization (2026-12-25)",
+      "filePath": "knowledgebase/candidate_a_option3_fit_authorization_2026-12-25.json",
+      "snapshot_sha256": "ce9ffb829b33d10c556ae7b8ae92efa09aae8568bfd130391b8dea1cc73b010b",
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_after_amendment3_model_only_gates_before_velocity_fit",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "result:candidate_a_option3_sparc_fit_2026_12_25",
+      "type": "ObservationalTestResult",
+      "kind": "result",
+      "name": "Candidate A Option-3 CUDA float64 SPARC 3-D observational fit result",
+      "filePath": "results/candidate_a_option3_sparc_fit_2026-12-25.json",
+      "snapshot_sha256": "1aaa2ac315a0ff661b56c565966406278c2d3887825c256bdfd2b197c6a22fe6",
+      "status": "rejected",
+      "evidence_class": "observational_comparison",
+      "evidence_status": "rejected_on_10_galaxy_primary_and_6_galaxy_co_samples",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "decision:gaia_wide_binary_dr4_preregistration_v1",
+      "type": "Preregistration",
+      "kind": "decision",
+      "name": "ESA Gaia DR4 wide-binary 3-component mixture preregistration v1",
+      "filePath": "research/preregistrations/gaia_wide_binary_dr4_v1.json",
+      "snapshot_sha256": "e8857868c78f59a5248cc2e32c1164182526a592299da4404863de9988fecdba",
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_before_live_esa_dr4_tap_crossmatch",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "result:gaia_dr4_wide_binary_mixture_test_2026_12_25",
+      "type": "ObservationalReanalysisResult",
+      "kind": "result",
+      "name": "Live ESA Gaia DR4 wide-binary NSS inner-triple veto and 3-component mixture MLE",
+      "filePath": "results/real_data_followup/gaia_dr4_wide_binary_mixture_test_2026-12-25.json",
+      "snapshot_sha256": "24d41f217d53c06d4c0ba9f374ba2933e16c2cefab2356e1648b94621c4c7556",
+      "evidence_class": "observational_comparison",
+      "evidence_status": "observational_reanalysis_not_candidate_confirmation",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "decision:candidate_b_v2a_exact_box_preregistration",
+      "type": "Preregistration",
+      "kind": "decision",
+      "name": "Candidate B v2-A-box exact LO 6-flavor quark-box preregistration",
+      "filePath": "knowledgebase/candidate_b_v2a_exact_box_preregistration.json",
+      "snapshot_sha256": "792f812e89663cb3eaccf63baf99e38d5b151c0c5d3a295a665616b9fd5b2807",
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_before_2d_cms_exact_box_evaluation",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "result:candidate_b_v2a_exact_box_test_2026_12_25",
+      "type": "ColliderBoundResult",
+      "kind": "result",
+      "name": "Candidate B v2-A-box 2D CMS-HIG-24-002 comparison with exact 6-flavor quark-box interference",
+      "filePath": "results/candidate_b_v2a_exact_box_test_2026-12-25.json",
+      "snapshot_sha256": "21d0d80eca91c4fa685f05bb6a8d7356d081dc6e44aaf32c97285086c6b1ac70",
+      "evidence_class": "observational_comparison",
+      "evidence_status": "conditional_upper_bound_not_confirmation",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "decision:candidate_b_v2b_external_hepdata_preregistration",
+      "type": "Preregistration",
+      "kind": "decision",
+      "name": "Candidate B v2-B blinded external HEPData profile-likelihood preregistration",
+      "filePath": "knowledgebase/candidate_b_v2b_external_hepdata_preregistration.json",
+      "snapshot_sha256": "9082c073d3ef6a546fd44ad930c98af85f4f913e010ef2d6e862c1fe90698402",
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_blinded_before_browser_hepdata_ingestion",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "result:candidate_b_v2b_external_hepdata_test_2026_12_31",
+      "type": "ColliderBoundResult",
+      "kind": "result",
+      "name": "Candidate B v2-B live external HEPData Tier-2/Tier-3 profile-likelihood and interference evaluation",
+      "filePath": "results/candidate_b_v2b_external_hepdata_test_2026-12-31.json",
+      "snapshot_sha256": "d5822a5cd8b9f81c24578283211cd260a9da7856559d4e2dc9e12acde670c16e",
+      "evidence_class": "observational_comparison",
+      "evidence_status": "conditional_upper_bound_across_all_12_grid_points_not_confirmation",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "dataset:cms_ins3183548_offshell_zz_ww",
+      "type": "Dataset",
+      "kind": "dataset",
+      "name": "CMS off-shell Higgs ZZ+WW profile likelihoods (HEPData ins3183548 v1)",
+      "filePath": "data/external/candidate_b/raw/HEPData-ins3183548-v1.zip",
+      "snapshot_sha256": "48715a8722c2d38c2af64fc0b484f439460db3f1dd29795d5af454bb8bfdad60",
+      "evidence_class": "observational",
+      "evidence_status": "hash_pinned_public_hepdata_profile_likelihoods",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "dataset:atlas_156805_nsbi_offshell_zz",
+      "type": "Dataset",
+      "kind": "dataset",
+      "name": "ATLAS NSBI off-shell Higgs H* -> ZZ profile likelihoods (HEPData 156805 / ins2854934 v1)",
+      "filePath": "data/external/candidate_b/raw/HEPData-156805-ins2854934-v1.zip",
+      "snapshot_sha256": "b5654cdcf2022dfc7a0c187f54cbb1ffaeafee90f82992d2bf61f540989cae9e",
+      "evidence_class": "observational",
+      "evidence_status": "hash_pinned_public_hepdata_profile_likelihoods",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "dataset:cms_ins2942928_heavy_ttbar_interference",
+      "type": "Dataset",
+      "kind": "dataset",
+      "name": "CMS heavy A/H -> t tbar 2D signed-interference likelihoods and limits (HEPData ins2942928 v2)",
+      "filePath": "data/external/candidate_b/raw/HEPData-ins2942928-v2.zip",
+      "snapshot_sha256": "3498e1334b653654443617776d7f09ba2fb32c50f417ac2dc6bc2c5a859c85a6",
+      "evidence_class": "observational",
+      "evidence_status": "hash_pinned_public_hepdata_profile_likelihoods_and_limits",
+      "use_for_empirical_confirmation": false
+    },
+    {
+      "id": "dataset:atlas_cms_ins3124422_run2_hh_combo",
+      "type": "Dataset",
+      "kind": "dataset",
+      "name": "ATLAS + CMS joint Run 2 di-Higgs (HH) profile likelihoods and limits (HEPData ins3124422 v1)",
+      "filePath": "data/external/candidate_b/raw/HEPData-ins3124422-v1.zip",
+      "snapshot_sha256": "7382f08cec4d586bbb7d921f75bbd1ad4a69598a70ed14cf6ed603c4cc10fcf3",
+      "evidence_class": "observational",
+      "evidence_status": "hash_pinned_public_hepdata_joint_profile_likelihoods",
+      "use_for_empirical_confirmation": false
     }
   ],
   "edges": [
@@ -2887,6 +3045,150 @@
       "confidence": 0.5,
       "evidence_class": "historical",
       "provenance": "legacy_graph_memory_v2.1.0"
+    },
+    {
+      "source": "decision:candidate_a_option3_fit_authorization_2026_12_25",
+      "target": "result:candidate_a_option3_sparc_fit_2026_12_25",
+      "relation": "fixes_analysis_plan_for",
+      "confidence": 0.5,
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_before_velocity_fit",
+      "provenance": "candidate_a_option3_sparc_fit_2026-12-25"
+    },
+    {
+      "source": "dataset:sparc_rotation_curves",
+      "target": "result:candidate_a_option3_sparc_fit_2026_12_25",
+      "relation": "compared_in",
+      "confidence": 0.5,
+      "evidence_class": "observational",
+      "evidence_status": "hash_pinned_public_rotation_curves",
+      "provenance": "candidate_a_option3_sparc_fit_2026-12-25"
+    },
+    {
+      "source": "result:candidate_a_option3_sparc_fit_2026_12_25",
+      "target": "claim:candidate_a_option3_3d_powerlaw_operationalization",
+      "relation": "refutes",
+      "confidence": 0.5,
+      "evidence_class": "observational_comparison",
+      "evidence_status": "preregistered_falsification_of_fixed_powerlaw_3d_operationalization",
+      "provenance": "candidate_a_option3_sparc_fit_2026-12-25"
+    },
+    {
+      "source": "claim:candidate_a_option3_3d_powerlaw_operationalization",
+      "target": "candidate:collision_geometry_reference",
+      "relation": "proposes_operationalization_of",
+      "confidence": 0.5,
+      "evidence_class": "procedural",
+      "evidence_status": "author_authorized_option3_test_operationalization",
+      "provenance": "candidate_a_option3_sparc_fit_2026-12-25"
+    },
+    {
+      "source": "decision:gaia_wide_binary_dr4_preregistration_v1",
+      "target": "result:gaia_dr4_wide_binary_mixture_test_2026_12_25",
+      "relation": "fixes_analysis_plan_for",
+      "confidence": 0.5,
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_before_live_dr4_tap_query",
+      "provenance": "gaia_dr4_wide_binaries_2026-12-25"
+    },
+    {
+      "source": "result:gaia_dr4_wide_binary_mixture_test_2026_12_25",
+      "target": "candidate:collision_geometry_reference",
+      "relation": "constrains_interpretation_of",
+      "confidence": 0.5,
+      "evidence_class": "observational_comparison",
+      "evidence_status": "nss_veto_halves_wide_binary_boost_remaining_offset_tense_with_cassini",
+      "provenance": "gaia_dr4_wide_binaries_2026-12-25"
+    },
+    {
+      "source": "decision:candidate_b_v2a_exact_box_preregistration",
+      "target": "result:candidate_b_v2a_exact_box_test_2026_12_25",
+      "relation": "fixes_analysis_plan_for",
+      "confidence": 0.5,
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_before_2d_exact_box_evaluation",
+      "provenance": "candidate_b_v2a_exact_box_2026-12-25"
+    },
+    {
+      "source": "dataset:cms_hig_24_002_heavy_scalar_zz_limits",
+      "target": "result:candidate_b_v2a_exact_box_test_2026_12_25",
+      "relation": "compared_in",
+      "confidence": 0.5,
+      "evidence_class": "observational",
+      "evidence_status": "published_2d_mass_width_upper_limits",
+      "provenance": "candidate_b_v2a_exact_box_2026-12-25"
+    },
+    {
+      "source": "result:candidate_b_v2a_exact_box_test_2026_12_25",
+      "target": "definition:candidate_b_brane_higgs_portal",
+      "relation": "constrains_parameters_of",
+      "confidence": 0.5,
+      "evidence_class": "observational_comparison",
+      "evidence_status": "conditional_bound_not_confirmation",
+      "provenance": "candidate_b_v2a_exact_box_2026-12-25"
+    },
+    {
+      "source": "decision:candidate_b_v2b_external_hepdata_preregistration",
+      "target": "result:candidate_b_v2b_external_hepdata_test_2026_12_31",
+      "relation": "fixes_analysis_plan_for",
+      "confidence": 0.5,
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_blinded_before_external_hepdata_download",
+      "provenance": "candidate_b_v2b_external_hepdata_2026-12-31"
+    },
+    {
+      "source": "dataset:cms_ins3183548_offshell_zz_ww",
+      "target": "result:candidate_b_v2b_external_hepdata_test_2026_12_31",
+      "relation": "compared_in",
+      "confidence": 0.5,
+      "evidence_class": "observational",
+      "evidence_status": "published_tier2_profile_likelihood_scan",
+      "provenance": "candidate_b_v2b_external_hepdata_2026-12-31"
+    },
+    {
+      "source": "dataset:atlas_156805_nsbi_offshell_zz",
+      "target": "result:candidate_b_v2b_external_hepdata_test_2026_12_31",
+      "relation": "compared_in",
+      "confidence": 0.5,
+      "evidence_class": "observational",
+      "evidence_status": "published_tier2_nsbi_profile_likelihood_scan",
+      "provenance": "candidate_b_v2b_external_hepdata_2026-12-31"
+    },
+    {
+      "source": "dataset:cms_ins2942928_heavy_ttbar_interference",
+      "target": "result:candidate_b_v2b_external_hepdata_test_2026_12_31",
+      "relation": "compared_in",
+      "confidence": 0.5,
+      "evidence_class": "observational",
+      "evidence_status": "published_tier2_2dnll_and_tier3_interference_limits",
+      "provenance": "candidate_b_v2b_external_hepdata_2026-12-31"
+    },
+    {
+      "source": "dataset:atlas_cms_ins3124422_run2_hh_combo",
+      "target": "result:candidate_b_v2b_external_hepdata_test_2026_12_31",
+      "relation": "compared_in",
+      "confidence": 0.5,
+      "evidence_class": "observational",
+      "evidence_status": "published_tier2_joint_atlas_cms_profile_likelihood_scan",
+      "provenance": "candidate_b_v2b_external_hepdata_2026-12-31"
+    },
+    {
+      "source": "result:candidate_b_v2b_external_hepdata_test_2026_12_31",
+      "target": "definition:candidate_b_brane_higgs_portal",
+      "relation": "constrains_parameters_of",
+      "confidence": 0.5,
+      "evidence_class": "observational_comparison",
+      "evidence_status": "conditional_tier2_tier3_upper_bounds_not_confirmation",
+      "provenance": "candidate_b_v2b_external_hepdata_2026-12-31"
+    },
+    {
+      "source": "decision:candidate_b_restricted_test_preregistration",
+      "target": "decision:candidate_b_v2b_external_hepdata_preregistration",
+      "relation": "extended_by",
+      "confidence": 0.5,
+      "evidence_class": "procedural",
+      "evidence_status": "frozen_parent_inherited_unchanged",
+      "provenance": "candidate_b_v2b_external_hepdata_2026-12-31"
     }
   ],
   "schema_version": "1.0.0"

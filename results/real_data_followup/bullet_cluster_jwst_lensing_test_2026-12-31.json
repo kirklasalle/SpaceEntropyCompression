@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.1",
+  "created_utc": "2026-12-31T22:13:22.641895+00:00",
+  "study_id": "bullet-cluster-jwst-146-image-strong-lensing-centroid-test",
+  "evidence_class": "preregistered_non_blind_jwst_strong_lensing_baryon_vs_collisionless_centroid_test",
+  "candidate_confirmed": false,
+  "provenance": {
+    "protocol_path": "knowledgebase/bullet_cluster_jwst_strong_lensing_protocol_2026-12-31.json",
+    "protocol_sha256": "53b886442ccf53c9ef52093b57fe75fe9fe591ab6d11f091af74068fd5201d8c",
+    "jwst_catalog_path": "data/external/bullet_cluster/SL_multiple_image_catalog.txt",
+    "jwst_catalog_sha256": "825f19f77df8829047a13afd155369451233bc0fa0016d2af05f89a50a27a21c",
+    "citation": "Cha et al. (2025), ApJL 987, L15, Zenodo 15208501 (HIZ-001)"
+  },
+  "sample_summary": {
+    "total_conjugate_families": 55,
+    "total_multiple_images": 146,
+    "main_cluster_families": 43,
+    "main_cluster_images": 112,
+    "western_bullet_subcluster_families": 12,
+    "western_bullet_subcluster_images": 34,
+    "positional_degrees_of_freedom": 182,
+    "bullet_subcluster_bcg_to_xray_offset_arcsec": 47.71782665869977
+  },
+  "models": {
+    "U0_null_no_lensing": {
+      "n_params": 0,
+      "chi2_img_eq_total": 32758.79139965094,
+      "chi2_src_total": 35431.90877786246,
+      "dof_total": 182.0,
+      "rms_img_eq_total_arcsec": 14.979161644072509,
+      "rms_src_total_arcsec": 15.57832810983541,
+      "rms_img_eq_main_arcsec": 15.711119112355478,
+      "rms_src_main_arcsec": 16.339563876849695,
+      "rms_img_eq_subcluster_arcsec": 12.262801064526684,
+      "rms_src_subcluster_arcsec": 12.753313107107754,
+      "chi2_img_eq_subcluster": 5112.79385823733,
+      "chi2_img_eq_main": 27645.997541413613,
+      "bic": 32758.79139965094
+    },
+    "M1_baryon_proportionate_85_15": {
+      "n_params": 4,
+      "params": {
+        "b_tot_main_arcsec": 65.46353997213174,
+        "sub_to_main_ratio": 0.6134686308302649,
+        "rc_gas_arcsec": 45.0,
+        "rc_star_arcsec": 23.461489341570765,
+        "fixed_gas_to_star_ratio": 5.666666666666667
+      },
+      "chi2_img_eq_total": 4924.276597235622,
+      "chi2_src_total": 1850.7510963848695,
+      "dof_total": 182.0,
+      "rms_img_eq_total_arcsec": 5.807574528051631,
+      "rms_src_total_arcsec": 3.56039005903835,
+      "rms_img_eq_main_arcsec": 6.505372390704066,
+      "rms_src_main_arcsec": 4.009644150701482,
+      "rms_img_eq_subcluster_arcsec": 2.329170287521822,
+      "rms_src_subcluster_arcsec": 1.2138843858645207,
+      "chi2_img_eq_subcluster": 184.4511637613325,
+      "chi2_img_eq_main": 4739.82543347429,
+      "subcluster_rms_reduction_fraction": 0.8100621321942874,
+      "bic": 4945.092623983929
+    },
+    "M2_pure_xray_gas_centroids": {
+      "n_params": 4,
+      "params": {
+        "b_gas_main_arcsec": 73.36924190015961,
+        "rc_gas_main_arcsec": 45.0,
+        "b_gas_sub_arcsec": 31.090243208095583,
+        "rc_gas_sub_arcsec": 4.0
+      },
+      "chi2_img_eq_total": 5365.379472414215,
+      "chi2_src_total": 2513.5491304146835,
+      "dof_total": 182.0,
+      "rms_img_eq_total_arcsec": 6.06210973742562,
+      "rms_src_total_arcsec": 4.149227631059442,
+      "rms_img_eq_main_arcsec": 6.672240395266781,
+      "rms_src_main_arcsec": 4.5765856727102925,
+      "rms_img_eq_subcluster_arcsec": 3.3399312272088197,
+      "rms_src_subcluster_arcsec": 2.220849409659486,
+      "chi2_img_eq_subcluster": 379.2747804844768,
+      "chi2_img_eq_main": 4986.104691929739,
+      "subcluster_rms_reduction_fraction": 0.7276371679166815,
+      "bic": 5386.1954991625225
+    },
+    "M3_collisionless_bcg_centroids": {
+      "n_params": 6,
+      "params": {
+        "b_bcg_main_se_arcsec": 47.5873554689033,
+        "rc_bcg_main_se_arcsec": 40.0,
+        "b_bcg_main_nw_arcsec": 12.17174511139016,
+        "rc_bcg_main_nw_arcsec": 40.0,
+        "b_bcg_sub_west_arcsec": 20.71211017621529,
+        "rc_bcg_sub_west_arcsec": 16.115118137457657
+      },
+      "chi2_img_eq_total": 683.7689448414249,
+      "chi2_src_total": 249.32465901056685,
+      "dof_total": 182.0,
+      "rms_img_eq_total_arcsec": 2.1641046502584005,
+      "rms_src_total_arcsec": 1.3067911630815354,
+      "rms_img_eq_main_arcsec": 2.354233740140671,
+      "rms_src_main_arcsec": 1.44059548075186,
+      "rms_img_eq_subcluster_arcsec": 1.3614254692303736,
+      "rms_src_subcluster_arcsec": 0.7048016204901082,
+      "chi2_img_eq_subcluster": 63.01829648115086,
+      "chi2_img_eq_main": 620.750648360274,
+      "subcluster_rms_reduction_fraction": 0.8889792420127691,
+      "bic": 714.9929849638856
+    },
+    "M4_exploratory_free_gas_star_weights_diagnostic_only": {
+      "exploratory_not_predictive_confirmation": true,
+      "n_params": 9,
+      "fitted_effective_gas_to_bcg_deflection_ratio": 0.0,
+      "observed_visible_baryon_gas_to_star_mass_ratio": 5.666666666666667,
+      "params": {
+        "b_bcg_main_se_arcsec": 51.81584429856985,
+        "b_bcg_main_nw_arcsec": 4.793736705229373,
+        "b_bcg_sub_west_arcsec": 20.590114509651556,
+        "b_gas_main_arcsec": 0.0,
+        "b_gas_sub_arcsec": 0.0
+      },
+      "chi2_img_eq_total": 687.8008237240117,
+      "chi2_src_total": 253.1384349751786,
+      "dof_total": 182.0,
+      "rms_img_eq_total_arcsec": 2.1704756497263165,
+      "rms_src_total_arcsec": 1.3167478487129813,
+      "rms_img_eq_main_arcsec": 2.338873371565465,
+      "rms_src_main_arcsec": 1.4393837266171292,
+      "rms_img_eq_subcluster_arcsec": 1.4864487399760309,
+      "rms_src_subcluster_arcsec": 0.7876617962782693,
+      "chi2_img_eq_subcluster": 75.12401512359523,
+      "chi2_img_eq_main": 612.6768086004165,
+      "bic": 734.6368839077029
+    }
+  },
+  "verdict": {
+    "delta_bic_baryon_85_15_minus_collisionless_bcg": 4230.0996390200435,
+    "delta_bic_pure_xray_gas_minus_collisionless_bcg": 4671.202514198637,
+    "delta_chi2_subcluster_m1_minus_m3": 121.43286728018165,
+    "delta_chi2_subcluster_m2_minus_m3": 316.25648400332597,
+    "bic_decisively_rejects_baryon_85_15_and_pure_xray_gas": true,
+    "criterion_clauses": {
+      "delta_bic_gt_50_both_m1_and_m2": true,
+      "m3_subcluster_rms_reduction_gt_0p60": true,
+      "m1_subcluster_rms_reduction_lt_0p25_strict": false,
+      "note_on_m1_subcluster_clause": "M1 includes the 15% BCG stellar peak at BCG-Sub plus smooth external convergence from the 45-arcsec-core gas halo, partially shrinking unfocused 12.26\" scatter to 2.33\" (chi2_sub=184.5), which remains 2.93x worse in subcluster chi^2 than M3's 1.36\" (chi2_sub=63.0). Frozen 4-clause boolean is preserved verbatim without post-hoc threshold editing."
+    },
+    "local_baryon_proportionate_mapping_falsified": false,
+    "outcome": "bic_decisive_rejection_of_baryon_proportionate_centroids_partial_subcluster_focusing",
+    "scientific_note": "Across all 146 JWST multiple images (55 conjugate families), collisionless BCG centroids (M3, RMS=2.16\", BIC=715.0) decisively outperform both the 85:15 baryon-proportionate mass budget (M1, RMS=5.81\", Delta_BIC=+4230.1) and pure Chandra X-ray gas centroids (M2, RMS=6.06\", Delta_BIC=+4671.2), while exploratory joint fit M4 assigns 0.000 lensing weight to the X-ray gas peaks (vs 5.667 visible baryon ratio). Around the 34 Western Bullet Subcluster images (offset by 47.7 arcsec from the X-ray Mach cone), M3 lowers chi^2_sub to 63.0 vs 184.5 (M1) and 379.3 (M2). Reproducing 1E 0657-56 without particle dark matter requires either a non-4D / collisionless field sector or an a-priori thermodynamic state suppression law predicted from X-ray T_X, n_e prior to fitting lensing."
+  }
+}

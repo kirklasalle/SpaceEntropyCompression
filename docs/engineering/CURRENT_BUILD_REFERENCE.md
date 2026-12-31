@@ -10,7 +10,9 @@
 | Python | 3.10.0 in `emergent_matter_model/.venv` |
 | Companion documents | [Engineering Specification](ENGINEERING_SPECIFICATION.md), [Implementation Plan](FORMALIZATION_IMPLEMENTATION_PLAN.md), [Library catalog](../../knowledgebase/library/README.md) |
 
-This document records what exists and how it is built **today**. It is the
+> **December 31, 2026 historical-baseline note:** The October 9, 2026 snapshot below records the pre-formalization `0.9.1` as-built baseline preserved during the `1.0.0` engineering migration. For the current `1.0.0` system state (**78** registered CLI commands, FastAPI REST v2, **34** catalog datasets / **65** store-verified holdings, **124** knowledge-graph nodes / **148** edges, **690+** passing non-golden software tests, and all December 2026 Candidate A, Candidate B, Gaia DR4, and JWST Bullet Cluster artifacts), consult [STATUS.md](../../STATUS.md), [README.md](../../README.md), and the [2026 year-end dual-candidate synthesis](../EMRF_2026_YEAR_END_DUAL_CANDIDATE_SYNTHESIS.md).
+
+This document records what existed at the pre-formalization baseline. It is the
 reference that the formalization program must preserve: every capability
 listed here must still work, with the same results, after each migration step.
 

@@ -134,15 +134,26 @@ theory-only one-loop/interference code, and upgraded full-covariance baselines
    `12/12` points, CMS off-shell `ZZ+WW` `ins3183548` sets `κ_lo = 0.80076`,
    ATLAS NSBI `156805` sets `κ_lo = 0.68886`, and CMS heavy `H -> ttbar`
    `ins2942928` excludes `μ4 >= 357.00 GeV` (Tier 2) / `374.95 GeV` (Tier 3) at
-   `(R^-1=1000, m5=300)`. Next if pursued: mass-resolved resonant `X -> HH`
-   tables for the `m5 = 300 GeV` cascade corridor (`153.9–177.1 fb` diagnostic)
-   and future HEPData postings for `HIGP-2025-16` (`PART-001`) / `HIGP-2025-20`
-   (`PART-008`) under a new `v3` preregistration.
-3. **Candidate A Gaia DR4 wide binaries:** Frozen protocol
+   `(R^-1=1000, m5=300)`. **v3** resonant `X -> HH / HY` cascade readiness is now
+   frozen ([candidate_b_v3_resonant_hh_cascade_preregistration.json](knowledgebase/candidate_b_v3_resonant_hh_cascade_preregistration.json),
+   `3a321031…4271`; [readiness artifact](results/candidate_b_v3_resonant_hh_readiness_2026-12-31.json),
+   `24550531…711e`; [report](docs/engineering/CANDIDATE_B_V3_RESONANT_HH_READINESS_2026-12-31.md))
+   with exact scalar-width unitarity (`8.32e-15`) and NWA-gated synthetic checks
+   passing, awaiting optional manual browser download of the 8 INSPIRE-verified
+   resonant `HH/HY` HEPData `.zip` archives.
+3. **Candidate A Gaia DR4 wide binaries & Bullet Cluster JWST strong lensing:** Frozen protocol
    [gaia_wide_binary_dr4_v1.json](research/preregistrations/gaia_wide_binary_dr4_v1.json)
    (`e8857868…cdba`) executed live across `39,432` sources
    ([artifact](results/real_data_followup/gaia_dr4_wide_binary_mixture_test_2026-12-25.json),
-   `24d41f21…7556`): `6,826` NSS inner multiples vetoed, high-$g_N$ control
-   passed (`0.9752 ± 0.0097`), low-$g_N$ `γ_hat = 1.0982 ± 0.0211` (`ΔBIC +16.80`
-   vs naive `1.1997`). Next: hierarchical long-period triple modeling ($P > 20$ yr)
-   to test tension with the 2026 Cassini/DE440 `≤ 2%` quadrupole bound.
+   `24d41f21…7556`), and **Track 3A** forward-modeled Mardling–Aarseth `P > 20 yr`
+   hierarchical triples + DR4 proper-motion noise against the 2026 Cassini/DE440
+   `≤ 2%` quadrupole bound
+   ([gaia_dr4_hierarchical_triples_cassini_test_2026-12-31.json](results/real_data_followup/gaia_dr4_hierarchical_triples_cassini_test_2026-12-31.json),
+   `7ea58b5b…1f5`: best-fit `f_star = 0.125` explains `59.3%` of the post-NSS boost
+   under pure Newtonian gravity, while smooth EFE without triples stands in `4.20σ`
+   tension with Cassini). **Track 3B** executed the frozen 146-image JWST Bullet
+   Cluster strong-lensing test
+   ([bullet_cluster_jwst_strong_lensing_protocol_2026-12-31.json](knowledgebase/bullet_cluster_jwst_strong_lensing_protocol_2026-12-31.json),
+   `53b88644…2d8c`; [artifact](results/real_data_followup/bullet_cluster_jwst_lensing_test_2026-12-31.json)),
+   rejecting 85:15 baryon-proportionate (`ΔBIC = +4230.1`) and pure X-ray gas
+   (`ΔBIC = +4671.2`) centroids relative to collisionless BCG centroids (`RMS = 2.16"`).

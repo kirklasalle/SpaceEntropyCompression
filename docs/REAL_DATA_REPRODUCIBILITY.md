@@ -12,14 +12,24 @@ failed earlier runs are not expected to match a later corrected runner.
 
 Run from the repository root on Windows. The existing project interpreter is `emergent_matter_model\.venv\Scripts\python.exe`; its dependency declarations are in [pyproject.toml](../emergent_matter_model/pyproject.toml). Runtime/dependency and input hashes must accompany the numerical result artifacts. Do not substitute a fresh package environment and assume bitwise-identical optimizers.
 
-### Optional GPU resource (November 4, 2026)
+### Optional GPU resource and December 2026 unified CLI suite
 
 The GTX 1050 Ti resource, CUDA-12/CuPy installation, float64 requirements,
-memory limits, timing corrections and option-3 validation gates are recorded
-in the [GPU runbook](site/development/gpu-compute.md). The optional `gpu` extra
-does not change CPU requirements. Synthetic CPU/GPU agreement is not a passed
-reconstruction gate or a physical result. The option-3 protocol is frozen at
-commit `8437889`; do not normalize or amend its bytes.
+memory limits, timing corrections, Option-3 Amendments 1–3 validation gates,
+and the fused Pascal CUDA `float64` analytical-Jacobian LM solver (`7,149 s`
+full Action 1B SPARC fit, `V3b = 5.33e-14`) are recorded in the
+[GPU runbook](site/development/gpu-compute.md) and the
+[2026 year-end synthesis](EMRF_2026_YEAR_END_DUAL_CANDIDATE_SYNTHESIS.md).
+The optional `gpu` extra does not change CPU requirements. Frozen protocols
+(`candidate_a_option3_reconstruction_protocol.json` and Amendments 1–3) must
+never be edited in place. All **78 registered CLI commands** can be verified
+with `emrf doctor` and executed via `emrf run <command>` (including
+`evaluate-candidate-a-option3-sparc`, `analyze-gaia-dr4-wide-binaries`,
+`evaluate-gaia-dr4-triples-cassini`, `evaluate-bullet-cluster-jwst-lensing`,
+`evaluate-candidate-b-v2a-exact-box`, `evaluate-candidate-b-v2b`, and
+`evaluate-candidate-b-v3-hh`). Note: do not re-run `tools/build_real_data_report.py`
+on hosts without `tectonic` installed, because its generated TeX/PNG hashes are
+locked against `results/real_data_v1/manuscript_build.json`.
 
 ## Verification completed
 

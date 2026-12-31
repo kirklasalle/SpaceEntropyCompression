@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-31T21:53:02.630570+00:00",
+  "candidate_confirmed": false,
+  "knowledge_graph": {
+    "nodes": 124,
+    "edges": 148,
+    "sha256": "6e9221ae8ae53e22ec181717c156ef3de7cdeb8fe39a9b086f63e5b872ba48f7"
+  },
+  "data_catalog_and_store": {
+    "catalog_sha256": "35c08714314d3abc2c27a4dbf4631ab6709bc9f127c151c52ac47344bf485e71",
+    "catalog_datasets": 34,
+    "existing_holdings_datasets": 21,
+    "planned_datasets": 13,
+    "managed_holdings_verified": 65,
+    "restore_drill_receipt": "knowledgebase/library/drills/restore-2026-12-31.json",
+    "restore_drill_status": "passed"
+  },
+  "key_2026_result_artifacts": {
+    "candidate_a_option3_sparc_fit": {
+      "path": "results/candidate_a_option3_sparc_fit_2026-12-25.json",
+      "sha256": "1aaa2ac315a0ff661b56c565966406278c2d3887825c256bdfd2b197c6a22fe6",
+      "outcome": "rejected"
+    },
+    "gaia_dr4_wide_binary_mixture_test": {
+      "path": "results/real_data_followup/gaia_dr4_wide_binary_mixture_test_2026-12-25.json",
+      "sha256": "24d41f217d53c06d4c0ba9f374ba2933e16c2cefab2356e1648b94621c4c7556",
+      "low_gN_gamma_hat": 1.098237,
+      "nss_vetoed_pairs": 6826
+    },
+    "candidate_b_v2a_exact_box_test": {
+      "path": "results/candidate_b_v2a_exact_box_test_2026-12-25.json",
+      "sha256": "21d0d80eca91c4fa685f05bb6a8d7356d081dc6e44aaf32c97285086c6b1ac70",
+      "evidence_class": "upper_bounds_not_confirmation"
+    },
+    "candidate_b_v2b_external_hepdata_test": {
+      "path": "results/candidate_b_v2b_external_hepdata_test_2026-12-31.json",
+      "sha256": "d5822a5cd8b9f81c24578283211cd260a9da7856559d4e2dc9e12acde670c16e",
+      "evidence_class": "tier2_tier3_upper_bounds_not_confirmation"
+    }
+  }
+}

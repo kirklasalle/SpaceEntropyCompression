@@ -905,15 +905,121 @@
       }
     },
     {
+      "id": "cms-offshell-higgs-zz-ww-2026",
+      "title": "CMS off-shell Higgs boson width, self-coupling, Yukawa, and compositeness profile likelihoods in ZZ+WW (HEPData ins3183548)",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "hepdata-ins3183548-v1",
+      "url": "https://www.hepdata.net/record/ins3183548",
+      "data_doi": "10.17182/hepdata.174087.v1",
+      "citation": "CMS Collaboration (2026), Off-shell Higgs boson measurements: Yukawa couplings, self-coupling, compositeness, and width, Phys. Rev. D 114 (2026) 112013, arXiv:2607.23352 (PART-007)",
+      "doi": "10.1103/bpgj-ddf9",
+      "license_terms_url": "https://www.hepdata.net/terms",
+      "redistribution": "Public HEPData CC0 scientific tables; cite CMS Collaboration and HEPData. Raw ZIP stays in git-ignored data/external.",
+      "acquisition": "Downloaded manually by PI Kirk LaSalle in a visible desktop browser on 2026-12-31 (zero Cloudflare bypass) and evaluated in tools/evaluate_candidate_b_v2b_external_hepdata.py.",
+      "holdings": [
+        {
+          "path": "data/external/candidate_b/raw/HEPData-ins3183548-v1.zip",
+          "url": "https://www.hepdata.net/download/submission/ins3183548/1/yaml",
+          "bytes": 48429,
+          "sha256": "48715a8722c2d38c2af64fc0b484f439460db3f1dd29795d5af454bb8bfdad60"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-31",
+        "source": "results/candidate_b_v2b_external_hepdata_test_2026-12-31.json"
+      }
+    },
+    {
+      "id": "atlas-nsbi-offshell-higgs-zz-2025",
+      "title": "ATLAS neural simulation-based inference (NSBI) off-shell Higgs production and width likelihoods in H* -> ZZ (HEPData 156805 / ins2854934)",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "hepdata-156805-ins2854934-v1",
+      "url": "https://www.hepdata.net/record/156805",
+      "data_doi": "10.17182/hepdata.156805.v1",
+      "citation": "ATLAS Collaboration (2025), Measurement of off-shell Higgs boson production in the H* -> ZZ -> 4l decay channel using a neural simulation-based inference technique, Rep. Prog. Phys. 88 (2025) 057803, arXiv:2412.01548 (PART-004)",
+      "doi": "10.1088/1361-6633/adcd9a",
+      "license_terms_url": "https://www.hepdata.net/terms",
+      "redistribution": "Public HEPData CC0 scientific tables; cite ATLAS Collaboration and HEPData. Raw ZIP stays in git-ignored data/external.",
+      "acquisition": "Downloaded manually by PI Kirk LaSalle in a visible desktop browser on 2026-12-31 as HEPData-ins2854934-v1.zip, staged as HEPData-156805-ins2854934-v1.zip, and evaluated in tools/evaluate_candidate_b_v2b_external_hepdata.py.",
+      "holdings": [
+        {
+          "path": "data/external/candidate_b/raw/HEPData-156805-ins2854934-v1.zip",
+          "url": "https://www.hepdata.net/download/submission/ins2854934/1/yaml",
+          "bytes": 1788497,
+          "sha256": "b5654cdcf2022dfc7a0c187f54cbb1ffaeafee90f82992d2bf61f540989cae9e"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-31",
+        "source": "results/candidate_b_v2b_external_hepdata_test_2026-12-31.json"
+      }
+    },
+    {
+      "id": "cms-heavy-scalar-ttbar-interference-2025",
+      "title": "CMS heavy pseudoscalar and scalar A/H -> t tbar 2D interference profile likelihoods and 95% CL coupling limits (HEPData ins2942928 v2)",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "hepdata-ins2942928-v2",
+      "url": "https://www.hepdata.net/record/ins2942928",
+      "citation": "CMS Collaboration (2025), Search for heavy pseudoscalar and scalar bosons decaying to a top quark pair in proton-proton collisions at sqrt(s) = 13 TeV, Rep. Prog. Phys. 88 (2025) 127801, arXiv:2507.05119 (PART-021)",
+      "doi": "10.1088/1361-6633/ae2207",
+      "license_terms_url": "https://www.hepdata.net/terms",
+      "redistribution": "Public HEPData CC0 scientific tables; cite CMS Collaboration and HEPData. Raw ZIP stays in git-ignored data/external.",
+      "acquisition": "Downloaded manually by PI Kirk LaSalle in a visible desktop browser on 2026-12-31 (1,764 2D -2dNLL scans + 64 limit/K-factor tables) and evaluated in tools/evaluate_candidate_b_v2b_external_hepdata.py.",
+      "holdings": [
+        {
+          "path": "data/external/candidate_b/raw/HEPData-ins2942928-v2.zip",
+          "url": "https://www.hepdata.net/download/submission/ins2942928/2/yaml",
+          "bytes": 13187577,
+          "sha256": "3498e1334b653654443617776d7f09ba2fb32c50f417ac2dc6bc2c5a859c85a6"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-31",
+        "source": "results/candidate_b_v2b_external_hepdata_test_2026-12-31.json"
+      }
+    },
+    {
+      "id": "atlas-cms-run2-hh-combination-2026",
+      "title": "ATLAS and CMS joint Run 2 Higgs boson pair (HH) production profile likelihoods and limits (HEPData ins3124422)",
+      "status": "existing_holding",
+      "priority": "high",
+      "version": "hepdata-ins3124422-v1",
+      "url": "https://www.hepdata.net/record/ins3124422",
+      "citation": "ATLAS and CMS Collaborations (2026), Combination of ATLAS and CMS searches for Higgs boson pair production at sqrt(s) = 13 TeV, Phys. Rev. Lett. 137 (2026) 131803, arXiv:2602.23991 (PART-011)",
+      "doi": "10.1103/27s7-2frt",
+      "license_terms_url": "https://www.hepdata.net/terms",
+      "redistribution": "Public HEPData CC0 scientific tables; cite ATLAS and CMS Collaborations and HEPData. Raw ZIP stays in git-ignored data/external.",
+      "acquisition": "Downloaded manually by PI Kirk LaSalle in a visible desktop browser on 2026-12-31 (24 official joint -2 ln Lambda scans + 8 limit/contour tables) and evaluated in tools/evaluate_candidate_b_v2b_external_hepdata.py.",
+      "holdings": [
+        {
+          "path": "data/external/candidate_b/raw/HEPData-ins3124422-v1.zip",
+          "url": "https://www.hepdata.net/download/submission/ins3124422/1/yaml",
+          "bytes": 2048279,
+          "sha256": "7382f08cec4d586bbb7d921f75bbd1ad4a69598a70ed14cf6ed603c4cc10fcf3"
+        }
+      ],
+      "verified": {
+        "local_hashes": true,
+        "verified_at": "2026-12-31",
+        "source": "results/candidate_b_v2b_external_hepdata_test_2026-12-31.json"
+      }
+    },
+    {
       "id": "candidate-b-2026-hepdata-queue",
-      "title": "Candidate B 2025-2026 blinded HEPData queue (CMS-HIG-24-002/25-003/22-013, ATLAS HIGP-2025-16/18/20)",
+      "title": "Candidate B remaining 2026 HEPData queue (ATLAS HIGP-2025-16/20 unposted; resonant X -> HH/HY PART-015..020)",
       "status": "planned",
       "priority": "high",
       "url": "https://www.hepdata.net/record/ins3161000",
       "citation": "ATLAS & CMS Collaborations (2025-2026); see results/candidate_b_blinded_data_readiness_2026-12-25.json",
       "license_terms_url": "https://www.hepdata.net/terms",
       "redistribution": "Upstream scientific release; confirm exact terms and checksums before automated ingestion.",
-      "acquisition": "Planned from the 2026-12-25 EMRF new-findings catalogue; requires approval/preregistration before use.",
+      "acquisition": "Remaining planned Candidate B v3 records after 2026-12-31 ingestion of ins3183548, 156805, ins2942928, and ins3124422 (with ins3161000 confirmed at v1); requires v3 preregistration before ingestion.",
       "verified": {
         "needs_confirmation": [
           "machine-readable table release or browser HEPData verification"

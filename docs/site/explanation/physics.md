@@ -18,8 +18,25 @@ Entropy is a thermodynamic state variable, not an extra spatial coordinate.
 Two candidate programs run concurrently. Candidate A re-describes existing
 geometry and energy organization inside general relativity; Candidate B adds a
 separately budgeted exchange sector, tested so far as a restricted
-extra-dimension Higgs portal. Both remain research programs, not confirmed
-replacements for general relativity or dark matter. B's public-data tests give
-bounds on its new coupling, not evidence for it. A's one data test, of an
-assistant-proposed operationalization (M = observed baryons), rejected that
-operationalization on SPARC; Kirk's choice of C and M is still pending.
+extra-dimension Higgs portal. Both remain research programs, not confirmed replacements for general relativity
+or dark matter (`candidate_confirmed: false` across all artifacts):
+
+- **Candidate A (within GR):** Kirk authorized testing all three `C_m` options.
+  Option 1 passes conditional GR algebra checks (`81` checks, not empirical support).
+  Option 2 (`M = observed baryons, alpha = 1`) is **rejected** across `153` SPARC
+  galaxies, and the fixed power-law 3-D Option-3 operationalization under Amendments
+  1–3 is **rejected** across `10` primary (`ΔQ_cons = 263.5–307.8` vs `45.31`) and
+  `6` CO (`254.7–345.8` vs `32.91`) Leroy/SPARC galaxies. Separately, the 146-image
+  JWST Bullet Cluster strong-lensing test rejects local 85:15 baryon (`ΔBIC = +4,230.1`)
+  and pure X-ray gas (`+4,671.2`) centroids relative to collisionless BCG peaks, while
+  live ESA Gaia DR4 wide-binary reanalysis vetoes `6,826` (`35.7%`) NSS inner multiples
+  and shows `59.3%` of the post-NSS boost explained by `P > 20 yr` triples at
+  `f_star = 0.125` (`4.20σ` tension for smooth unscreened EFE vs. 2026 Cassini/DE440).
+- **Candidate B (extra-dimensional exchange):** Tested on the restricted `S^1`
+  Kaluza–Klein Higgs portal across `v1` (ATLAS contour & global-`mu`), `v2-A-box`
+  (exact 6-flavor Passarino–Veltman `gg -> ZZ` quark-box continuum), live 5-archive
+  `v2-B` external HEPData profile likelihoods (`ins3124422` `HH` `κ_lo = 0.86712`
+  across `12/12` points, `ins3183548` `0.80076`, `156805` `0.68886`, `ins2942928`
+  `H -> ttbar` `357.00 / 374.95 GeV` at `(1000, 300)`), and blinded `v3` resonant
+  `X -> HH / HY` cascade readiness. Because `mu4 = 0` reduces identically to the
+  Standard Model, all collider tests set upper bounds on `mu4` and never confirm B.
