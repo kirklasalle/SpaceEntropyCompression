@@ -64,3 +64,11 @@ and small-scale clustering with `CAMB 1.6.0` parity `0.35%`), adiabatic viscous 
 (`R_P(0.10) = 0.0049`, `Δχ² = +11,529.2`) and `DE -> DM` exchange `M5` (`+12.451`)
 are **falsified** (`c_eff^2 <= 1.0e-6` required for `M4`); causal silent `M4b`
 is in tension (`+4.843`); and `M3A` survives (`+0.173` / `+2.887`) at $\delta = 1.00047$.
+In Stage 4 (`v4`, ultra-light wave / `FDM` multi-scale test & Bianconi `GfE` audit),
+pure FDM clears the Stage 3 LSS bound for $m_\psi \ge 3.16\times 10^{-26}\text{ eV}$
+($c_s^2 = 4.77\times 10^{-18}$ at $10^{-22}\text{ eV}$), **but** fails the pure-FDM
+Catch-22 (`0 / 23` masses solve both `0.5–2.0 kpc` dwarf cores and Lyman-$\alpha$/UFD
+bounds), while mixed wave fractions remain constrained (`f_psi <= 0.01–0.10` below
+$10^{-26}\text{ eV}$). Bianconi `GfE` (`2408.14391`, `2510.22545`, `2610.34496`) is
+logged as `deferred_theoretical_closure_not_fabricated`. See
+[research sections (I–IV)](research-sections.md).

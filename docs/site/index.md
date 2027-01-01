@@ -32,12 +32,14 @@ compatibility is certified on Java 17 and exercised on JDK 25.
 
 ## December 2026 research & tooling status
 
-As of December 31, 2026, EMRF registers **81 CLI commands** (documented in the
-[CLI reference](reference/cli.md) and [REST v2 reference](reference/api-v2.md)),
-tracks **34 observational datasets** (`21 existing_holding`, `13 planned`) in the
-content-addressed data library, maintains a **124-node / 148-edge** evidence-qualified
-knowledge graph, and passes **710+ non-golden software tests**. Neither Candidate A
-nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
+As of December 31, 2026, EMRF operates as **four strictly separated
+[research sections (I–IV)](explanation/research-sections.md)**, registers
+**82 CLI commands** (documented in the [CLI reference](reference/cli.md) and
+[REST v2 reference](reference/api-v2.md)), tracks **34 observational datasets**
+(`21 existing_holding`, `13 planned`) in the content-addressed data library,
+maintains a **124-node / 148-edge** evidence-qualified knowledge graph, and
+passes **716+ non-golden software tests**. Neither Candidate A nor Candidate B
+is empirically confirmed (`candidate_confirmed: false`):
 
 - **Candidate A:** Option 2 (`153` SPARC galaxies) and fixed-power-law 3-D Option 3
   (`10` primary + `6` CO Leroy/SPARC galaxies under Amendments 1–3 on CUDA `float64`)
@@ -68,4 +70,9 @@ nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
   Stage 3 (`v3`, `emrf run evaluate-frontier1-v3-stage3`, linear growth & $P(k)$)
   falsifies adiabatic viscous `M4a` (`R_P(0.10) = 0.0049`, `c_eff^2 <= 1.0e-6` bound)
   and `M5` (`+12.451`), puts causal silent `M4b` in tension (`+4.843`), and leaves
-  `M3A` surviving (`+0.173`/`+2.887`) at $\delta = 1.00047$.
+  `M3A` surviving (`+0.173`/`+2.887`) at $\delta = 1.00047$. Stage 4 (`v4`,
+  `emrf run evaluate-frontier1-v4-fdm`, ultra-light wave / `FDM` multi-scale test
+  & Bianconi `GfE` audit) quantifies the pure-FDM Catch-22 (`0/23` masses satisfy
+  both dwarf cores and Lyman-$\alpha$/UFD bounds; LSS allows `f_psi <= 0.01–0.10`
+  below $10^{-26}\text{ eV}$) and logs `GfE` honestly as
+  `deferred_theoretical_closure_not_fabricated`.

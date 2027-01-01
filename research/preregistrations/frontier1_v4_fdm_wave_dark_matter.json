@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "preregistration_id": "frontier1_v4_fdm_wave_dark_matter_2026-12-31",
+  "title": "EMRF Frontier 1 v4 (Stage 4): Candidate-A/B-Agnostic Ultra-Light Wave / Fuzzy Dark Matter (FDM) Multi-Scale Perturbation Test & Bianconi Gravity-from-Entropy (GfE) Theoretical Readiness Audit",
+  "created_date": "2026-12-31",
+  "status": "frozen_before_executing_frontier1_v4_fdm",
+  "candidate_a_b_agnostic": true,
+  "candidate_confirmed": false,
+  "blinded_at_freeze": false,
+  "evidence_class": "preregistered_non_blind_archival_fdm_multiscale_cosmology_and_gfe_readiness_audit_agnostic_of_candidates_a_and_b",
+  "authorizing_pi": {
+    "name": "Kirk LaSalle",
+    "date": "2026-12-31",
+    "scope": "Explicitly agnostic of Candidates A and B. Formalize 4-Section EMRF architecture and evaluate the two open Frontier 1 doors left after Stage 3: (1) Ultra-Light Wave / Fuzzy Dark Matter (FDM) quantum-pressure multi-scale test under the Stage 3 c_eff^2 <= 1.0e-6 bound, and (2) honest theoretical readiness audit of Bianconi's Gravity from Entropy (GfE / LambdaGfE) framework without inventing ad-hoc H(z) equations."
+  },
+  "prior_knowledge_disclosure": [
+    "All background parameters are strictly frozen at the Frontier 1 v2 (Stage 2) flat-LCDM primary joint fit (results/real_data_followup/frontier1_v2_stage2_cmb_viscous_exchange_2026-12-31.json, SHA-256 0e46d02d29d0d6a3326dacf67ecb3bb55a51efaba1e642c06cecf9b1cd5329c1) — zero background refitting.",
+    "The Stage 3 effective sound-speed ceiling c_eff^2 <= 1.0e-6 at k = 0.10 h/Mpc is taken directly from results/real_data_followup/frontier1_v3_stage3_perturbations_growth_2026-12-31.json (SHA-256 fa3796b247543026b5f7961745777bb7012d133ae644ef2303aacae72db79ede).",
+    "Published Lyman-alpha (Rogers & Peiris 2021, arXiv:2007.12705), UFD dynamical heating (Dalal & Kravtsov 2022, arXiv:2203.05750), DESI DR1 EFTofLSS ULA (Verdiani et al. 2026, arXiv:2607.11876), and dwarf soliton core scaling (Schive et al. 2014, arXiv:1407.7762) are public prior knowledge.",
+    "Zero Frontier 1 v4 FDM multi-scale JSON artifacts were produced prior to freezing this preregistration.",
+    "Strictly agnostic of EMRF Candidate A and Candidate B: no outcome confirms or falsifies Candidate A or Candidate B."
+  ],
+  "frozen_stage2_background_source": {
+    "logical_path": "results/real_data_followup/frontier1_v2_stage2_cmb_viscous_exchange_2026-12-31.json",
+    "sha256": "0e46d02d29d0d6a3326dacf67ecb3bb55a51efaba1e642c06cecf9b1cd5329c1"
+  },
+  "frozen_stage3_perturbation_source": {
+    "logical_path": "results/real_data_followup/frontier1_v3_stage3_perturbations_growth_2026-12-31.json",
+    "sha256": "fa3796b247543026b5f7961745777bb7012d133ae644ef2303aacae72db79ede"
+  },
+  "primordial_amplitude_normalization": {
+    "a_init": 0.01,
+    "z_init": 99.0,
+    "initial_conditions": "Baryons and cold dark matter start in the matter-era growing mode (delta = a_init, theta_tilde = -a_init). Wave dark matter starts with initial contrast attenuated by the Hu, Barkana & Gruzinov (2000, arXiv:astro-ph/0003365) matter-equality transfer envelope |T_HBG(k; m_psi)| = |cos(x_J^3)| / (1 + x_J^8), capturing early radiation-era quantum-pressure suppression.",
+    "common_sigma8_anchor": 0.8137,
+    "common_sigma8_citation": "Camphuis et al. (2025/2026), arXiv:2506.20707 (COS-014)"
+  },
+  "model_equations": {
+    "sound_speed_sq": "c_s,FDM^2(k, a) = kappa^2 / (1 + kappa^2), where kappa = (hbar * c * k_phys) / (2 * m_psi * a) (Hwang & Noh 2009, arXiv:0902.4738; Marsh 2016, Phys. Rep. 643, 1, arXiv:1510.07633).",
+    "jeans_wavenumber": "k_J(a) = (6 * Omega_m(a))^(1/4) * a * sqrt(m_psi * hbar * H(a)) / (hbar * c).",
+    "hbg_transfer": "T_HBG(k; m_psi) = cos(x_J^3) / (1 + x_J^8), m_22 = m_psi / 1e-22 eV, k_J,eq = 9.0 * m_22^(1/2) Mpc^-1, x_J = 1.61 * m_22^(1/18) * (k_phys / k_J,eq) (Hu, Barkana & Gruzinov 2000, arXiv:astro-ph/0003365, Eqs. 8-9).",
+    "soliton_core_radius": "r_c(m_psi, M_h) = 1.6 kpc * (m_psi / 1e-22 eV)^(-1) * (M_h / 1e9 M_sun)^(-1/3) (Schive et al. 2014, Phys. Rev. Lett. 113, 261302, arXiv:1407.7762)."
+  },
+  "model_grids": {
+    "pure_fdm_mass_grid_eV": [
+      1.0e-28,
+      3.1622776601683795e-28,
+      1.0e-27,
+      3.1622776601683795e-27,
+      1.0e-26,
+      3.1622776601683795e-26,
+      1.0e-25,
+      3.1622776601683795e-25,
+      1.0e-24,
+      3.1622776601683795e-24,
+      1.0e-23,
+      3.1622776601683795e-23,
+      1.0e-22,
+      3.1622776601683795e-22,
+      1.0e-21,
+      3.1622776601683795e-21,
+      1.0e-20,
+      2.0e-20,
+      3.1622776601683795e-20,
+      1.0e-19,
+      3.0e-19,
+      3.1622776601683795e-19,
+      1.0e-18
+    ],
+    "k_h_Mpc_grid": [0.05, 0.10, 0.20, 1.0, 5.0, 10.0],
+    "mixed_fdm_grid": {
+      "f_psi_values": [0.01, 0.05, 0.10, 0.25, 0.50, 1.00],
+      "m_psi_eV_values": [1.0e-28, 3.1622776601683795e-28, 1.0e-27, 3.1622776601683795e-27, 1.0e-26, 3.1622776601683795e-26, 1.0e-25, 1.0e-24]
+    }
+  },
+  "published_growth_and_clustering_benchmarks": {
+    "eboss_dr16_fsigma8": {
+      "citation": "Alam et al. (2021), Phys. Rev. D 103, 083533, arXiv:2007.08991 (Table III consensus)",
+      "points": [
+        {"label": "BOSS_LOWZ_CMASS_z038", "z": 0.38, "value": 0.497, "sigma": 0.045},
+        {"label": "BOSS_LOWZ_CMASS_z051", "z": 0.51, "value": 0.459, "sigma": 0.038},
+        {"label": "eBOSS_LRG_z070", "z": 0.70, "value": 0.473, "sigma": 0.041},
+        {"label": "eBOSS_ELG_z085", "z": 0.85, "value": 0.315, "sigma": 0.095},
+        {"label": "eBOSS_QSO_z148", "z": 1.48, "value": 0.462, "sigma": 0.045}
+      ]
+    },
+    "late_time_lensing_and_fs_anchors": {
+      "points": [
+        {
+          "label": "cmb_lensing_joint_spt3g_act_planck",
+          "observable": "sigma8_omegam_025",
+          "value": 0.6020,
+          "sigma": 0.0084,
+          "citation": "Omori et al. (2026), arXiv:2608.31136 (COS-015)"
+        },
+        {
+          "label": "kids_legacy_dr5_shear",
+          "observable": "S8",
+          "value": 0.815,
+          "sigma": 0.0185,
+          "citation": "Wright et al. (2025), A&A 703, A158, arXiv:2503.19441 (COS-023)"
+        },
+        {
+          "label": "des_y6_3x2pt",
+          "observable": "S8",
+          "value": 0.789,
+          "sigma": 0.012,
+          "citation": "DES Collaboration (2026), arXiv:2601.14559 (COS-024)"
+        },
+        {
+          "label": "desi_dr1_fs_pb_dr2_bao",
+          "observable": "S8",
+          "value": 0.880,
+          "sigma": 0.028,
+          "citation": "Forero-Sanchez et al. (2026), arXiv:2606.23936 (COS-004)"
+        }
+      ]
+    },
+    "void_and_modified_gravity_checks": {
+      "desi_quasar_void_act_dr6_lensing": {
+        "z": 1.5,
+        "observable": "D_model(1.5) / D_M0(1.5)",
+        "value": 1.000,
+        "sigma": 0.133,
+        "citation": "Richarte, Lambas, Ruiz & Toscano (2026), arXiv:2612.27141"
+      },
+      "desi_fs_modified_gravity_mu0": {
+        "observable": "G_eff(0)/G - 1",
+        "value": 0.05,
+        "sigma": 0.22,
+        "citation": "Ishak et al. (2025), JCAP 09 (2025) 053, arXiv:2411.12026 (COS-005)"
+      }
+    },
+    "desi_dr1_eftoflss_ula_reference": {
+      "citation": "Verdiani et al. (2026), Phys. Rev. D 114, 083506, arXiv:2607.11876",
+      "m_a_eV": 1.0e-29,
+      "f_ula_upper_bound_95": 0.003,
+      "note": "EFTofLSS + Planck + ACT subcomponent constraint improving CMB-only bounds by >2x for 1e-32 <= m_a <= 1e-24 eV."
+    },
+    "lyman_alpha_forest_bound": {
+      "citation": "Rogers & Peiris (2021), Phys. Rev. Lett. 126, 071302, arXiv:2007.12705",
+      "m_psi_lower_bound_95_eV": 2.0e-20,
+      "applies_to_f_psi": 1.0
+    },
+    "ufd_dynamical_heating_bound": {
+      "citation": "Dalal & Kravtsov (2022), Phys. Rev. D 106, 063517, arXiv:2203.05750",
+      "followup_citation": "May, Dalal & Kravtsov (2025), arXiv:2509.02781",
+      "m_psi_lower_bound_eV": 3.0e-19,
+      "applies_to_f_psi": 1.0
+    },
+    "dwarf_soliton_core_window": {
+      "citation": "Schive et al. (2014), Phys. Rev. Lett. 113, 261302, arXiv:1407.7762",
+      "reference_halo_mass_msun": 1.0e9,
+      "r_c_min_kpc": 0.5,
+      "r_c_max_kpc": 2.0
+    }
+  },
+  "bianconi_gfe_theoretical_readiness_audit": {
+    "status": "deferred_theoretical_closure_not_fabricated",
+    "citations": [
+      {
+        "authors": "Bianconi, G.",
+        "year": 2025,
+        "title": "Gravity from entropy",
+        "journal": "Phys. Rev. D 111, 066001",
+        "arxiv": "2408.14391"
+      },
+      {
+        "authors": "Bianconi, G.",
+        "year": 2026,
+        "title": "Thermodynamics of the gravity from entropy theory",
+        "journal": "Phys. Rev. D 114, 024042",
+        "arxiv": "2510.22545"
+      },
+      {
+        "authors": "Bianconi, G.",
+        "year": 2026,
+        "title": "Lambda-Gravity from Entropy (LambdaGfE)",
+        "journal": "arXiv preprint",
+        "arxiv": "2610.34496"
+      }
+    ],
+    "finding": "In the low-energy, small-curvature regime with perfect-fluid matter and radiation, Bianconi's GfE / LambdaGfE field equations reduce to standard Friedmann cosmology accompanied by an emergent dynamical dark-energy term (local k-temperatures and k-pressures satisfy a first law with non-decreasing total entropy). Exact quantitative deviations in H(z) beyond flat LCDM depend on specifying the induced matter metric operator G and coupling parameters not uniquely fixed into a single closed-form observational H(z) parameterization. EMRF refuses to invent an ad-hoc proxy H(z) and therefore logs GfE as deferred_theoretical_closure_not_fabricated until an explicit closed FRW ODE with pinned couplings is published or derived."
+  },
+  "decision_rules": {
+    "stage3_lss_pass": "delta_chi2_growth_vs_m0 <= 4.0 AND 0.50 <= R_P_k010 <= 2.00 AND c_s2_k010_z0 <= 1.0e-6",
+    "stage3_lss_falsified": "delta_chi2_growth_vs_m0 > 9.0 OR R_P_k010 < 0.50",
+    "lyman_alpha_pass": "For f_psi = 1.0: m_psi >= 2.0e-20 eV",
+    "ufd_heating_pass": "For f_psi = 1.0: m_psi >= 3.0e-19 eV",
+    "soliton_core_window_match": "0.5 <= r_c_dwarf_1e9_kpc <= 2.0",
+    "epistemic_rule": "Multi-scale survival tests only wave-dark-matter phenomenology (Section III) and remains strictly agnostic of Candidates A and B (candidate_confirmed: false)."
+  }
+}

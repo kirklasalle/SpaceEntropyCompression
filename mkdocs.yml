@@ -28,6 +28,7 @@ nav:
       - Python SDK: reference/sdk.md
   - Explanations:
       - Evidence classes: explanation/evidence.md
+      - Research sections (I–IV): explanation/research-sections.md
       - Physics scope: explanation/physics.md
       - Frontier 1 cosmology (agnostic): explanation/frontier1-cosmology.md
       - Architecture: explanation/architecture.md

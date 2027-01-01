@@ -127,3 +127,38 @@ viscosity (`M4b`) enters tension (`+4.843`), and `M3A` survives only because Sta
 pinned it to $\delta = 1.00047$ (`0.047%` from standard GR+$\Lambda$).
 
 Full report: `docs/research/FRONTIER1_V3_STAGE3_PERTURBATIONS_GROWTH_REPORT_2026-12-31.md`.
+
+## Stage 4 (`v4`): Ultra-Light Wave / Fuzzy Dark Matter (`FDM`) & Bianconi `GfE` audit
+
+Under frozen preregistration `research/preregistrations/frontier1_v4_fdm_wave_dark_matter.json`
+(`SHA-256: 06a45156…4276`, strictly `candidate_a_b_agnostic: true`,
+`candidate_confirmed: false`), Stage 4 tests the two remaining open doors after
+Stage 3:
+
+1. **Ultra-Light Wave / Fuzzy Dark Matter (`FDM`):** Exact 3-fluid linear perturbation
+   ODE with scale-dependent quantum-pressure sound speed
+   $c_{s,\text{FDM}}^2(k, a) = \kappa^2/(1+\kappa^2)$ across **23 pure-FDM masses**
+   ($10^{-28}$–$10^{-18}\text{ eV}$) and a **`6 × 8` mixed-DM grid** (`f_psi`),
+   passing all 7 synthetic/analytic checks (`CDM` parity `7.19e-11`, `k_J(10^-22) = 69.19 Mpc^-1`,
+   `HBG` power half-mode `4.584 Mpc^-1` = `1.87%` vs `4.5`).
+   - **Stage 3 LSS lower bound (100% FDM, `k = 0.10 h/Mpc`):** $m_\psi \ge 3.16\times 10^{-26}\text{ eV}$ (`Δχ² = -0.416`, `R_P(0.10) = 0.99078`).
+   - **FDM Catch-22 confirmed (`0 / 23` solutions):** At $m_\psi = 10^{-22}\text{ eV}$,
+     `c_s^2(0.10, z=0) = 4.77e-18` (12 orders below Stage 3's `1.0e-6` ceiling) and
+     `r_c(10^9 M_sun) = 1.60 kpc`, **yet** Lyman-$\alpha$ (`Rogers & Peiris 2021`,
+     `> 2.0e-20 eV`) shrinks the core to `0.008 kpc` (`8 pc`) and UFD dynamical heating
+     (`Dalal & Kravtsov 2022`, `> 3.0e-19 eV`) shrinks it to `0.00053 kpc` (`0.53 pc`).
+   - **Mixed wave fraction (`f_psi`):** Stage 3 LSS allows `f_psi <= 0.01` for
+     $m_\psi \le 3.16\times 10^{-27}\text{ eV}$ and `f_psi <= 0.10` at $10^{-26}\text{ eV}$.
+2. **Bianconi *Gravity from Entropy* (`GfE` / $\Lambda\text{GfE}$):** Audited
+   `arXiv:2408.14391`, `2510.22545`, and `2610.34496`; logged honestly as
+   `deferred_theoretical_closure_not_fabricated` because low-energy FRW solutions
+   reduce to Friedmann+emergent $\Lambda$ without uniquely fixing a closed-form
+   beyond-$\Lambda\text{CDM}$ $H(z)$ parameterization.
+
+```bash
+py -3.12 tools/evaluate_frontier1_v4_fdm.py --verify-synthetic
+emrf run evaluate-frontier1-v4-fdm
+```
+
+Full report: `docs/research/FRONTIER1_V4_FDM_WAVE_DARK_MATTER_REPORT_2026-12-31.md`.
+Result JSON (`SHA-256: cccc5c32…51e6`): `results/real_data_followup/frontier1_v4_fdm_wave_dark_matter_2026-12-31.json`.

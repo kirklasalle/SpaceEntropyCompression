@@ -66,3 +66,11 @@ Under frozen [Stage 3 preregistration](../research/preregistrations/frontier1_v3
 - **`M5_bidirectional_exchange` (`DE -> DM`):** `σ8 = 0.7670`, `CMB lensing = 0.5783` (`-2.82σ`), `Δχ² = +12.451` → **`falsified_perturbation_gate`**.
 - **`M4b_viscous_causal_silent` (`c_eff² ≡ 0`):** `R_P(0.10) = 0.9218`, `σ8 = 0.7812`, `Δχ² = +4.843` → **`tension_perturbation_gate`**.
 - **`M3A` (`δ = 1.00047`):** `min_gr_poisson` `Δχ² = +0.173`, `tsallis_Geff` `Δχ² = +2.887` → **`survives_stage3_growth_gate`** (within `0.047%` of standard GR+$\Lambda$).
+
+### Frontier 1 `v4` (Stage 4): Ultra-Light Wave / Fuzzy Dark Matter (`FDM`) & Bianconi `GfE` Audit
+
+Under frozen preregistration [`frontier1_v4_fdm_wave_dark_matter.json`](../research/preregistrations/frontier1_v4_fdm_wave_dark_matter.json) (`SHA-256: 06a45156…4276`), result [`frontier1_v4_fdm_wave_dark_matter_2026-12-31.json`](../results/real_data_followup/frontier1_v4_fdm_wave_dark_matter_2026-12-31.json) (`SHA-256: cccc5c32…51e6`), and report [`FRONTIER1_V4_FDM_WAVE_DARK_MATTER_REPORT_2026-12-31.md`](research/FRONTIER1_V4_FDM_WAVE_DARK_MATTER_REPORT_2026-12-31.md) — **Section III**, strictly `candidate_a_b_agnostic: true`, `candidate_confirmed: false`:
+- **Pure 100% FDM (`23` masses):** Stage 3 LSS requires $m_\psi \ge 3.16\times 10^{-26}\text{ eV}$ (`Δχ² = -0.416`, `R_P(0.10) = 0.99078`). At $m_\psi = 10^{-22}\text{ eV}$, $c_s^2 = 4.77\times 10^{-18}$ clears LSS trivially while giving a `1.60 kpc` soliton core — **but** Lyman-$\alpha$ (`> 2.0e-20 eV`) shrinks it to `0.008 kpc` and UFD heating (`> 3.0e-19 eV`) shrinks it to `0.00053 kpc`. **Catch-22 confirmed (`0 / 23` solutions).**
+- **Mixed wave DM (`f_psi`):** Stage 3 LSS allows `f_psi <= 0.01` ($m_\psi \le 3.16\times 10^{-27}\text{ eV}$) and `f_psi <= 0.10` ($m_\psi = 10^{-26}\text{ eV}$).
+- **Bianconi `GfE` (`arXiv:2408.14391`, `2510.22545`, `2610.34496`):** Audited honestly as `deferred_theoretical_closure_not_fabricated`.
+- **4-Section Charter:** Formalized in [EMRF Sectioned Research Charter](EMRF_SECTIONED_RESEARCH_CHARTER.md) and [Section IV Conceptual Origin Sandbox](research/SECTION_IV_CONCEPTUAL_ORIGIN_SANDBOX.md) (`82` registered CLI commands).
