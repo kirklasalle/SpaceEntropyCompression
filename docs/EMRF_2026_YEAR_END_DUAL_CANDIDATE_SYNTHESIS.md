@@ -57,3 +57,12 @@ Under frozen [Stage 2 preregistration](../research/preregistrations/frontier1_ch
 - **`M3A_horizon_entropy_equipartition` (`k_tot = 5`):** snaps to `δ = 1.00047` (`χ²_CMB = 0.009`, `H0 = 69.12`), `ΔBIC = +5.135` → **`competitive_parity`**.
 - **`M4_bulk_viscous_dark_fluid` (zero `Λ`, `k_tot = 5`):** `α = -0.4966`, `ζ̃_0 = 0.6643`, `Δχ² = -1.643`, Dovekie **`-2.497`**, Union3 **`-1.767`**, `ΔBIC = +5.738` → **`competitive_parity`** (awaits Stage 3 linear perturbation / $f\sigma_8$ tests).
 - **`M5_bidirectional_dark_exchange` (`k_tot = 5`):** selects **`DE -> DM`** (`β_ex = +0.02635`, `+0.0319` on Dovekie/Union3 stacks), `Δχ² = -1.201`, Dovekie **`-3.037`**, Union3 **`-2.214`**, `ΔBIC = +6.180` → **`moderate_disfavor`**.
+
+### 4.2 Stage 3 (`v3`): Linear Perturbations, $f\sigma_8$, $S_8$, Small-Scale Clustering & Void Lensing
+
+Under frozen [Stage 3 preregistration](../research/preregistrations/frontier1_v3_stage3_perturbations_growth.json) (`e8722973…f947`, `candidate_a_b_agnostic: true`, `candidate_confirmed: false`), `emrf run evaluate-frontier1-v3-stage3` ([artifact](../results/real_data_followup/frontier1_v3_stage3_perturbations_growth_2026-12-31.json), `fa3796b2…9ede`; [report](research/FRONTIER1_V3_STAGE3_PERTURBATIONS_GROWTH_REPORT_2026-12-31.md)) froze all Stage 2 backgrounds and verified `CAMB 1.6.0` $f\sigma_8$ parity to `0.35%`:
+
+- **`M4a_viscous_adiabatic`:** `R_P(0.10 h/Mpc) = 0.0049` (`2` sign flips), `σ8 = 0.0572`, `Δχ² = +11,529.210` → **`falsified_perturbation_gate`** (sound-speed ceiling **`c_eff² ≤ 1.0e-6`**).
+- **`M5_bidirectional_exchange` (`DE -> DM`):** `σ8 = 0.7670`, `CMB lensing = 0.5783` (`-2.82σ`), `Δχ² = +12.451` → **`falsified_perturbation_gate`**.
+- **`M4b_viscous_causal_silent` (`c_eff² ≡ 0`):** `R_P(0.10) = 0.9218`, `σ8 = 0.7812`, `Δχ² = +4.843` → **`tension_perturbation_gate`**.
+- **`M3A` (`δ = 1.00047`):** `min_gr_poisson` `Δχ² = +0.173`, `tsallis_Geff` `Δχ² = +2.887` → **`survives_stage3_growth_gate`** (within `0.047%` of standard GR+$\Lambda$).

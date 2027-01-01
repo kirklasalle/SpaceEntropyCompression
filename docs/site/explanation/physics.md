@@ -59,3 +59,8 @@ with `CAMB 1.6.0`-calibrated $r_*, r_d$), `M3B` (`DM -> DE`) is **falsified**
 zero-$\Lambda$ bulk-viscous `M4` ($\alpha = -0.4966$, $\dot{S} > 0$) achieves
 `competitive_parity` (`+5.738`, improves both holdouts), and sign-free `M5`
 selects `DE -> DM` ($\beta_{\text{ex}} = +0.02635$, `+6.180`).
+In Stage 3 (`v3`, linear perturbations, $f\sigma_8$, $S_8$, `ACT DR6` void lensing,
+and small-scale clustering with `CAMB 1.6.0` parity `0.35%`), adiabatic viscous `M4a`
+(`R_P(0.10) = 0.0049`, `Δχ² = +11,529.2`) and `DE -> DM` exchange `M5` (`+12.451`)
+are **falsified** (`c_eff^2 <= 1.0e-6` required for `M4`); causal silent `M4b`
+is in tension (`+4.843`); and `M3A` survives (`+0.173` / `+2.887`) at $\delta = 1.00047$.

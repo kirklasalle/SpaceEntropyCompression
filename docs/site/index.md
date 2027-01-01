@@ -32,11 +32,11 @@ compatibility is certified on Java 17 and exercised on JDK 25.
 
 ## December 2026 research & tooling status
 
-As of December 31, 2026, EMRF registers **80 CLI commands** (documented in the
+As of December 31, 2026, EMRF registers **81 CLI commands** (documented in the
 [CLI reference](reference/cli.md) and [REST v2 reference](reference/api-v2.md)),
 tracks **34 observational datasets** (`21 existing_holding`, `13 planned`) in the
 content-addressed data library, maintains a **124-node / 148-edge** evidence-qualified
-knowledge graph, and passes **700+ non-golden software tests**. Neither Candidate A
+knowledge graph, and passes **710+ non-golden software tests**. Neither Candidate A
 nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
 
 - **Candidate A:** Option 2 (`153` SPARC galaxies) and fixed-power-law 3-D Option 3
@@ -65,3 +65,7 @@ nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
   (`+13.115`), snaps `M3A` to $\delta = 1.00047$ (`+5.135`), gives `competitive_parity`
   for zero-$\Lambda$ bulk-viscous `M4` ($\alpha = -0.4966$, `+5.738`, improves both
   holdouts), and selects `DE -> DM` in `M5` ($\beta_{\text{ex}} = +0.02635$, `+6.180`).
+  Stage 3 (`v3`, `emrf run evaluate-frontier1-v3-stage3`, linear growth & $P(k)$)
+  falsifies adiabatic viscous `M4a` (`R_P(0.10) = 0.0049`, `c_eff^2 <= 1.0e-6` bound)
+  and `M5` (`+12.451`), puts causal silent `M4b` in tension (`+4.843`), and leaves
+  `M3A` surviving (`+0.173`/`+2.887`) at $\delta = 1.00047$.

@@ -94,3 +94,36 @@ emrf run evaluate-frontier1-v2-stage2
 - **`M3A`** snaps straight to **$\delta = 1.00047$** (`χ²_CMB = 0.009`, `H0 = 69.12`).
 
 Full report: `docs/research/FRONTIER1_V2_STAGE2_CMB_VISCOUS_EXCHANGE_REPORT_2026-12-31.md`.
+
+## Stage 3 (`v3`): Linear perturbations, $f\sigma_8$, $S_8$ & small-scale clustering gate
+
+Under frozen preregistration `research/preregistrations/frontier1_v3_stage3_perturbations_growth.json`
+(`SHA-256: e8722973…f947`, still strictly `candidate_a_b_agnostic: true`,
+`candidate_confirmed: false`), Stage 3 freezes all Stage 2 background parameters
+(zero refitting) and evaluates **6 linear perturbation closures** against `eBOSS DR16`
+$f\sigma_8(z)$ (`5`), `SPT-3G/ACT/Planck` CMB lensing, `KiDS-Legacy`, `DES Y6 3x2pt`,
+`DESI DR1 FS (P+B) + DR2 BAO`, `ACT DR6` high-$z$ quasar-void lensing (`z = 1.5`),
+`DESI` $\mu_0$, and small-scale clustering (`k = 0.01`–`0.20 h/Mpc`, `CAMB 1.6.0`
+$f\sigma_8$ parity `0.35%`, `M4b` $\Lambda\text{CDM}$-split error `1.39e-6`):
+
+```bash
+python tools/evaluate_frontier1_v3_stage3.py --verify-synthetic
+emrf run evaluate-frontier1-v3-stage3
+```
+
+| Closure | $\sigma_8(0)$ | $S_8$ | $\sigma_8\Omega_m^{0.25}$ | $\chi^2_{\text{tot}}$ (`9`) | $\Delta\chi^2$ | `R_P(0.10)` | Void `z=1.5` | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `M0_flat_lcdm` | `0.8137` | `0.8153` | `0.6028` | `15.997` | `0.000` | `1.0000` | `1.0000` | `null_baseline` |
+| `M3A_min_gr_poisson` | `0.8063` | `0.8025` | `0.5953` | `16.170` | `+0.173` | `1.0000` | `0.9937` | `survives_stage3_growth_gate` |
+| `M3A_tsallis_Geff` | `0.7996` | `0.7958` | `0.5904` | `18.884` | `+2.887` | `1.0000` | `0.9859` | `survives_stage3_growth_gate` |
+| `M4a_viscous_adiabatic` | `0.0572` | `0.0589` | `0.0430` | `11545.207` | `+11529.210` | `0.0049` | `0.0950` | `falsified_perturbation_gate` |
+| `M4b_viscous_causal_silent` | `0.7812` | `0.8049` | `0.5869` | `20.840` | `+4.843` | `0.9218` | `0.9979` | `tension_perturbation_gate` |
+| `M5_bidirectional_exchange` | `0.7670` | `0.7961` | `0.5783` | `28.448` | `+12.451` | `0.8884` | `0.9941` | `falsified_perturbation_gate` |
+
+**Stage 3 headlines:** Naive adiabatic viscosity (`M4a`) erases `99.5%` of galaxy-scale
+clustering (`c_eff^2 <= 1.0e-6` required to pass `k = 0.10 h/Mpc`), momentum-free
+`DE -> DM` exchange (`M5`) is falsified by growth friction (`+12.451`), causal silent
+viscosity (`M4b`) enters tension (`+4.843`), and `M3A` survives only because Stage 2
+pinned it to $\delta = 1.00047$ (`0.047%` from standard GR+$\Lambda$).
+
+Full report: `docs/research/FRONTIER1_V3_STAGE3_PERTURBATIONS_GROWTH_REPORT_2026-12-31.md`.

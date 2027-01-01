@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "preregistration_id": "frontier1-v3-stage3-perturbations-growth",
+  "title": "EMRF Frontier 1 v3 (Stage 3): Candidate-A/B-Agnostic Linear Perturbation, Growth f*sigma8(z), S8, Small-Scale Clustering & Void-Lensing Test of Stage 2 Survivors",
+  "created_date": "2026-12-31",
+  "status": "frozen_before_executing_frontier1_v3_stage3_perturbations",
+  "candidate_a_b_agnostic": true,
+  "candidate_confirmed": false,
+  "blinded_at_freeze": false,
+  "evidence_class": "preregistered_non_blind_archival_perturbation_and_growth_test_agnostic_of_candidates_a_and_b",
+  "authorizing_pi": {
+    "name": "Kirk LaSalle",
+    "date": "2026-12-31",
+    "scope": "Explicitly agnostic of Candidates A and B. Push verified v1+v2 commits, then run Stage 3 linear perturbation, f*sigma8(z), S8, small-scale sound-speed clustering, and void-lensing tests on the frozen Stage 2 background survivors."
+  },
+  "prior_knowledge_disclosure": [
+    "All background parameters are strictly frozen at the Frontier 1 v2 (Stage 2) primary joint best fits (results/real_data_followup/frontier1_v2_stage2_cmb_viscous_exchange_2026-12-31.json, SHA-256 0e46d02d29d0d6a3326dacf67ecb3bb55a51efaba1e642c06cecf9b1cd5329c1) — zero background refitting.",
+    "All published eBOSS DR16 f*sigma8(z), CMB_SPA sigma8, SPT-3G/ACT/Planck lensing, KiDS-Legacy, DES Y6 3x2pt, DESI full-shape, and ACT DR6 quasar-void lensing benchmarks are public prior knowledge.",
+    "Zero Stage 3 perturbation ODE runs for M3A, M4a, M4b, or M5 have been executed prior to freezing this file.",
+    "Strictly agnostic of EMRF Candidate A and Candidate B: no outcome confirms or falsifies Candidate A or Candidate B."
+  ],
+  "frozen_stage2_background_source": {
+    "logical_path": "results/real_data_followup/frontier1_v2_stage2_cmb_viscous_exchange_2026-12-31.json",
+    "sha256": "0e46d02d29d0d6a3326dacf67ecb3bb55a51efaba1e642c06cecf9b1cd5329c1"
+  },
+  "primordial_amplitude_normalization": {
+    "a_init": 0.01,
+    "z_init": 99.0,
+    "initial_conditions": "Pure matter-era growing mode: delta_i = a_init, theta_tilde_i = -a_init (for both baryons and dark sector).",
+    "primary_zero_free_param_anchor": "Common primordial amplitude fixed so M0_flat_lcdm reproduces CMB_SPA sigma_8(0) = 0.8137 (Camphuis et al. 2025/2026, arXiv:2506.20707, COS-014).",
+    "secondary_diagnostic": "Profile 1 overall multiplicative amplitude factor A_8 per closure to isolate pure growth-shape differences."
+  },
+  "published_growth_and_clustering_benchmarks": {
+    "eboss_dr16_fsigma8": {
+      "citation": "Alam et al. (2021), Phys. Rev. D 103, 083533, arXiv:2007.08991 (Table III consensus)",
+      "points": [
+        {"label": "BOSS_LOWZ_CMASS_z038", "z": 0.38, "value": 0.497, "sigma": 0.045},
+        {"label": "BOSS_LOWZ_CMASS_z051", "z": 0.51, "value": 0.459, "sigma": 0.038},
+        {"label": "eBOSS_LRG_z070", "z": 0.70, "value": 0.473, "sigma": 0.041},
+        {"label": "eBOSS_ELG_z085", "z": 0.85, "value": 0.315, "sigma": 0.095},
+        {"label": "eBOSS_QSO_z148", "z": 1.48, "value": 0.462, "sigma": 0.045}
+      ]
+    },
+    "late_time_lensing_and_fs_anchors": {
+      "points": [
+        {
+          "label": "cmb_lensing_joint_spt3g_act_planck",
+          "observable": "sigma8_omegam_025",
+          "value": 0.6020,
+          "sigma": 0.0084,
+          "citation": "Omori et al. (2026), arXiv:2608.31136 (COS-015)"
+        },
+        {
+          "label": "kids_legacy_dr5_shear",
+          "observable": "S8",
+          "value": 0.815,
+          "sigma": 0.0185,
+          "citation": "Wright et al. (2025), A&A 703, A158, arXiv:2503.19441 (COS-023)"
+        },
+        {
+          "label": "des_y6_3x2pt",
+          "observable": "S8",
+          "value": 0.789,
+          "sigma": 0.012,
+          "citation": "DES Collaboration (2026), arXiv:2601.14559 (COS-024)"
+        },
+        {
+          "label": "desi_dr1_fs_pb_dr2_bao",
+          "observable": "S8",
+          "value": 0.880,
+          "sigma": 0.028,
+          "citation": "Forero-Sanchez et al. (2026), arXiv:2606.23936 (COS-004)"
+        }
+      ]
+    },
+    "void_and_modified_gravity_checks": {
+      "desi_quasar_void_act_dr6_lensing": {
+        "z": 1.5,
+        "observable": "D_model(1.5) / D_M0(1.5)",
+        "value": 1.000,
+        "sigma": 0.133,
+        "citation": "Richarte, Lambas, Ruiz & Toscano (2026), arXiv:2612.27141 (7.5 sigma detection)"
+      },
+      "desi_fs_modified_gravity_mu0": {
+        "observable": "G_eff(0)/G - 1",
+        "value": 0.05,
+        "sigma": 0.22,
+        "citation": "Ishak et al. (2025), JCAP 09 (2025) 053, arXiv:2411.12026 (COS-005)"
+      }
+    },
+    "small_scale_clustering_gate": {
+      "citation": "Sandvik, Tegmark, Zaldarriaga & Waga (2004), arXiv:astro-ph/0212114; Velten & Schwarz (2012), arXiv:1207.2030",
+      "k_h_Mpc_grid": [0.01, 0.05, 0.10, 0.20],
+      "metric": "R_P(k) = |delta_m(k, z=0) / delta_M0(z=0)|^2",
+      "pass_interval_k010": [0.50, 2.00],
+      "forbid_sign_flip_oscillation_a_range": [0.05, 1.0],
+      "c_eff2_scan_values": [0.0, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2]
+    }
+  },
+  "perturbation_closures": [
+    "M0_flat_lcdm",
+    "M3A_min_gr_poisson",
+    "M3A_tsallis_Geff",
+    "M4a_viscous_adiabatic",
+    "M4b_viscous_causal_silent",
+    "M5_bidirectional_exchange"
+  ],
+  "decision_rules": {
+    "falsified_perturbation_gate": "Fails small_scale_clustering_gate (R_P(0.10 h/Mpc) outside [0.50, 2.00] or sign-flip oscillation on a in [0.05, 1.0]) OR zero-shot Delta_chi2_growth(M - M0) > +9.0 across N=9 growth/lensing benchmarks.",
+    "tension_perturbation_gate": "Passes small_scale_clustering_gate with +4.0 < Delta_chi2_growth <= +9.0 OR void/MG tension > 2.5 sigma.",
+    "survives_stage3_growth_gate": "Passes small_scale_clustering_gate AND Delta_chi2_growth <= +4.0 AND void/MG tension <= 2.5 sigma.",
+    "epistemic_rule": "Passing Stage 3 linear growth checks does not confirm any theory; candidate_confirmed remains false and strictly agnostic of Candidates A and B."
+  }
+}
