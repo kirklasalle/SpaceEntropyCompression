@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "preregistration_id": "frontier1-champagne-cosmology-v1",
+  "title": "EMRF Frontier 1 v1: Candidate-A/B-Agnostic Full-Covariance Evaluation of Void-vs-Pressure & Emergent-Expansion Cosmologies",
+  "created_date": "2026-12-31",
+  "status": "frozen_before_executing_frontier1_v1_fits",
+  "candidate_a_b_agnostic": true,
+  "candidate_confirmed": false,
+  "blinded_at_freeze": false,
+  "evidence_class": "preregistered_non_blind_archival_cosmology_comparison_agnostic_of_candidates_a_and_b",
+  "authorizing_pi": {
+    "name": "Kirk LaSalle",
+    "date": "2026-12-31",
+    "scope": "Explicitly agnostic of Candidates A and B; evaluate Frontier 1 v1 models against pinned full-covariance DESI DR2, Pantheon+, DES-Dovekie, and Union3 holdings with full documentation."
+  },
+  "prior_knowledge_disclosure": [
+    "Standard flat-LCDM baselines on all four local datasets were previously computed and published in results/real_data_followup/regime_baseline_upgrades_2026-12-25.json and results/real_data_followup/pantheon_baseline.json (baseline_only_not_EMRF).",
+    "This study is explicitly non-blind archival hypothesis testing and strictly agnostic of EMRF Candidate A and Candidate B: no outcome confirms or refutes Candidate A or Candidate B.",
+    "Zero full-covariance fits of M2_timescape_tracker, M3A_horizon_entropy_equipartition, M3A_zero_const_diagnostic, or M3B_sfrd_matter_conversion against these four datasets were executed prior to freezing this file.",
+    "October 6, 2026 synthetic calibration files quarantined in data/synthetic/ are strictly excluded."
+  ],
+  "pinned_local_inputs": {
+    "desi_dr2_bao": {
+      "mean_file": {
+        "logical_path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+        "bytes": 472,
+        "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+      },
+      "cov_file": {
+        "logical_path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+        "bytes": 2547,
+        "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+      },
+      "n_points": 13,
+      "role": "primary_joint_fit"
+    },
+    "pantheon_plus": {
+      "data_file": {
+        "logical_path": "data/external/Pantheon+SH0ES.dat.txt",
+        "bytes": 579283,
+        "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"
+      },
+      "cov_file": {
+        "logical_path": "data/external/Pantheon+SH0ES_STAT+SYS.cov.txt",
+        "bytes": 33284960,
+        "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+      },
+      "selection": "zHD > 0.01; preserve official row order; m_b_corr; full STAT+SYS submatrix",
+      "n_points": 1590,
+      "role": "primary_joint_fit"
+    },
+    "des_dovekie": {
+      "data_file": {
+        "logical_path": "data/external/des_dovekie/DES-Dovekie_HD.csv",
+        "bytes": 148002,
+        "sha256": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf"
+      },
+      "inv_cov_file": {
+        "logical_path": "data/external/des_dovekie/STAT+SYS.npz",
+        "bytes": 6244951,
+        "sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b"
+      },
+      "matrix_convention": "upper_triangular_inverse_covariance_per_DES-Dovekie-SN_Likelihood.py",
+      "selection": "zHD > 0.0; MU; (1 + zHEL) * D_M(zHD) per official likelihood",
+      "n_points": 1820,
+      "role": "zero_shot_out_of_sample_holdout"
+    },
+    "union3_unity": {
+      "fits_file": {
+        "logical_path": "data/external/union3/mu_mat_union3_cosmo=2_mu.fits",
+        "bytes": 8640,
+        "sha256": "ef98b7dde1025ee7134f3242aaea3f1f0ed3f2b29a718458c550a8e4e24d0349"
+      },
+      "matrix_shape": [23, 23],
+      "matrix_convention": "row 0 cols 1.. = z, col 0 rows 1.. = mu, block [1:,1:] = inv_cov",
+      "n_points": 22,
+      "role": "zero_shot_out_of_sample_holdout"
+    }
+  },
+  "likelihood_protocol": {
+    "primary_joint_fit": {
+      "datasets": ["desi_dr2_bao", "pantheon_plus"],
+      "n_total": 1603,
+      "nuisance_parameters_profiled_analytically": [
+        "s_bao = c / (H0 * r_d) via whitened linear least squares on full 13x13 Cholesky factor",
+        "M_pantheon = absolute SN offset via analytic generalized least squares on full 1590x1590 Cholesky factor"
+      ],
+      "k_joint_formula": "k_shape + 2",
+      "aic_formula": "chi2_total + 2 * k_joint",
+      "bic_formula": "chi2_total + k_joint * ln(1603)"
+    },
+    "zero_shot_out_of_sample_holdouts": {
+      "datasets": ["des_dovekie", "union3_unity"],
+      "protocol": "Freeze primary-joint-fit shape parameters strictly; profile only each survey's independent degenerate magnitude offset M analytically (1 nuisance parameter per holdout).",
+      "delta_chi2_reference": "M0_flat_lcdm"
+    },
+    "secondary_sensitivity_diagnostics": [
+      "Individual dataset fits on desi_dr2_bao, pantheon_plus, des_dovekie, and union3_unity separately (including M0 baseline parity checks vs pinned JSON artifacts).",
+      "Alternative joint fits: desi_dr2_bao + des_dovekie and desi_dr2_bao + union3_unity.",
+      "DESI DR2 per-bin raw and Cholesky-whitened residual table across all 13 BAO observables (DM/rd, DH/rd, DV/rd)."
+    ]
+  },
+  "models": {
+    "M0_flat_lcdm": {
+      "description": "Standard flat Lambda-CDM null baseline.",
+      "k_shape": 1,
+      "k_joint": 3,
+      "zero_lambda": false,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "omega_m": [0.05, 0.70]
+      },
+      "equation": "E(z) = sqrt(omega_m * (1+z)^3 + (1 - omega_m))"
+    },
+    "M1_cpl_reference": {
+      "description": "Flat Chevallier-Polarski-Linder (CPL) w0-wa phenomenological reference (not a derived mechanism).",
+      "k_shape": 3,
+      "k_joint": 5,
+      "zero_lambda": false,
+      "phenomenological_reference_only": true,
+      "bounds": {
+        "omega_m": [0.05, 0.70],
+        "w0": [-2.0, 0.0],
+        "wa": [-3.0, 2.0]
+      },
+      "equation": "E^2(z) = omega_m*(1+z)^3 + (1-omega_m)*(1+z)^(3*(1+w0+wa))*exp(-3*wa*z/(1+z)) > 0 on [0, 2.5]"
+    },
+    "M2_timescape_tracker": {
+      "description": "Wiltshire exact two-scale Timescape tracker solution (arXiv:0909.0749, arXiv:1706.07236); pure GR void-wall differential clock dressing with zero Lambda.",
+      "mechanism_class": "inhomogeneous_gr_void_wall_clock_dressing",
+      "k_shape": 1,
+      "k_joint": 3,
+      "zero_lambda": true,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "fv0": [0.01, 0.98]
+      },
+      "equations": {
+        "u": "t / t0 in (0, 1]",
+        "fv_of_u": "fv0 * u / (1 - fv0 + fv0 * u)",
+        "gamma_bar": "1 + 0.5 * fv(u)",
+        "H0_t0": "(4 + fv0 + 4 * fv0^2) / 6",
+        "redshift": "1 + z(u) = ((2 + fv(u)) / (2 + fv0)) * u^(-2/3) * (1 - fv0 + fv0 * u)^(-1/3)",
+        "F_diff_integral": "F(1) - F(u^(1/3)) = integral_{u^(1/3)}^1 [6 * (1 - fv0 + fv0 * y^3) / (2*(1 - fv0) + 3*fv0*y^3)] dy",
+        "DM_tilde": "H0_t0 * (1 + z) * u^(2/3) * (F(1) - F(u^(1/3)))",
+        "DH_tilde": "u * (4 + fv0 + 4 * fv0^2) / (4 + fv(u) + 4 * fv(u)^2)",
+        "DV_tilde": "(z * DM_tilde^2 * DH_tilde)^(1/3)",
+        "mu_offset_free": "5 * log10((1 + z_hel) * DM_tilde(z_hd))"
+      }
+    },
+    "M3A_horizon_entropy_equipartition": {
+      "description": "Generalized Tsallis/Padmanabhan horizon-entropy thermodynamic expansion (arXiv:1206.4916, arXiv:1806.03996) with S_delta proportional to A_H^delta; flat LCDM nested at delta = 1.",
+      "mechanism_class": "generalized_tsallis_padmanabhan_horizon_thermodynamics",
+      "k_shape": 2,
+      "k_joint": 4,
+      "zero_lambda": false,
+      "zero_lambda_note": "Retains an emergent horizon integration constant (1 - omega_m).",
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "omega_m": [0.05, 0.70],
+        "delta": [0.30, 1.80]
+      },
+      "equation": "E(z) = (omega_m * (1+z)^3 + (1 - omega_m))^(1 / (2 * (2 - delta)))"
+    },
+    "M3A_zero_const_diagnostic": {
+      "description": "Zero-constant generalized horizon-entropy power law testing whether a constant deceleration parameter q survives the transition from deceleration to acceleration.",
+      "mechanism_class": "generalized_tsallis_padmanabhan_horizon_thermodynamics_zero_constant",
+      "k_shape": 1,
+      "k_joint": 3,
+      "zero_lambda": true,
+      "diagnostic_subcase": true,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "delta": [0.05, 1.80]
+      },
+      "equation": "E(z) = (1 + z)^(3 / (2 * (2 - delta)))"
+    },
+    "M3B_sfrd_matter_conversion": {
+      "description": "Zero-primordial-Lambda matter-to-dark-energy conversion (CCBH-style, arXiv:2405.12282, arXiv:2504.20338) driven by the fixed Madau & Dickinson (2014) cosmic SFRD psi(z).",
+      "mechanism_class": "sfrd_driven_matter_to_dark_energy_conversion",
+      "k_shape": 1,
+      "k_joint": 3,
+      "zero_lambda": true,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "omega_m0": [0.05, 0.70]
+      },
+      "sfrd_fixed_madau_dickinson_2014": "psi(z) = 0.015 * (1+z)^2.7 / (1 + ((1+z)/2.9)^5.6)",
+      "ode_z_domain": [0.0, 20.0],
+      "equations": {
+        "d_ym_com_dz": "+xi_tilde * psi(z) / ((1+z) * E(z))",
+        "d_yde_dz": "-xi_tilde * (1+z)^2 * psi(z) / E(z)",
+        "E_z": "sqrt(ym_com(z) * (1+z)^3 + yde(z))",
+        "initial_conditions_z0": "ym_com(0) = omega_m0, yde(0) = 1 - omega_m0",
+        "shooting_boundary_condition": "xi_tilde(omega_m0) > 0 uniquely solved so yde(20.0) = 0 (|yde(20.0)| < 1e-10)"
+      }
+    }
+  },
+  "decision_rules": {
+    "falsified_primary": "Delta_BIC(M - M0) > +10.0 on Primary Joint Fit (DESI DR2 + Pantheon+, N=1603) OR zero-shot holdout Delta_chi2(M - M0) > +9.0 on BOTH DES-Dovekie and Union3.",
+    "moderate_disfavor": "+6.0 < Delta_BIC(M - M0) <= +10.0 on Primary Joint Fit OR single zero-shot holdout Delta_chi2(M - M0) > +9.0.",
+    "competitive_parity": "|Delta_BIC(M - M0)| <= 6.0 on Primary Joint Fit without dual zero-shot holdout failure.",
+    "strong_escalation_to_stage2": "Delta_BIC(M - M0) < -10.0 AND Delta_BIC(M - M1) <= 0.0 AND zero-shot holdout Delta_chi2(M - M0) <= +4.0 on BOTH DES-Dovekie and Union3.",
+    "candidate_a_b_scope_rule": "No outcome in Frontier 1 v1 confirms or falsifies Candidate A or Candidate B."
+  }
+}

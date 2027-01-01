@@ -32,7 +32,7 @@ compatibility is certified on Java 17 and exercised on JDK 25.
 
 ## December 2026 research & tooling status
 
-As of December 31, 2026, EMRF registers **78 CLI commands** (documented in the
+As of December 31, 2026, EMRF registers **79 CLI commands** (documented in the
 [CLI reference](reference/cli.md) and [REST v2 reference](reference/api-v2.md)),
 tracks **34 observational datasets** (`21 existing_holding`, `13 planned`) in the
 content-addressed data library, maintains a **124-node / 148-edge** evidence-qualified
@@ -53,3 +53,11 @@ nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
   across `12/12` points, `ins3183548` `0.80076`, `156805` `0.68886`, `ins2942928`
   `H -> ttbar` `357.00 / 374.95 GeV` at `(1000, 300)`), and blinded `v3` resonant
   `X -> HH / HY` cascade readiness yield 95% CL upper bounds on `μ4`, never confirmation.
+- **Frontier 1 cosmology (agnostic of A and B):**
+  [Frontier 1 `v1`](explanation/frontier1-cosmology.md) (`emrf run evaluate-frontier1-champagne`,
+  `candidate_a_b_agnostic: true`) evaluates Timescape (`M2`), generalized
+  horizon-entropy equipartition (`M3A`, `M3A_zero_const`), and Madau–Dickinson SFRD
+  matter-to-dark-energy conversion (`M3B`) against full-covariance `DESI DR2 + Pantheon+`
+  (`N = 1,603`) plus zero-shot `DES-Dovekie` and `Union3` holdouts. `M2` (`ΔBIC = +75.021`)
+  and `M3A_zero_const` (`+245.084`) are falsified; `M3A` (`+4.441`) and `M3B` (`+4.350`,
+  zero primordial $\Lambda$) achieve `competitive_parity`.

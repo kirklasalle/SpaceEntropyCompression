@@ -29,6 +29,7 @@ nav:
   - Explanations:
       - Evidence classes: explanation/evidence.md
       - Physics scope: explanation/physics.md
+      - Frontier 1 cosmology (agnostic): explanation/frontier1-cosmology.md
       - Architecture: explanation/architecture.md
   - Development:
       - Contributing: development/contributing.md

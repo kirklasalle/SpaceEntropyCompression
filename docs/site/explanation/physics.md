@@ -40,3 +40,16 @@ or dark matter (`candidate_confirmed: false` across all artifacts):
   `H -> ttbar` `357.00 / 374.95 GeV` at `(1000, 300)`), and blinded `v3` resonant
   `X -> HH / HY` cascade readiness. Because `mu4 = 0` reduces identically to the
   Standard Model, all collider tests set upper bounds on `mu4` and never confirm B.
+
+## Candidate-A/B-agnostic cosmological Frontier 1 (`v1`)
+
+Independent of both Candidate A and Candidate B (`candidate_a_b_agnostic: true`,
+`candidate_confirmed: false`), [Frontier 1 cosmology](frontier1-cosmology.md)
+evaluates void-vs-wall Timescape clock dressing (`M2`), generalized
+Tsallis/Padmanabhan horizon-entropy equipartition (`M3A`, `M3A_zero_const`), and
+Madau–Dickinson SFRD matter-to-dark-energy conversion (`M3B`) against
+full-covariance `DESI DR2 BAO` + `Pantheon+` (`N = 1,603`) with zero-shot
+holdouts on `DES-Dovekie` (`1,820`) and `Union3` (`22`). `M2` (`ΔBIC = +75.021`,
+`+5.79σ` `D_H/r_d` pull at $z = 0.934$) and `M3A_zero_const` (`+245.084`) are
+falsified; `M3A` (`+4.441`, improves both holdouts) and `M3B` (`+4.350`, zero
+primordial $\Lambda$) reach `competitive_parity` for Stage 2 testing.
