@@ -53,3 +53,9 @@ holdouts on `DES-Dovekie` (`1,820`) and `Union3` (`22`). `M2` (`ΔBIC = +75.021`
 `+5.79σ` `D_H/r_d` pull at $z = 0.934$) and `M3A_zero_const` (`+245.084`) are
 falsified; `M3A` (`+4.441`, improves both holdouts) and `M3B` (`+4.350`, zero
 primordial $\Lambda$) reach `competitive_parity` for Stage 2 testing.
+In Stage 2 (`v2`, adding the `Planck PR4` early-$\Lambda\text{CDM}$ CMB anchor
+with `CAMB 1.6.0`-calibrated $r_*, r_d$), `M3B` (`DM -> DE`) is **falsified**
+(`ΔBIC = +13.115`), `M3A` snaps to $\delta = 1.00047$ (`+5.135`, `H0 = 69.12`),
+zero-$\Lambda$ bulk-viscous `M4` ($\alpha = -0.4966$, $\dot{S} > 0$) achieves
+`competitive_parity` (`+5.738`, improves both holdouts), and sign-free `M5`
+selects `DE -> DM` ($\beta_{\text{ex}} = +0.02635$, `+6.180`).

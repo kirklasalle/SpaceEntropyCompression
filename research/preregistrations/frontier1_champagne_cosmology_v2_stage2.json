@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0.0",
+  "preregistration_id": "frontier1-champagne-cosmology-v2-stage2",
+  "title": "EMRF Frontier 1 v2 (Stage 2): Candidate-A/B-Agnostic Full-Covariance Evaluation with Planck PR4 Early-Universe CMB Anchor, Bulk-Viscous Dark Fluid, and Bidirectional Dark-Sector Exchange",
+  "created_date": "2026-12-31",
+  "status": "frozen_before_executing_frontier1_v2_stage2_fits",
+  "candidate_a_b_agnostic": true,
+  "candidate_confirmed": false,
+  "blinded_at_freeze": false,
+  "evidence_class": "preregistered_non_blind_archival_cosmology_comparison_stage2_with_cmb_anchor_agnostic_of_candidates_a_and_b",
+  "authorizing_pi": {
+    "name": "Kirk LaSalle",
+    "date": "2026-12-31",
+    "scope": "Explicitly agnostic of Candidates A and B. Commit Frontier 1 v1 baseline (3f0fa19), then test v1 survivors (M3A, M3B) plus bulk-viscous dark fluid (M4) and bidirectional dark-sector exchange (M5) against full-covariance DESI DR2 + Pantheon+ + Planck PR4 CMB with zero-shot DES-Dovekie and Union3 holdouts."
+  },
+  "conceptual_provenance_note": {
+    "recorded_themes_2026_12_31": [
+      "Late-time black hole ejections / plasma entropy decays vs. early-universe decays feeding dark matter (hard BBN/CMB z=1100 constraint preserved strictly).",
+      "Dark matter texture as 'variants of viscosity' and 'supportive vs. subtractive' outer curvature -> operationalized via density-dependent causal bulk-viscous dark fluid M4 (CDM-like supportive at high rho, negative-pressure subtractive at low rho, positive entropy production).",
+      "Sign-free dark-sector energy exchange -> operationalized via BBN-preserving bidirectional model M5 (beta_ex > 0 DE->DM, beta_ex < 0 DM->DE).",
+      "'Quantum dimensional dead spot' and 'waves of sand (fabric with dimensional heights and angles)' -> explicitly classified as pre-mathematical philosophical intuition NOT tested by Stage 2 equations."
+    ],
+    "boundary": "Pre-mathematical intuitions are never conflated with established theorems or evaluated cosmological equations."
+  },
+  "prior_knowledge_disclosure": [
+    "Frontier 1 v1 results (commit 3f0fa19, SHA-256 5a3327c2...154e) on DESI DR2 + Pantheon+ + DES-Dovekie + Union3 are prior knowledge.",
+    "Standard Planck PR4 early-LCDM CMB parameters (Lemos & Lewis 2023, arXiv:2302.12911) and flat-LCDM baselines are public prior knowledge.",
+    "Zero Stage 2 joint fits of M3A, M3B, M4, or M5 with the Planck PR4 CMB anchor have been executed prior to freezing this file.",
+    "This study is strictly agnostic of EMRF Candidate A and Candidate B: no outcome confirms or falsifies Candidate A or Candidate B."
+  ],
+  "pinned_local_inputs": {
+    "desi_dr2_bao": {
+      "mean_file": {
+        "logical_path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+        "bytes": 472,
+        "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+      },
+      "cov_file": {
+        "logical_path": "data/external/desi_dr2_bao/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+        "bytes": 2547,
+        "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+      },
+      "n_points": 13,
+      "role": "primary_joint_fit_physical_rd_no_floating_scale"
+    },
+    "pantheon_plus": {
+      "data_file": {
+        "logical_path": "data/external/Pantheon+SH0ES.dat.txt",
+        "bytes": 579283,
+        "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"
+      },
+      "cov_file": {
+        "logical_path": "data/external/Pantheon+SH0ES_STAT+SYS.cov.txt",
+        "bytes": 33284960,
+        "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+      },
+      "selection": "zHD > 0.01; preserve official row order; m_b_corr; full STAT+SYS submatrix",
+      "n_points": 1590,
+      "role": "primary_joint_fit"
+    },
+    "des_dovekie": {
+      "data_file": {
+        "logical_path": "data/external/des_dovekie/DES-Dovekie_HD.csv",
+        "bytes": 148002,
+        "sha256": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf"
+      },
+      "inv_cov_file": {
+        "logical_path": "data/external/des_dovekie/STAT+SYS.npz",
+        "bytes": 6244951,
+        "sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b"
+      },
+      "matrix_convention": "upper_triangular_inverse_covariance_per_DES-Dovekie-SN_Likelihood.py",
+      "selection": "zHD > 0.0; MU; (1 + zHEL) * D_M(zHD) per official likelihood",
+      "n_points": 1820,
+      "role": "zero_shot_out_of_sample_holdout"
+    },
+    "union3_unity": {
+      "fits_file": {
+        "logical_path": "data/external/union3/mu_mat_union3_cosmo=2_mu.fits",
+        "bytes": 8640,
+        "sha256": "ef98b7dde1025ee7134f3242aaea3f1f0ed3f2b29a718458c550a8e4e24d0349"
+      },
+      "matrix_shape": [23, 23],
+      "matrix_convention": "row 0 cols 1.. = z, col 0 rows 1.. = mu, block [1:,1:] = inv_cov",
+      "n_points": 22,
+      "role": "zero_shot_out_of_sample_holdout"
+    }
+  },
+  "published_cmb_anchor": {
+    "name": "planck_pr4_early_lcdm_cmb",
+    "citation": "Lemos, P. & Lewis, A. (2023), CMB Constraints on the Early Universe Independent of Late-Time Cosmology, arXiv:2302.12911 (cmbant/PlanckEarlyLCDM, Planck PR4 CamSpec; adopted in DESI DR2 Appendix A arXiv:2503.14738).",
+    "url": "https://github.com/cmbant/PlanckEarlyLCDM",
+    "vector": ["thetastar", "ombh2", "omch2_early"],
+    "means": [0.0104103, 0.02223, 0.1192],
+    "covariance": [
+      [6.62099420e-12, 1.24442058e-10, -1.31731741e-09],
+      [1.24442058e-10, 2.13441666e-08, -1.15345007e-07],
+      [-1.31731741e-09, -1.15345007e-07, 1.69776300e-06]
+    ],
+    "n_points": 3,
+    "role": "primary_joint_fit"
+  },
+  "early_universe_radiation_and_sound_horizon_convention": {
+    "T_CMB_K": 2.7255,
+    "omega_gamma": 2.47282e-5,
+    "N_eff": 3.044,
+    "sum_mnu_eV": 0.06,
+    "omega_nu_massive_0": 0.0006441915396177797,
+    "omega_r_massless": 3.6054341944835856e-5,
+    "omega_nu1_rel": 5.69835905248441e-6,
+    "massive_nu_interpolation": "omega_nu1(a) = sqrt((omega_nu1_rel / a^4)^2 + (omega_nu_massive_0 / a^3)^2)",
+    "z_star_calibration": "z_HS96(omb, omm_early) - 4.33864533 + 98.55168015 * omb + 1.14773265 * omm_early (calibrated vs CAMB 1.6.0, max |dr*/r*| < 3e-5)",
+    "z_drag_calibration": "z_EH98(omb, omm_early) + 40.86331144 + 24.02534080 * omb - 15.12228260 * omm_early (calibrated vs CAMB 1.6.0, max |drd/rd| < 4e-5)",
+    "sound_horizon_integral": "r_s(z_lim) = integral_0^{1/(1+z_lim)} c da / (sqrt(3 * (1 + 3*omb*a/(4*omega_gamma))) * a^2 * H_model(a))",
+    "bao_scale_treatment": "Exact physical ratio DM(z)/rd, DH(z)/rd, DV(z)/rd in Mpc/Mpc using each model's own H(a) — zero floating c/(H0*rd) nuisance."
+  },
+  "likelihood_protocol": {
+    "primary_joint_fit": {
+      "datasets": ["desi_dr2_bao", "pantheon_plus", "planck_pr4_early_lcdm_cmb"],
+      "n_total": 1606,
+      "nuisance_parameters_profiled_analytically": ["M_pantheon"],
+      "aic_formula": "chi2_total + 2 * k_tot",
+      "bic_formula": "chi2_total + k_tot * ln(1606)"
+    },
+    "zero_shot_out_of_sample_holdouts": {
+      "datasets": ["des_dovekie", "union3_unity"],
+      "protocol": "Freeze all cosmological parameters from Primary Joint Fit strictly; profile only each survey's independent degenerate magnitude offset M analytically."
+    },
+    "secondary_sensitivity_joint_fits": [
+      "desi_dr2_bao + des_dovekie + planck_pr4_early_lcdm_cmb (N=1836)",
+      "desi_dr2_bao + union3_unity + planck_pr4_early_lcdm_cmb (N=38)"
+    ]
+  },
+  "models": {
+    "M0_flat_lcdm": {
+      "description": "Standard flat Lambda-CDM null baseline.",
+      "k_tot": 4,
+      "zero_lambda": false,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "H0": [55.0, 85.0],
+        "omb": [0.018, 0.027],
+        "omc": [0.08, 0.17]
+      }
+    },
+    "M1_cpl_reference": {
+      "description": "Flat CPL w0-wa phenomenological reference (not a derived physical mechanism).",
+      "k_tot": 6,
+      "zero_lambda": false,
+      "phenomenological_reference_only": true,
+      "bounds": {
+        "H0": [55.0, 85.0],
+        "omb": [0.018, 0.027],
+        "omc": [0.08, 0.17],
+        "w0": [-2.0, 0.0],
+        "wa": [-3.0, 2.0]
+      }
+    },
+    "M3A_horizon_entropy_equipartition": {
+      "description": "Generalized Tsallis/Padmanabhan horizon-entropy equipartition (v1 survivor) confronting the z=1100 CMB wall directly via modified H(a; delta).",
+      "k_tot": 5,
+      "zero_lambda": false,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "H0": [55.0, 85.0],
+        "omb": [0.018, 0.027],
+        "omc": [0.08, 0.17],
+        "delta": [0.70, 1.30]
+      },
+      "equation": "H(a) = H0 * (Omega_r_ml*a^-4 + (Omega_b + Omega_c)*a^-3 + Omega_nu1(a) + Omega_const)^(1/(2*(2-delta)))"
+    },
+    "M3B_sfrd_matter_conversion": {
+      "description": "Zero-primordial-Lambda Madau-Dickinson SFRD dark-matter-to-DE conversion (v1 survivor, baryons strictly conserved) confronting the z=1100 CMB wall.",
+      "k_tot": 4,
+      "zero_lambda": true,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "H0": [55.0, 85.0],
+        "omb": [0.018, 0.027],
+        "omc0": [0.05, 0.17]
+      },
+      "sfrd_fixed": "psi(z) = 0.015 * (1+z)^2.7 / (1 + ((1+z)/2.9)^5.6)",
+      "note": "Baryons omb conserved from BBN through z=0; only dark-matter component converts to DE over z in [0, 20] with y_DE(20)=0 shooting BC; omc_early = y_c_com(20) * h^2."
+    },
+    "M4_bulk_viscous_dark_fluid": {
+      "description": "Unified density-dependent causal bulk-viscous dark fluid (zero Lambda): supportive CDM-like at high density, subtractive negative pressure p_eff = -3 H zeta0 rho_d^alpha at low density, positive entropy production.",
+      "k_tot": 5,
+      "zero_lambda": true,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "H0": [55.0, 85.0],
+        "omb": [0.018, 0.027],
+        "zeta_tilde_0": [0.05, 0.99],
+        "alpha": [-2.50, 0.35]
+      },
+      "equation": "dy_d / d ln(1+z) = 3 * (y_d - zeta_tilde_0 * E(z) * y_d^alpha), y_d(0) = 1 - Omega_b - Omega_r_ml - Omega_nu0, omc_early = y_d(z_*) * (1+z_*)^-3 * h^2"
+    },
+    "M5_bidirectional_dark_exchange": {
+      "description": "BBN-preserving sign-free dark-sector exchange (flat LCDM nested at beta_ex = 0): beta_ex > 0 means DE feeds late-time DM; beta_ex < 0 means DM converts into DE.",
+      "k_tot": 5,
+      "zero_lambda": false,
+      "phenomenological_reference_only": false,
+      "bounds": {
+        "H0": [55.0, 85.0],
+        "omb": [0.018, 0.027],
+        "omc0": [0.05, 0.20],
+        "beta_ex": [-0.25, 0.25]
+      },
+      "equations": {
+        "y_de": "Omega_de0 * (1+z)^(3*beta_ex)",
+        "y_c": "(Omega_c0 - (beta_ex/(1-beta_ex))*Omega_de0)*(1+z)^3 + (beta_ex/(1-beta_ex))*Omega_de0*(1+z)^(3*beta_ex)",
+        "omc_early": "(Omega_c0 - (beta_ex/(1-beta_ex))*Omega_de0) * h^2 (> 0.01 required)"
+      }
+    }
+  },
+  "decision_rules": {
+    "falsified_primary": "Delta_BIC(M - M0) > +10.0 on Primary Joint Fit (DESI DR2 + Pantheon+ + Planck PR4 CMB, N=1606) OR zero-shot holdout Delta_chi2(M - M0) > +9.0 on BOTH DES-Dovekie and Union3.",
+    "moderate_disfavor": "+6.0 < Delta_BIC(M - M0) <= +10.0 on Primary Joint Fit OR single zero-shot holdout Delta_chi2(M - M0) > +9.0.",
+    "competitive_parity": "|Delta_BIC(M - M0)| <= 6.0 on Primary Joint Fit without dual zero-shot holdout failure.",
+    "strong_escalation_to_stage3": "Delta_BIC(M - M0) < -10.0 AND Delta_BIC(M - M1) <= 0.0 AND zero-shot holdout Delta_chi2(M - M0) <= +4.0 on BOTH DES-Dovekie and Union3.",
+    "candidate_a_b_scope_rule": "No outcome in Frontier 1 v2 Stage 2 confirms or falsifies Candidate A or Candidate B."
+  }
+}

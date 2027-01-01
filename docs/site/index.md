@@ -32,11 +32,11 @@ compatibility is certified on Java 17 and exercised on JDK 25.
 
 ## December 2026 research & tooling status
 
-As of December 31, 2026, EMRF registers **79 CLI commands** (documented in the
+As of December 31, 2026, EMRF registers **80 CLI commands** (documented in the
 [CLI reference](reference/cli.md) and [REST v2 reference](reference/api-v2.md)),
 tracks **34 observational datasets** (`21 existing_holding`, `13 planned`) in the
 content-addressed data library, maintains a **124-node / 148-edge** evidence-qualified
-knowledge graph, and passes **690+ non-golden software tests**. Neither Candidate A
+knowledge graph, and passes **700+ non-golden software tests**. Neither Candidate A
 nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
 
 - **Candidate A:** Option 2 (`153` SPARC galaxies) and fixed-power-law 3-D Option 3
@@ -60,4 +60,8 @@ nor Candidate B is empirically confirmed (`candidate_confirmed: false`):
   matter-to-dark-energy conversion (`M3B`) against full-covariance `DESI DR2 + Pantheon+`
   (`N = 1,603`) plus zero-shot `DES-Dovekie` and `Union3` holdouts. `M2` (`ΔBIC = +75.021`)
   and `M3A_zero_const` (`+245.084`) are falsified; `M3A` (`+4.441`) and `M3B` (`+4.350`,
-  zero primordial $\Lambda$) achieve `competitive_parity`.
+  zero primordial $\Lambda$) achieve `competitive_parity`. Stage 2 (`v2`,
+  `emrf run evaluate-frontier1-v2-stage2`, adding `Planck PR4` CMB) falsifies `M3B`
+  (`+13.115`), snaps `M3A` to $\delta = 1.00047$ (`+5.135`), gives `competitive_parity`
+  for zero-$\Lambda$ bulk-viscous `M4` ($\alpha = -0.4966$, `+5.738`, improves both
+  holdouts), and selects `DE -> DM` in `M5` ($\beta_{\text{ex}} = +0.02635$, `+6.180`).

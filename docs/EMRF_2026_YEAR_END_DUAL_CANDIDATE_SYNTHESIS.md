@@ -48,3 +48,12 @@ Explicitly **independent and agnostic of both Candidate A and Candidate B** (`ca
 - **`M1_cpl_reference` (phenomenological, `k_shape = 3`):** `Δχ² = -4.859`, `ΔBIC = +9.901` → **`moderate_disfavor`**.
 - **`M3A_horizon_entropy_equipartition` (`k_shape = 2`):** `Ω_m = 0.3428, δ = 0.9529`, `ΔBIC = +4.441`, zero-shot Dovekie **`-2.946`**, Union3 **`-2.539`** → **`competitive_parity`**.
 - **`M3B_sfrd_matter_conversion` (zero primordial `Λ`, `k_shape = 1`):** `Ω_m0 = 0.2926` (`ξ̃ = 0.41558`), `ΔBIC = +4.350`, Dovekie `+2.761`, Union3 `+1.727` → **`competitive_parity`**.
+
+### 4.1 Stage 2 (`v2`): Adding the `Planck PR4` CMB Wall, Bulk Viscosity (`M4`) & Bidirectional Exchange (`M5`)
+
+Under frozen [Stage 2 preregistration](../research/preregistrations/frontier1_champagne_cosmology_v2_stage2.json) (`161bb6a3…e1d0`, still `candidate_a_b_agnostic: true`, `candidate_confirmed: false`), `emrf run evaluate-frontier1-v2-stage2` ([artifact](../results/real_data_followup/frontier1_v2_stage2_cmb_viscous_exchange_2026-12-31.json), `0e46d02d…29c1`; [report](research/FRONTIER1_V2_STAGE2_CMB_VISCOUS_EXCHANGE_REPORT_2026-12-31.md)) adds `Planck PR4` early-$\Lambda\text{CDM}$ CMB (`CAMB 1.6.0` parity `< 7e-6`, zero floating BAO scale) across `N = 1,606`:
+
+- **`M3B_sfrd_matter_conversion` (DM $\to$ DE, zero `Λ`, `k_tot = 4`):** **`ΔBIC = +13.115`**, Dovekie `+12.594` → **`falsified_primary`** (`+16.459` / `+10.680` on secondary stacks).
+- **`M3A_horizon_entropy_equipartition` (`k_tot = 5`):** snaps to `δ = 1.00047` (`χ²_CMB = 0.009`, `H0 = 69.12`), `ΔBIC = +5.135` → **`competitive_parity`**.
+- **`M4_bulk_viscous_dark_fluid` (zero `Λ`, `k_tot = 5`):** `α = -0.4966`, `ζ̃_0 = 0.6643`, `Δχ² = -1.643`, Dovekie **`-2.497`**, Union3 **`-1.767`**, `ΔBIC = +5.738` → **`competitive_parity`** (awaits Stage 3 linear perturbation / $f\sigma_8$ tests).
+- **`M5_bidirectional_dark_exchange` (`k_tot = 5`):** selects **`DE -> DM`** (`β_ex = +0.02635`, `+0.0319` on Dovekie/Union3 stacks), `Δχ² = -1.201`, Dovekie **`-3.037`**, Union3 **`-2.214`**, `ΔBIC = +6.180` → **`moderate_disfavor`**.
